@@ -384,6 +384,13 @@ Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ par
 \end{teo}
 \inic O principal objetivo do Teorema de Bayes é calcular a probabilidade de uma partição de $\Omega$ tendo conhecimento do evento $B$.
 
+\exercicios
+
+    \item 
+
+\fimexercicios
+
+
 \chapter{Variáveis Aleatórias}
 \section{Conceito}
 
@@ -541,6 +548,8 @@ Portanto, $f$ não é uma função densidade, pois, embora seja não negativa em
 
 Ou seja, os exemplos (i), (ii) e (iii) mostram que nem toda função pode ser considerada uma função densidade de probabilidade. Portanto, antes de utilizarmos uma determinada função nesse contexto, devemos verificar se ela satisfaz as condições necessárias para ser classificada como uma função densidade de probabilidade.
 
+
+
 \section{Esperança e Variância}
 
 Até o momento, estudamos como descrever o comportamento de uma variável aleatória por meio de sua função de probabilidade, no caso discreto, ou de sua função densidade de probabilidade, no caso contínuo. Entretanto, muitas vezes estamos interessados em resumir algumas características importantes da distribuição utilizando apenas alguns valores numéricos.
@@ -606,6 +615,51 @@ De maneira resumida, temos
     \displaystyle\sum_x x\mathbb P(X=x),\,\, \text{se $X$ é discreta}\\ \displaystyle\int_{-\infty}^{+\infty}x f_X(x),dx,\,\, \text{se $X$ é contínua}.
 \end{cases}
 \end{equation}
+
+\begin{prop}[Propriedades da esperança]
+    Sejam $X,Y,X_1,\ldots,X_n$ variáveis aleatórias com esperanças finitas e sejam $a,b,a_1,\ldots,a_n\in\mathbb{R}$. Então:
+    \begin{enumerate}
+        \item[(i)] \textbf{Esperança de uma constante:} se $c\in\mathbb{R}$, então $\mathbb{E}[c]=c$ e $\mathbb{E}[cX]=c\mathbb{E}[X]$.
+
+        \item[(ii)] \textbf{Linearidade da esperança:}
+        \begin{equation*}
+            \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
+        \end{equation*}
+        Em particular, $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ e $\mathbb{E}[aX+b]=a\mathbb{E}[X]+b$. A linearidade da esperança não exige independência entre as variáveis aleatórias.
+
+        \item[(iii)] \textbf{Lei da esperança total:}
+        \begin{equation*}
+            \mathbb{E}[X]=\mathbb{E}\left[\mathbb{E}[X\mid Y]\right].
+        \end{equation*}
+        Se $Y$ é discreta, então $\mathbb{E}[X]=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y)$. De forma equivalente, se $A_1,\ldots,A_k$ formam uma partição do espaço amostral, então $\mathbb{E}[X]=\sum_{i=1}^{k}\mathbb{E}[X\mid A_i]\mathbb{P}(A_i)$.
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+Para o item (i), se $c$ é constante, então ela assume o valor $c$ com probabilidade $1$. Logo, no caso discreto, $\mathbb{E}[c]=c\cdot1=c$. Além disso, pela definição de esperança,
+\begin{equation*}
+\mathbb{E}[cX]=\sum_x cx,\mathbb{P}(X=x)=c\sum_x x,\mathbb{P}(X=x)=c\mathbb{E}[X].
+\end{equation*}
+O mesmo argumento vale no caso contínuo, substituindo a soma pela integral.
+
+Para o item (ii), usando novamente a definição de esperança e a distributividade da soma, temos
+\begin{equation*}
+    \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
+\end{equation*}
+Portanto, a esperança de uma soma é a soma das esperanças. Observe que em nenhum momento é necessário supor independência entre as variáveis.
+
+Para o item (iii), suponha inicialmente que $Y$ seja discreta. Pela definição de esperança condicional,
+\begin{align*}
+    \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
+    &=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y) \\
+    &=\sum_y\sum_x x\,\mathbb{P}(X=x\mid Y=y)\mathbb{P}(Y=y) \\
+    &=\sum_x x\sum_y\mathbb{P}(X=x,Y=y)
+    =\sum_x x\,\mathbb{P}(X=x)
+    =\mathbb{E}[X].
+\end{align*}
+Assim, $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$, como queríamos demonstrar.
+
+\end{proof}
 
 \subsection{Variância}
 
@@ -684,6 +738,167 @@ De maneira resumida,
 \end{cases}
 \end{equation*}
 
+
+
+\exercicios
+        \item Seja $X$ uma variável aleatória contínua com função densidade de probabilidade
+  \begin{equation*}
+    f(x) = \frac{2}{(1+x)^3}, \quad x \ge 0,
+  \end{equation*}
+  e $f(x) = 0$ para $x < 0$.
+  \begin{enumerate}
+    \item[(a)] Calcule $\varepsilon > 0$ tal que
+    \begin{equation*}
+      \mathbb{P}(X > \varepsilon) = 2\cdot 10^{-6}.
+    \end{equation*}
+    \item[(b)] Calcule a mediana de $X$, isto é, $m > 0$ tal que
+    \begin{equation*}
+      \mathbb{P}(X > m) = \frac{1}{2}.
+    \end{equation*}
+  \end{enumerate}
+       
+       \item Seja $X$ uma variável aleatória e $(A_i)_{i\geq 0}$ uma sequência de conjuntos. Dado $0<\varepsilon<1$, suponha que $\mathbb{P}(X\notin A_i)\leq \varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que $\mathbb{P}(X\notin \bigcap_{i\geq 0}A_i)<1$.
+        \item Considere uma sequência de lançamentos independentes de uma moeda honesta e de um dado honesto. Para $i=1,\ldots,N$, defina
+\begin{equation*}
+    X_i=
+    \begin{cases}
+        1, & \text{se a moeda resultar em cara},\\
+        0, & \text{se a moeda resultar em coroa},
+    \end{cases}
+    \qquad
+    Y_i=
+    \begin{cases}
+        -1, & \text{se o resultado do dado for par},\\
+        1, & \text{se o resultado do dado for ímpar}.
+    \end{cases}
+\end{equation*}
+Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para $m\leq N$, considere a variável aleatória
+\begin{equation*}
+    Z^{(m)}=\sum_{i=1}^{m}X_iY_i.
+\end{equation*}
+\begin{enumerate}
+    \item[(a)] Determine a distribuição de $Z^{(m)}$.
+    \item[(b)] Calcule $\mathbb E\left[Z^{(m)}\right]$ e $\operatorname{Var}\left(Z^{(m)}\right)$.
+    \item[(c)] Determine $\mathbb P\left(Z^{(m)}=0\right)$ em função de $m$.
+\end{enumerate}
+
+\fimexercicios
+
+\chapter{Vetores aleatórios}
+
+Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. nesse capitulo fazemos um estuda para um par $(X,Y)$, mas que a maiorias dos resultados deste são generalizáveis para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
+
+\begin{exemplo}
+Considere uma sorveteria localizada à beira da praia. Ao final de cada dia, o proprietário registra duas informações: a temperatura máxima atingida no dia, que denotamos por $X$ (em $^\circ$C), e a quantidade de sorvetes vendidos, que denotamos por $Y$. Antes de o dia começar, nenhum desses valores é conhecido, de modo que ambos são variáveis aleatórias definidas sobre o mesmo experimento: observar o dia seguinte.
+
+É natural esperar que essas variáveis não se comportem de forma independente. Em dias mais quentes, as vendas tendem a ser maiores, enquanto em dias frios ou chuvosos tendem a ser menores. No entanto, essa relação não é determinística: um dia de $35^\circ$C pode registrar poucas vendas se, por exemplo, chover durante a tarde.
+
+Suponha que o proprietário estude $X$ e $Y$ separadamente. O estudo de $X$ revela o comportamento do clima da cidade, e o estudo de $Y$ revela o volume típico de vendas. Contudo, nenhuma dessas análises isoladas permite responder a perguntas como:
+\begin{itemize}
+    \item Dado que a previsão para amanhã é de $32^\circ$C, qual a quantidade esperada de sorvetes vendidos?
+    \item Qual a probabilidade de que a temperatura ultrapasse $30^\circ$C \textbf{e} sejam vendidos mais de $200$ sorvetes, isto é, quanto vale $\mathbb P(X > 30,\, Y > 200)$?
+\end{itemize}
+
+Para respondê-las, é necessário conhecer o comportamento conjunto do par $(X,Y)$. O comportamento individual de cada variável não descreve a relação entre elas, e é justamente essa relação que interessa ao proprietário.
+
+Além disso, poderíamos enriquecer o modelo incluindo outras variáveis observadas no mesmo dia, como $X_3$, o número de pessoas na praia, e $X_4$, uma variável indicadora de fim de semana. Nesse caso, passaríamos a estudar o vetor aleatório $\textbf{X} = (X_1, X_2, X_3, X_4)$, com $X_1 = X$ e $X_2 = Y$.
+\end{exemplo}
+
+A partir desta introdução definimos o conceito de distribuição de um vetor aleatório. 
+
+\begin{defin}[Vetor aleatório]
+    Seja $\Omega$ o espaço amostral de um experimento aleatório, com probabilidade $\mathbb P$. Dizemos que $\textbf{X} = (X_1, \dots, X_n)$ é um \textit{vetor aleatório} se cada componente $X_i$, $i = 1, \dots, n$, for uma variável aleatória definida em $\Omega$. Assim, $\textbf{X}$ associa a cada $\omega \in \Omega$ o ponto $\textbf{X}(\omega) = (X_1(\omega), \dots, X_n(\omega)) \in \mathbb{R}^n$.
+\end{defin}
+
+\begin{defin}[Distribuição conjunta]
+    A \textit{distribuição conjunta} de $\textbf{X}$ é a regra que atribui a cada região $A \subset \mathbb{R}^n$ a probabilidade $\mathbb P(\textbf{X} \in A) = \mathbb P(\{\omega \in \Omega : \textbf{X}(\omega) \in A\})$.
+\end{defin}
+
+\begin{defin}[Função de distribuição conjunta]
+    A \textit{função de distribuição conjunta} de $\textbf{X}$ é a função $F_{\textbf{X}} : \mathbb{R}^n \to [0,1]$ dada por
+    \begin{equation*}
+        F_{\textbf{X}}(x_1, \dots, x_n) = \mathbb P(X_1 \leq x_1, \dots, X_n \leq x_n), \quad (x_1, \dots, x_n) \in \mathbb{R}^n.
+    \end{equation*}
+\end{defin}
+\begin{enumerate}
+    
+    Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = P(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. O exemplo abaixo mostra um exemplo de como construir as distribuições.
+
+    \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é $\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$, com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
+\begin{center}
+    \begin{tabular}{c|cccccccc}
+        $\omega$ & $CCC$ & $CCK$ & $CKC$ & $CKK$ & $KCC$ & $KCK$ & $KKC$ & $KKK$ \\ \hline
+        $X(\omega)$ & $3$ & $2$ & $2$ & $1$ & $2$ & $1$ & $1$ & $0$ \\
+        $Y(\omega)$ & $1$ & $1$ & $1$ & $1$ & $0$ & $0$ & $0$ & $0$
+    \end{tabular}
+\end{center}
+Em seguida, para cada par $(x,y)$, identificamos o evento $\{X = x, Y = y\}$ e somamos as probabilidades dos resultados que o compõem, obtendo $p(x,y) = \mathbb{P}(X = x, Y = y)$:
+\begin{equation*}
+    \begin{aligned}
+        p(0,0) &= \mathbb{P}(\{KKK\}) = 1/8, & p(0,1) &= \mathbb{P}(\emptyset) = 0, \\
+        p(1,0) &= \mathbb{P}(\{KCK, KKC\}) = 2/8, & p(1,1) &= \mathbb{P}(\{CKK\}) = 1/8, \\
+        p(2,0) &= \mathbb{P}(\{KCC\}) = 1/8, & p(2,1) &= \mathbb{P}(\{CCK, CKC\}) = 2/8, \\
+        p(3,0) &= \mathbb{P}(\emptyset) = 0, & p(3,1) &= \mathbb{P}(\{CCC\}) = 1/8.
+    \end{aligned}
+\end{equation*}
+Note que $p(3,0) = 0$, pois obter três caras exige cara no primeiro lançamento, e $p(0,1) = 0$, pois cara no primeiro lançamento implica ao menos uma cara. Além disso, $\sum_{x}\sum_{y} p(x,y) = 1$, como esperado. Organizando esses valores, obtemos
+\begin{center}
+    \begin{tabular}{c|cccc}
+        $y \backslash x$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+        $0$ & $1/8$ & $2/8$ & $1/8$ & $0$ \\
+        $1$ & $0$ & $1/8$ & $2/8$ & $1/8$
+    \end{tabular}
+\end{center}
+A partir da tabela, calcula-se qualquer probabilidade envolvendo o par. Por exemplo, $F_{X,Y}(1,0) = \mathbb{P}(X \leq 1, Y \leq 0) = p(0,0) + p(1,0) = 3/8$ e $\mathbb{P}(X \geq 2, Y = 1) = p(2,1) + p(3,1) = 3/8$.
+
+\item[(b)] \textbf{Caso contínuo.} Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = x + y$ para $0 \leq x, y \leq 1$ e $f(x,y) = 0$ caso contrário. Note que $f \geq 0$ e $\int_0^1 \int_0^1 (x + y)\,dy\,dx = 1$. Para $0 \leq x, y \leq 1$, temos $F_{X,Y}(x,y) = \int_0^x \int_0^y (s + t)\,dt\,ds = \int_0^x (sy + y^2/2)\,ds = xy(x + y)/2$. Considerando as demais regiões do plano, obtemos
+        \begin{equation*}
+            F_{X,Y}(x,y) = \begin{cases} 0, & x < 0 \text{ ou } y < 0, \\ xy(x + y)/2, & 0 \leq x, y \leq 1, \\ x(x + 1)/2, & 0 \leq x \leq 1,\ y > 1, \\ y(y + 1)/2, & x > 1,\ 0 \leq y \leq 1, \\ 1, & x > 1,\ y > 1. \end{cases}
+        \end{equation*}
+        A densidade também permite calcular probabilidades de regiões mais gerais. Por exemplo, $\mathbb{P}(X + Y \leq 1) = \int_0^1 \int_0^{1-x} (x + y)\,dy\,dx = \frac{1}{2}\int_0^1 (1 - x^2)\,dx = 1/3$.
+\end{enumerate}
+
+Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em saber o quanto uma pode dependente da outra, ou até mesmo se essas são independentes. Sobre essa ideia é que estudamos a média da distribuição condicional, a qual chamamos de Esperança condicional. 
+
+\begin{defin}[Distribuição condicional -- caso discreto]
+    Sejam $X$ e $Y$ variáveis aleatórias discretas com função de probabilidade conjunta $p(x,y)$ e seja $p_Y(y) = \sum_x p(x,y)$ a função de probabilidade marginal de $Y$. Para cada $y$ tal que $p_Y(y) > 0$, a \textit{função de probabilidade condicional} de $X$ dado $Y = y$ é definida por
+    \begin{equation*}
+        p_{X|Y}(x|y) = \mathbb{P}(X = x \mid Y = y) = \frac{\mathbb{P}(X = x, Y = y)}{\mathbb{P}(Y = y)}.
+    \end{equation*}
+\end{defin}
+
+\begin{defin}[Distribuição condicional -- caso contínuo]
+    Sejam $X$ e $Y$ variáveis aleatórias contínuas com densidade conjunta $f(x,y)$ e seja $f_Y(y) = \int_{-\infty}^{\infty} f(x,y)\,dx$ a densidade marginal de $Y$. Para cada $y$ tal que $f_Y(y) > 0$, a \textit{densidade condicional} de $X$ dado $Y = y$ é definida por
+    \begin{equation*}
+        f_{X|Y}(x|y) = \frac{f(x,y)}{f_Y(y)}.
+    \end{equation*}
+\end{defin}
+
+Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probabilidade (ou densidade) em $x$, pois é não negativa e $\sum_x p_{X|Y}(x|y) = 1$ (ou $\int_{-\infty}^{\infty} f_{X|Y}(x|y)\,dx = 1$). Assim, probabilidades condicionais são obtidas por $\mathbb{P}(X \in A \mid Y = y) = \sum_{x \in A} p_{X|Y}(x|y)$ no caso discreto e $\mathbb{P}(X \in A \mid Y = y) = \int_A f_{X|Y}(x|y)\,dx$ no caso contínuo. Analogamente, define-se a distribuição condicional de $Y$ dado $X = x$, trocando os papéis de $X$ e $Y$.
+
+
+\begin{obs}
+    No caso contínuo, $\mathbb{P}(Y = y) = 0$ para todo $y$, de modo que a definição elementar de probabilidade condicional não se aplica diretamente. A densidade $f_{X|Y}(x|y)$ deve ser entendida como o limite de $\mathbb{P}(X \leq x \mid y < Y \leq y + h)$, derivado em $x$, quando $h \to 0$, o que justifica a analogia com o caso discreto.
+\end{obs}
+
+\section{Esperança Condicional}
+
+    A \textbf{esperança condicional} permite calcular o valor esperado de uma variável aleatória quando alguma informação adicional é conhecida. Em outras palavras, enquanto $\mathbb{E}[X]$ representa o comportamento médio de $X$ sem qualquer informação adicional, $\mathbb{E}[X\mid Y=y]$ representa o comportamento médio de $X$ quando sabemos que a variável aleatória $Y$ assumiu o valor $y$.
+
+    No caso em que $X$ e $Y$ são variáveis aleatórias discretas, com $\mathbb{P}(Y=y)>0$, definimos
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=y]=\sum_x x\,\mathbb{P}(X=x\mid Y=y).
+    \end{equation*}
+    Portanto, o cálculo é feito exatamente como no caso da esperança usual, mas substituímos a distribuição de $X$ pela distribuição condicional de $X$ dado $Y=y$.
+
+    De forma semelhante, se $X$ e $Y$ são variáveis aleatórias contínuas, a esperança condicional de $X$ dado $Y=y$ é dada por
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=y]=\int_{-\infty}^{\infty}x f_{X\mid Y}(x\mid y)\,dx,
+    \end{equation*}
+    desde que a integral exista, onde $f_{X\mid Y}(x\mid y)$ é a densidade condicional de $X$ dado $Y=y$.
+
+    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. Essa ideia é fundamental para a lei da esperança total, que estabelece que $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$.
+
 \section{Correlação entre Variáveis}
 
 A correlação é uma medida utilizada para quantificar a intensidade e a direção da relação linear entre duas variáveis aleatórias. Antes de defini-la formalmente, é conveniente introduzir a \textbf{covariância}. Sejam $X$ e $Y$ duas variáveis aleatórias com esperanças finitas. A covariância entre $X$ e $Y$ é definida por
@@ -713,38 +928,6 @@ O coeficiente de correlação satisfaz $-1\leq\rho_{X,Y}\leq1$. Valores de $\rho
 \end{figure}
 
 É importante destacar que $\rho_{X,Y}=0$ não significa, em geral, que $X$ e $Y$ sejam independentes. Variáveis podem possuir uma forte relação não linear e, ainda assim, apresentar correlação igual a zero. Por outro lado, se $X$ e $Y$ são independentes e possuem segundos momentos finitos, então $\operatorname{Cov}(X,Y)=0$ e, consequentemente, $\rho_{X,Y}=0$, desde que ambas possuam variâncias positivas. Portanto, a correlação deve ser interpretada especificamente como uma medida de \textbf{associação linear}, e não como uma medida geral de dependência entre variáveis aleatórias.
-
-\exercicios
-
-    \item Considere uma sequência de lançamentos independentes de uma moeda honesta e de um dado honesto. Para $i=1,\ldots,N$, defina
-\begin{equation*}
-    X_i=
-    \begin{cases}
-        1, & \text{se a moeda resultar em cara},\\
-        0, & \text{se a moeda resultar em coroa},
-    \end{cases}
-    \qquad
-    Y_i=
-    \begin{cases}
-        -1, & \text{se o resultado do dado for par},\\
-        1, & \text{se o resultado do dado for ímpar}.
-    \end{cases}
-\end{equation*}
-Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para $m\leq N$, considere a variável aleatória
-\begin{equation*}
-    Z^{(m)}=\sum_{i=1}^{m}X_iY_i.
-\end{equation*}
-\begin{enumerate}
-    \item[(a)] Determine a distribuição de $Z^{(m)}$.
-    \item[(b)] Calcule $\mathbb E\left[Z^{(m)}\right]$ e $\operatorname{Var}\left(Z^{(m)}\right)$.
-    \item[(c)] Determine $\mathbb P\left(Z^{(m)}=0\right)$ em função de $m$.
-\end{enumerate}
-
-\fimexercicios
-
-
-
-
 
 
 
