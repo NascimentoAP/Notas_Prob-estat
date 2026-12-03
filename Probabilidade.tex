@@ -802,10 +802,11 @@ A partir desta introdução definimos o conceito de distribuição de um vetor a
         F_{\textbf{X}}(x_1, \dots, x_n) = \mathbb P(X_1 \leq x_1, \dots, X_n \leq x_n), \quad (x_1, \dots, x_n) \in \mathbb{R}^n.
     \end{equation*}
 \end{defin}
-\begin{enumerate}
-    
-    Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = P(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. O exemplo abaixo mostra um exemplo de como construir as distribuições.
 
+\begin{exemplo}[Discreto $\times$ Contínuo]
+    
+Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = P(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. O exemplo abaixo mostra um exemplo de como construir as distribuições.
+\begin{enumerate}
     \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é $\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$, com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
 \begin{center}
     \begin{tabular}{c|cccccccc}
@@ -839,6 +840,7 @@ A partir da tabela, calcula-se qualquer probabilidade envolvendo o par. Por exem
         \end{equation*}
         A densidade também permite calcular probabilidades de regiões mais gerais. Por exemplo, $\mathbb{P}(X + Y \leq 1) = \int_0^1 \int_0^{1-x} (x + y)\,dy\,dx = \frac{1}{2}\int_0^1 (1 - x^2)\,dx = 1/3$.
 \end{enumerate}
+\end{exemplo}
 
 Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em saber o quanto uma pode dependente da outra, ou até mesmo se essas são independentes. Sobre essa ideia é que estudamos a média da distribuição condicional, a qual chamamos de Esperança condicional. 
 
