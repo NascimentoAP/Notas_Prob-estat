@@ -626,12 +626,6 @@ De maneira resumida, temos
             \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
         \end{equation*}
         Em particular, $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ e $\mathbb{E}[aX+b]=a\mathbb{E}[X]+b$. A linearidade da esperança não exige independência entre as variáveis aleatórias.
-
-        \item[(iii)] \textbf{Lei da esperança total:}
-        \begin{equation*}
-            \mathbb{E}[X]=\mathbb{E}\left[\mathbb{E}[X\mid Y]\right].
-        \end{equation*}
-        Se $Y$ é discreta, então $\mathbb{E}[X]=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y)$. De forma equivalente, se $A_1,\ldots,A_k$ formam uma partição do espaço amostral, então $\mathbb{E}[X]=\sum_{i=1}^{k}\mathbb{E}[X\mid A_i]\mathbb{P}(A_i)$.
     \end{enumerate}
 \end{prop}
 
@@ -647,18 +641,6 @@ Para o item (ii), usando novamente a definição de esperança e a distributivid
     \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
 \end{equation*}
 Portanto, a esperança de uma soma é a soma das esperanças. Observe que em nenhum momento é necessário supor independência entre as variáveis.
-
-Para o item (iii), suponha inicialmente que $Y$ seja discreta. Pela definição de esperança condicional,
-\begin{align*}
-    \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
-    &=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y) \\
-    &=\sum_y\sum_x x\,\mathbb{P}(X=x\mid Y=y)\mathbb{P}(Y=y) \\
-    &=\sum_x x\sum_y\mathbb{P}(X=x,Y=y)
-    =\sum_x x\,\mathbb{P}(X=x)
-    =\mathbb{E}[X].
-\end{align*}
-Assim, $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$, como queríamos demonstrar.
-
 \end{proof}
 
 \subsection{Variância}
@@ -876,10 +858,7 @@ Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados e
 
 Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probabilidade (ou densidade) em $x$, pois é não negativa e $\sum_x p_{X|Y}(x|y) = 1$ (ou $\int_{-\infty}^{\infty} f_{X|Y}(x|y)\,dx = 1$). Assim, probabilidades condicionais são obtidas por $\mathbb{P}(X \in A \mid Y = y) = \sum_{x \in A} p_{X|Y}(x|y)$ no caso discreto e $\mathbb{P}(X \in A \mid Y = y) = \int_A f_{X|Y}(x|y)\,dx$ no caso contínuo. Analogamente, define-se a distribuição condicional de $Y$ dado $X = x$, trocando os papéis de $X$ e $Y$.
 
-
-\begin{obs}
     No caso contínuo, $\mathbb{P}(Y = y) = 0$ para todo $y$, de modo que a definição elementar de probabilidade condicional não se aplica diretamente. A densidade $f_{X|Y}(x|y)$ deve ser entendida como o limite de $\mathbb{P}(X \leq x \mid y < Y \leq y + h)$, derivado em $x$, quando $h \to 0$, o que justifica a analogia com o caso discreto.
-\end{obs}
 
 \section{Esperança Condicional}
 
@@ -897,7 +876,102 @@ Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probab
     \end{equation*}
     desde que a integral exista, onde $f_{X\mid Y}(x\mid y)$ é a densidade condicional de $X$ dado $Y=y$.
 
-    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. Essa ideia é fundamental para a lei da esperança total, que estabelece que $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$.
+    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. O Exemplo mostra a influencia de uma variável $Y$ para o lançamento de um dado
+
+    \begin{exemplo}
+    Lança-se um dado honesto. Seja $X$ o resultado obtido e
+    $Y=\mathbf{1}_{\{X \text{ é par}\}}$. Então
+    $\mathbb{E}[X]=\frac{1+2+\cdots+6}{6}=3{,}5$, enquanto
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=1]=\frac{2+4+6}{3}=4
+        \qquad\text{e}\qquad
+        \mathbb{E}[X\mid Y=0]=\frac{1+3+5}{3}=3.
+    \end{equation*}
+    Logo $\mathbb{E}[X\mid Y]$ é a variável aleatória que vale $4$ com
+    probabilidade $1/2$ e $3$ com probabilidade $1/2$; em particular,
+    $\mathbb{E}[X\mid Y]\neq\mathbb{E}[X]$. 
+\end{exemplo}
+
+Uma maneira bem eficiente de recuperar a esperança é via Teorema\ref{teo:lei-esp-tot}. 
+
+    \begin{teo}[Lei da esperança total]
+    \label{teo:lei-esp-tot}
+    Sejam $X$ e $Y$ variáveis aleatórias definidas no mesmo espaço de
+    probabilidade $(\Omega,\mathcal{F},\mathbb{P})$, com $\mathbb{E}|X|<\infty$.
+    Então
+    \begin{equation*}
+        \mathbb{E}[X]=\mathbb{E}\left[\mathbb{E}[X\mid Y]\right].
+    \end{equation*}
+    Se $Y$ é discreta, então
+    $\mathbb{E}[X]=\sum_y\mathbb{E}[X\mid Y=y]\,\mathbb{P}(Y=y)$, onde a soma
+    percorre os valores $y$ com $\mathbb{P}(Y=y)>0$. De forma equivalente, se
+    $A_1,\ldots,A_k$ formam uma partição do espaço amostral $\Omega$ (isto é,
+    são eventos disjuntos dois a dois com $\bigcup_{i=1}^{k}A_i=\Omega$) e
+    $\mathbb{P}(A_i)>0$ para todo $i$, então
+    $\mathbb{E}[X]=\sum_{i=1}^{k}\mathbb{E}[X\mid A_i]\,\mathbb{P}(A_i)$.
+    Se $Y$ é absolutamente contínua com densidade $f_Y$, então
+    $\mathbb{E}[X]=\int_{-\infty}^{\infty}\mathbb{E}[X\mid Y=y]\,f_Y(y)\,dy$.
+\end{teo}
+
+\begin{proof}
+    Suponha inicialmente que $Y$ seja discreta. Pela definição de esperança condicional,
+\begin{align*}
+    \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
+    &=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y) \\
+    &=\sum_y\sum_x x\,\mathbb{P}(X=x\mid Y=y)\mathbb{P}(Y=y) \\
+    &=\sum_x x\sum_y\mathbb{P}(X=x,Y=y)
+    =\sum_x x\,\mathbb{P}(X=x)
+    =\mathbb{E}[X].
+\end{align*}
+Assim, $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$, como queríamos demonstrar.
+\end{proof}
+Se retomarmos o Exemplo anterior temos: 
+    \begin{equation*}
+        \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
+        =4\cdot\tfrac{1}{2}+3\cdot\tfrac{1}{2}=3{,}5=\mathbb{E}[X],
+    \end{equation*}
+    como afirma a Lei da Esperança Total.
+
+\begin{exemplo}[Erro de um classificador de spam]
+    Em um problema de \emph{classificação}, observamos características $X$
+    de um objeto e queremos prever seu rótulo $Y$. Um \emph{classificador}
+    é uma função $h:\mathcal{X}\to\{0,1\}$ que, a partir de $X$, produz um
+    palpite $h(X)$ para $Y$. Ele acerta quando $h(X)=Y$ e erra quando
+    $h(X)\neq Y$.
+
+    Considere e-mails, com $Y=1$ se o e-mail é spam e $Y=0$ caso contrário.
+    Seja $X=\mathbf{1}_{\{\text{o e-mail contém a palavra ``grátis''}\}}$ e
+    considere o classificador $h(X)=X$, isto é, declara-se spam todo e-mail
+    que contém ``grátis''. Suponha que
+    \begin{equation*}
+        \mathbb{P}(Y=1)=0{,}3,\qquad
+        \mathbb{P}(X=0\mid Y=1)=0{,}10,\qquad
+        \mathbb{P}(X=1\mid Y=0)=0{,}02.
+    \end{equation*}
+
+    Seja $L=\mathbf{1}_{\{h(X)\neq Y\}}$ a perda 0-1. Então
+    $\mathbb{E}[L]=\mathbb{P}(h(X)\neq Y)$ é a \emph{taxa de erro} do
+    classificador. Dentro de cada classe,
+    \begin{align*}
+        \mathbb{E}[L\mid Y=1]&=\mathbb{P}(X=0\mid Y=1)=0{,}10
+            &&\text{(falso negativo)},\\
+        \mathbb{E}[L\mid Y=0]&=\mathbb{P}(X=1\mid Y=0)=0{,}02
+            &&\text{(falso positivo)}.
+    \end{align*}
+    Como $\{Y=1\}$ e $\{Y=0\}$ formam uma partição de $\Omega$, a Lei da
+    Esperança Total fornece
+    \begin{equation*}
+        \mathbb{E}[L]
+        =\mathbb{E}[L\mid Y=1]\,\mathbb{P}(Y=1)+\mathbb{E}[L\mid Y=0]\,\mathbb{P}(Y=0)
+        =0{,}10\cdot 0{,}3+0{,}02\cdot 0{,}7=0{,}044.
+    \end{equation*}
+    Assim, o classificador erra $4{,}4\%$ dos e-mails. Note, porém, que ele
+    deixa passar $10\%$ dos spams: o erro global é uma média ponderada dos
+    erros por classe e pode esconder um desempenho ruim na classe menos
+    frequente. Além disso, se a proporção de spam passar a ser $0{,}6$ e os
+    erros por classe se mantiverem, o novo erro será
+    $0{,}10\cdot 0{,}6+0{,}02\cdot 0{,}4=0{,}068$.
+\end{exemplo}
 
 \section{Correlação entre Variáveis}
 

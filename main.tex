@@ -18,7 +18,7 @@
 \usepackage{color}
 \usepackage{tikz}
 \usepackage{float}
-\usepackage{fancyheadings}
+\usepackage{fancyhdr} % substitui o antigo fancyheadings
 \usepackage{subfigure}
 \usepackage{indentfirst}[1.25]
 \usepackage{url}
@@ -65,7 +65,20 @@
 \newtheorem{prop}{Proposição}
 \newtheorem{lema}{Lema}
 \newtheorem{corolario}{Corolário}
-\newcommand{\exemplo}{\textbf{Exemplo.}}
+\theoremstyle{definition}
+\newtheorem{exemp}{Exemplo}[chapter]
+% \begin{exemplo}[título] ... \end{exemplo} fica numerado;
+% \exemplo sozinho continua escrevendo "Exemplo."
+\makeatletter
+\def\@exnome{exemplo}
+\newcommand{\exemplo}{%
+  \ifx\@currenvir\@exnome
+    \expandafter\exemp
+  \else
+    \textbf{Exemplo.}%
+  \fi}
+\def\endexemplo{\endexemp}
+\makeatother
 \newcommand{\exercicio}{\textbf{Exercício}}
 \newcommand{\exercR}{\textbf{Exercício Resolvido}}
 \usepackage{graphicx}
