@@ -3,29 +3,29 @@
 
 
 \section{Histórico}
-\inic A primeira manifestação foi dada por meio de jogos de dados, mas não é um dado qualquer era o conhecido como astrágalo, pequeno osso do tarso, situado entre a tíbia e o calcâneo. Este era usado como uma espécie de ``dado".
+\inic A primeira manifestação foi dada por meio de jogos de dados, mas não com um dado qualquer: era o conhecido como astrágalo, pequeno osso do tarso, situado entre a tíbia e o calcâneo. Este era usado como uma espécie de ``dado''.
 
     \begin{figure}[h]
-    \caption{Ástragalo}
+    \caption{Astrágalo}
 		\centering\includegraphics[scale=1]{figuras/astralagos}
 	\end{figure}
 	
-\inic Usava-se o astrágalo para: previsão do futuro, divisão de heranças e disputas esportivas. As pesquisa na área de probabilidade iniciaram com Edmond Halley (1656 - 1665) e Girolamo Cardano (1570), quando estes estavam preocupados em fazer estimativas de taxas de seguro de vida. Depois disso, muito da teoria rigorosa foi desenvolvida pela família Bernoulli, mais especificamente com Daniel Bernoulli.
+\inic Usava-se o astrágalo para: previsão do futuro, divisão de heranças e disputas esportivas. As pesquisas na área de probabilidade iniciaram com Girolamo Cardano (1501--1576), que estudou jogos de azar, e Edmond Halley (1656--1742), que construiu tábuas de mortalidade usadas no cálculo de seguros de vida. Muito da teoria foi desenvolvida pela família Bernoulli, com destaque para Jacob Bernoulli (1655--1705) e Daniel Bernoulli (1700--1782).
 
-\section{Experimentos Aleatório}
-\begin{defin}[Experimento aleatórios]
-São aqueles que ao serem repetidos nas mesmas condições não produzem os mesmos resultados.
+\section{Experimentos Aleatórios}
+\begin{defin}[Experimento aleatório]
+São aqueles que, ao serem repetidos nas mesmas condições, podem produzir resultados diferentes.
 \end{defin} 
 \begin{enumerate}
 		\item[(i)] Retiradas de peças em um lote de peças numa fábrica, verificar quais são defeituosas;
 		\item[(ii)] Escolher uma pessoa em um estádio de futebol para participar da partida;
-		\item[(iii)] Verificar quantas toneladas de lixo foram depositados em um determinado local;
+		\item[(iii)] Verificar quantas toneladas de lixo foram depositadas em um determinado local;
 		\item [(iv)] Lançar um dado e verificar qual a face que se encontra voltada para cima;
 		\item [(v)] Verificar se em um determinado dia choverá ou não.
 	\end{enumerate}
 Não são experimentos aleatórios
 	\begin{enumerate}
-		\item[(i)] Lançar uma pedra para o cima e verificar o que acontece;
+		\item[(i)] Lançar uma pedra para cima e verificar o que acontece;
 		\item[(ii)] Dar partida num carro e verificar a distância percorrida após 10 segundos.
 	\end{enumerate}
 \inic Estaremos interessados em experimentos aleatórios, onde predomina a incerteza. 
@@ -33,11 +33,11 @@ Não são experimentos aleatórios
 \begin{defin}[Espaço Amostral]
 Denominamos espaço amostral associado a um experimento $\varepsilon$ o conjunto $\mathnormal{S}$ ou $\mathnormal{\Omega}$ de seus possíveis resultados.
 \end{defin}
-Isto é, listamos todos os possíveis resultados de um experimento aleatório temos o espaço amostral.
+Isto é, ao listar todos os possíveis resultados de um experimento aleatório, temos o espaço amostral.
 
 \begin{enumerate}
 		\item[(i)] Lançamento de um dado possui espaço amostral $\mathnormal{\Omega} = \{1,2,3,4,5,6\}$;
-		\item[(ii)]  Em uma moeda, represente $\mathnormal{K}$ o número de coroas e $\mathnormal{C}$ o número de cara. Verifica-se a face que caiu para cima, o espaço amostral é $\mathnormal{\Omega} = \{\mathnormal{C},\mathnormal{K}\}$;
+		\item[(ii)]  Em uma moeda, sejam $\mathnormal{K}$ a face coroa e $\mathnormal{C}$ a face cara. Verifica-se a face que caiu para cima, o espaço amostral é $\mathnormal{\Omega} = \{\mathnormal{C},\mathnormal{K}\}$;
 		\item[(iii)] Sejam as condições do item (ii), suponha duas moedas, o espaço amostral é
 		$$\mathnormal{\Omega} = \{\mathnormal{CC,CK,KC,KK}\}$$
 		\item[(iv)] Três peças são retiradas de uma linha de produção. Cada peça é classificada como boa ($\mathnormal{B}$) ou defeituosa ($\mathnormal{D}$), o espaço amostral associado a esse experimento é dado por 
@@ -68,11 +68,11 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
 
 \begin{enumerate}
 	\item[(i)] No experimento de retirada de peças de um lote, seja o evento $\mathnormal{E}$: Retirar duas peças boas, o conjunto $\mathnormal{E}$ é dado por $\mathnormal{E}=\{\mathnormal{BBD}, \mathnormal{BDB}, \mathnormal{DBB}\}$;
-	\item[(ii)] Considere o experimento lançar a moeda até dar cara, e defina os evento $\mathnormal{E}_1$: Dar cara no lançamento múltiplo de 2. Temos os conjuntos $\mathnormal{E}_1 = \{\mathnormal{KC,KKKC, KKKKKC,} \dots \}$;
-	\item[(iii)] Escolhe-se um animal de um determinada região dada, temos o evento: ``o animal é uma felino".
-	\item [(iv)] Em um conjunto de pessoas, escolhe-se uma ao acaso, e temos o evento: ``A pessoa é mulher"
+	\item[(ii)] Considere o experimento lançar a moeda até dar cara, e defina o evento $\mathnormal{E}_1$: Dar cara no lançamento múltiplo de 2. Temos os conjuntos $\mathnormal{E}_1 = \{\mathnormal{KC,KKKC, KKKKKC,} \dots \}$;
+	\item[(iii)] Escolhe-se um animal de uma determinada região, temos o evento: ``o animal é um felino''.
+	\item [(iv)] Em um conjunto de pessoas, escolhe-se uma ao acaso, e temos o evento: ``A pessoa é mulher''
 \end{enumerate}
-\inic Nosso objetivo é modelar os eventos e comparar com o espaço amostral. Calcular probabilidades é medir um fato aleatório e descrevermos qual destes é mais provável de ocorrer tal atitude ajuda a na tomada de decisões.
+\inic Nosso objetivo é modelar os eventos e comparar com o espaço amostral. Calcular probabilidades é medir fatos aleatórios e descrever quais deles são mais prováveis de ocorrer, o que ajuda na tomada de decisões.
 
 \subsection{Operações com Eventos}
 \begin{enumerate}
@@ -86,7 +86,7 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
 	\item [(ii)] A interseção de dois eventos $\mathnormal{A}$ e $\mathnormal{B}$, denotada por $\mathnormal{A} \cap \mathnormal{B}$, é o evento que ocorre quando ambos ocorrem;
 	
 	\begin{figure}[H]
-    \caption{União de dois eventos}
+    \caption{Interseção de dois eventos}
 		\centering\includegraphics[scale=1]{figuras/inter}
 	\end{figure}
 	
@@ -96,7 +96,7 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
 		\centering\includegraphics[scale=1]{figuras/comp.png}
 	\end{figure}
 \end{enumerate}
-\inic Note que para (iii) a interseção não está em $A^c$ apesar de estar em $B$. Outra observação importante é que se $A\cap B = \phi$ então chamamos $A$ e $B$ de mutuamente exclusivos, isto é, eventos que não podem ocorrer juntos. Agora apresentaremos o Lema \ref{lema1} que pode ser muito útil quando se fala em manipulações com conjuntos. 
+\inic Note que para (iii) a interseção não está em $A^c$ apesar de estar em $B$. Outra observação importante é que se $A\cap B = \emptyset$ então chamamos $A$ e $B$ de mutuamente exclusivos, isto é, eventos que não podem ocorrer juntos. Agora apresentaremos o Lema \ref{lema1} que pode ser muito útil quando se fala em manipulações com conjuntos. 
 
 \begin{lema}
 \label{lema1} Sejam $\mathnormal{A,B}$ e $\mathnormal{C}$ eventos de um espaço amostral $\mathnormal{\Omega}$, são válidas as relações
@@ -107,7 +107,7 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
 		\item[(iv)] $\mathnormal{(A \cap B)^c = A^c \cup B^c}$.
 	\end{enumerate}
 \end{lema}
-\inic A demonstração do Lema \ref{lema1} é facilmente encontrada em \cite{magalhaes2006probabilidade}, e também pode ser notada na forma dos diagramas de Veen. Faremos agora uma breve análise ``filosófica" a respeito do conceito de probabilidade esta que tem diversas abordagens. 
+\inic A demonstração do Lema \ref{lema1} é facilmente encontrada em \cite{magalhaes2006probabilidade}, e também pode ser notada na forma dos diagramas de Venn. Faremos agora uma breve análise ``filosófica'' a respeito do conceito de probabilidade esta que tem diversas abordagens. 
 
 \section{Probabilidade Subjetiva}
 \inic É a probabilidade que é baseada na crença do observador.
@@ -120,28 +120,31 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
     
    Quando se trata de probabilidade subjetiva, cada observador possui uma crença distinta ou, em casos raros, semelhante; isto é, a opinião do pesquisador é levada em consideração. Embora, em alguns casos, essa abordagem possa ser eficiente, ela apresenta um caráter científico bastante limitado.
  
-\section{Probabilidade Axiomática - Komogorov}
+\section{Probabilidade Axiomática - Kolmogorov}
 
 Probabilidade de um evento $\mathnormal{A}$, denotada por $\mathbb{P}(\mathnormal{A})$,  é uma função definida em uma classe de eventos $\mathcal{F}$ de $\mathnormal{\Omega}$ que satisfaz as seguintes condições:	
 	\begin{enumerate}
 		\item[(i)] $\mathbb{P}(\mathnormal{A}) \geq 0$;
-		\item[(ii)] Se $(\mathnormal{A_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivo, então:
+		\item[(ii)] Se $(\mathnormal{A_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivos, então:
 		\begin{equation*}	        \mathbb{P}\left(\bigcup_{\mathnormal{n}\geq 1}\mathnormal{A_n}\right) =  \displaystyle \sum_{\mathnormal{n}\geq 1} \mathbb{P}(\mathnormal{A_n}), 
 			\end{equation*}
 			em particular $\mathbb{P}(\mathnormal{A}_1 \cup \mathnormal{A}_2) = \mathbb{P}(\mathnormal{A}_1) + \mathbb{P}(\mathnormal{A}_2)$
 			\item[(iii)] $\mathbb{P}(\mathnormal{\Omega}) = 1$.
 		\end{enumerate}
-\inic Com base nesses axiomas, podemos admitir que $0 \leq \mathbb{P}(A) \leq 1$ para qualquer evento $A$. Em outras palavras, a probabilidade de um evento será, no máximo, 1 (evento certo) e, no mínimo, 0 (evento impossível). A abordagem axiomática da probabilidade tem como principal objetivo estabelecer bases rígidas para o estudo de fenômenos aleatórios, ou seja, definir regras que devem ser respeitadas para que a teoria mantenha sua coerência dentro da lógica científica.
+\inic Com base nesses axiomas, podemos mostrar que $0 \leq \mathbb{P}(A) \leq 1$ para qualquer evento $A$. Em outras palavras, a probabilidade de um evento será, no máximo, 1 (evento certo) e, no mínimo, 0 (evento impossível). A abordagem axiomática da probabilidade tem como principal objetivo estabelecer bases rígidas para o estudo de fenômenos aleatórios, ou seja, definir regras que devem ser respeitadas para que a teoria mantenha sua coerência dentro da lógica científica.
 
 
 \section{Probabilidade Frequentista}
 
-Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que o evento $\mathnormal{A}$ ocorreu nas $|\Omega|=\mathnormal{N}$ repetições do experimento. Denominamos probabilidade de $\mathnormal{A}$, denotada por $\mathbb{P}(\mathnormal{A})$, à razão: 
+Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que o evento $\mathnormal{A}$ ocorreu em $\mathnormal{N}$ repetições do experimento. Denominamos probabilidade de $\mathnormal{A}$, denotada por $\mathbb{P}(\mathnormal{A})$, à razão: 
 	\begin{equation*}
 			\mathbb{P}(\mathnormal{A}) = \frac{\mathnormal{n(A)}}{\mathnormal{N}}.
 		\end{equation*}
         
 	Uma pergunta que pode surgir é: por que não usar sempre a probabilidade baseada em frequências, já que ela é a abordagem mais experimental possível? A resposta é simples: nem sempre isso é viável. Para que um pesquisador utilize a probabilidade frequentista, é necessário que o experimento aleatório seja realizado sempre nas mesmas condições, o que muitas vezes é impraticável — para não dizer impossível. Um exemplo típico é o cálculo da probabilidade de um ser humano sobreviver a uma cirurgia. Não é possível realizar esse experimento sob condições idênticas, considerando diversos fatores que variam de uma cirurgia para outra, como a idade do paciente.
+
+	Quando todos os resultados do espaço amostral são igualmente prováveis, não é preciso repetir o experimento: basta usar a mesma razão, com $n(A)$ sendo o número de elementos de $A$ e $N = |\Omega|$. Essa é a chamada \textit{probabilidade clássica}, usada nos exemplos a seguir.
+
 \begin{exemplo}
 \begin{enumerate}
 
@@ -153,27 +156,28 @@ Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que 
 		\item[(iii)]No lançamento de dois dados equilibrados, determine
 		\begin{enumerate}
 			\item[(a)] A probabilidade de dar par em ambos os dados;\\
-			Use o espaço \ref{EAU}, onde já sabemos que $|\Omega| = 36$ e agora temos que selecionar os subconjuntos em que no primeiro lançamento e no segundo temos apenas números pares, isto é, $n(Os\,\,dois\,\, pares) = 9$, assim $\mathbb{P}(Os\,\,dois\,\, pares)=\dfrac{9}{36}=\dfrac{1}{4}$
-			\item [(b)] A probabilidade de dar dois impares;\\
-			\inic Tome o mesmo raciocínio do item (a), logo $\mathbb{P}(Os\,\,dois\,\, impares)=\dfrac{9}{36}=\dfrac{1}{4}$
+			Use o espaço \ref{EAU}, onde já sabemos que $|\Omega| = 36$ e agora temos que selecionar os subconjuntos em que no primeiro lançamento e no segundo temos apenas números pares, isto é, $n(\text{dois pares}) = 9$, assim $\mathbb{P}(\text{dois pares})=\dfrac{9}{36}=\dfrac{1}{4}$
+			\item [(b)] A probabilidade de dar dois ímpares;\\
+			\inic Tome o mesmo raciocínio do item (a), logo $\mathbb{P}(\text{dois ímpares})=\dfrac{9}{36}=\dfrac{1}{4}$
 			\item [(c)] A probabilidade da soma ser 8;\\
-			Note que todas as ``diagonais secundárias" a soma igual um valor de 2 (soma mínima) à 12 (soma máxima), basta encontramos $A = \{(2,6), (3,5), (4,4), (5,3), (6,2)\}$, logo a $\mathbb{P}(A) = \dfrac{n(A)}{N}=\dfrac{4}{36} = \dfrac{1}{9}$.
+			Note que em cada ``diagonal secundária'' a soma é constante, indo de 2 (soma mínima) a 12 (soma máxima). Basta encontrarmos $A = \{(2,6), (3,5), (4,4), (5,3), (6,2)\}$, logo a $\mathbb{P}(A) = \dfrac{n(A)}{N}=\dfrac{5}{36}$.
 		\end{enumerate}
 		\item[(iv)] No lançamento de duas moedas, determine
 		\begin{enumerate}
 			\item [(a)] A probabilidade de dar cara em uma e coroa na outra;\\
 			Note que o $\Omega = \{(K,K), (C,K), (K,C), (C,C)\}$, logo aqui $|\Omega| = 4$ e queremos os casos $A = \{(C,K), (K,C)\}$ logo $|A| = 2$ assim $\mathbb{P}(A) = \dfrac{1}{2}$
-			\item [(b)] É feito duas vezes o lançamento das duas moedas, qual a probabilidade de dar cara em todas?
+			\item [(b)] É feito duas vezes o lançamento das duas moedas, qual a probabilidade de dar cara em todas?\\
+			Agora são quatro moedas, logo $|\Omega| = 2^4 = 16$ e apenas um resultado tem cara em todas. Assim, a probabilidade é $\dfrac{1}{16}$.
 		\end{enumerate}
 	 \item[(v)] Um número inteiro é escolhido aleatoriamente dentre os números $1,2,3,\dots,50$, qual a probabilidade de
 	\begin{enumerate}
 		\item [(a)] O número ser divisível por 5;\\
-		Basta verificar que $A_1 = \{5,10,15,20,\dots,50\}$ são divisíveis por $5$logo temos $|A_1| = 10$, assim $\mathbb{P}(A_1) = \dfrac{10}{50} = \dfrac{1}{5}$
+		Basta verificar que $A_1 = \{5,10,15,20,\dots,50\}$ são divisíveis por $5$, logo temos $|A_1| = 10$, assim $\mathbb{P}(A_1) = \dfrac{10}{50} = \dfrac{1}{5}$
 		\item [(b)] Terminar em 3;\\
-		Basta fazer a contagem do conjuntos $A_2 = \{3,13,23,33,43\}$, logo $\mathbb{P}(A_2) = \dfrac{10}{50} = \dfrac{5}{50} = \dfrac{1}{10}$
-		\item [(c)] Terminar em impar e não começar em par\\
+		Basta fazer a contagem do conjunto $A_2 = \{3,13,23,33,43\}$, logo $\mathbb{P}(A_2) = \dfrac{5}{50} = \dfrac{1}{10}$
+		\item [(c)] Terminar em ímpar e não começar em par\\
 		O conjunto descrito acima é
-		$$A_3 = \{\text{os números impares que tem o primeiro digito impar}\}$$ 
+		$$A_3 = \{\text{os números ímpares que têm o primeiro dígito ímpar}\}$$ 
 		logo $|A_3|= 15$, assim $\mathbb{P}(A_3) = \dfrac{15}{50}= \dfrac{3}{10}$.
  	\end{enumerate}
  	\end{enumerate}
@@ -181,7 +185,7 @@ Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que 
 
 \section{Alguns resultados importantes}
 
-Alguns resultados são fundamentais para a resolução de problemas probabilísticos. Em geral estes ajudam a simplificar problemas de a primeira vista podem ser bem complicados 
+Alguns resultados são fundamentais para a resolução de problemas probabilísticos. Em geral estes ajudam a simplificar problemas que, à primeira vista, podem ser bem complicados.
  \begin{prop}
  \label{resultados}
 Sejam $A$ e $B$ eventos de um espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$. Então valem as seguintes propriedades:
@@ -263,7 +267,7 @@ Vamos demonstrar cada item separadamente.
     
  Em linhas gerais, estudar a probabilidade condicional significa analisar eventos que são dependentes uns dos outros. Quando enfrentamos um evento muito complexo para modelar, uma alternativa para solucionar o problema é condicioná-lo a eventos mais simples, facilitando assim a análise. Outro ponto importante sobre condicionar eventos é que, em geral, buscamos reduzir o esforço de contagem e/ou modelagem de parte do espaço amostral.
 \begin{exemplo}
- Considere o problemas clássico do lançamento de dois dados, onde já descrevemos o espaço amostral por,
+ Considere o problema clássico do lançamento de dois dados, onde já descrevemos o espaço amostral por,
 \begin{equation}
     \label{EAU1}
 	\mathnormal{\Omega}=\left[
@@ -277,20 +281,20 @@ Vamos demonstrar cada item separadamente.
 	\end{array}
 	\right],
 \end{equation}
-ou seja, o problema busca estudar o comportamento dos pares ordenados  colocados na Matriz (\ref{EAU1}). Note que sem nenhuma informação previa temos que a probabilidade de cada ponto do espaço amostral é $\dfrac{1}{36}$. Mas agora, vamos supor que antes do lançamento do segundo dado tem-se a informação que o número de face para cima é maior que igual à 3, daí com esta informação exclui-se a possibilidade dos pares da primeira e segunda linha, isto é, teremos $|\Omega| = 4 \times 5 = 20$, logo as probabilidade serão
+ou seja, o problema busca estudar o comportamento dos pares ordenados  colocados na Matriz (\ref{EAU1}). Note que sem nenhuma informação prévia temos que a probabilidade de cada ponto do espaço amostral é $\dfrac{1}{36}$. Mas agora, vamos supor que antes do lançamento do segundo dado tem-se a informação de que o número da face voltada para cima no primeiro dado é maior ou igual a 3. Com esta informação, exclui-se a possibilidade dos pares da primeira e segunda linha, isto é, teremos $|\Omega| = 4 \times 6 = 24$, logo as probabilidades serão
 \begin{equation}
-    \mathbb{P}(A) = \begin{cases}
-    1/20, \text{se o par pertence a linhas  $\geq$ 3}\\
-    0, \text{caso contrário}
-    \end{cases}.
+    \mathbb{P}(\{(i,j)\}) = \begin{cases}
+    1/24, & \text{se o par pertence às linhas de 3 a 6},\\
+    0, & \text{caso contrário}.
+    \end{cases}
 \end{equation}
-\inic Então, note que uma informação a respeito do processo aleatório mudou o comportamento probabilístico do pontos do espaço, esse tipo de modificação que estudaremos nesta seção.	
+\inic Então, note que uma informação a respeito do processo aleatório mudou o comportamento probabilístico dos pontos do espaço. É esse tipo de modificação que estudaremos nesta seção.	
 \end{exemplo}
 
-\begin{defin}{(Probabilidade condicional)}
-    Seja $A$ e $B$ dois eventos de $\Omega$ com $\mathbb{P}(A) > 0$ definimos $\mathbb{P}(B|A)$, a probabilidade do evento $B$ dado $A$, por
+\begin{defin}[Probabilidade condicional]
+    Sejam $A$ e $B$ dois eventos de $\Omega$ com $\mathbb{P}(A) > 0$ definimos $\mathbb{P}(B|A)$, a probabilidade do evento $B$ dado $A$, por
     \begin{equation}
-        \mathbb{P}(B|A) = \dfrac{\mathbb{P}(B\cap A)}{\mathbb{P}(A)},
+        \mathbb{P}(B|A) = \dfrac{\mathbb{P}(B\cap A)}{\mathbb{P}(A)}.
     \end{equation}
 \end{defin}
 	
@@ -301,15 +305,15 @@ A Proposição \ref{condicional} formaliza algumas propriedades bem usuais para 
      Seja $\mathnormal{A}$ um evento tal que $\mathbb{P}(\mathnormal{A})>0$. A probabilidade condicional satisfaz:
 	\begin{enumerate}
 		\item[(i)]$\mathbb{P}(\mathnormal{B|A}) \geq 0$;
-		\item[(ii)] Se $(\mathnormal{B_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivo, então:
+		\item[(ii)] Se $(\mathnormal{B_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivos, então:
 		\begin{equation*}
-		\mathbb{P}(\bigcup_{\mathnormal{n}=1}^{\mathnormal{n}}\mathnormal{B_k}|\mathnormal{A}) =  \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}} \mathbb{P}(\mathnormal{B_k|A}); 
+		\mathbb{P}\left(\bigcup_{k=1}^{\mathnormal{n}}\mathnormal{B_k}\,\Big|\,\mathnormal{A}\right) =  \displaystyle \sum_{k=1}^{\mathnormal{n}} \mathbb{P}(\mathnormal{B_k|A}); 
 		\end{equation*}
-		\item[(iii)] $\mathbb{P}(A^c|B) = 1 - \mathbb{P}(A|B)$
-		\item[(iv)] $\mathbb{P}(\mathnormal{\Omega}|\mathnormal{\Omega}) = 1$.
+		\item[(iii)] $\mathbb{P}(B^c|A) = 1 - \mathbb{P}(B|A)$;
+		\item[(iv)] $\mathbb{P}(\mathnormal{\Omega}|\mathnormal{A}) = 1$.
 	\end{enumerate}
 \end{prop}
-O Exemplo \ref{exemplo_condi} apresenta uma situação pratica de como usar uma das propriedades apresentadas. 
+O Exemplo \ref{exemplo_condi} apresenta uma situação prática de como usar uma das propriedades apresentadas. 
 
 \begin{exemplo}
 \label{exemplo_condi}
@@ -324,12 +328,12 @@ Suponha que uma estação de rádio tenha amostrado 100 pessoas, 20 das quais ti
 	    Paternidade & Usam cinto & Não usam cinto & Total\\
 	    \hline
 	        Com crianças & 15 & 5 & 20\\
-	        Sem Crianças & 15 & 65 & 80\\
+	        Sem crianças & 15 & 65 & 80\\
 	        Total & 30 & 70 & 100\\
 	        \hline
         \end{tabular}
 \end{table}
-    Qual a probabilidade de uma pessoa tendo criança usar cinto de seguranças? Qual a probabilidade de uma pessoa tendo criança não usar cinto? Usaremos a definição de probabilidade condicional para determinar estas probabilidades, logo definimos os eventos:
+    Qual a probabilidade de uma pessoa tendo criança usar cinto de segurança? Qual a probabilidade de uma pessoa tendo criança não usar cinto? Usaremos a definição de probabilidade condicional para determinar estas probabilidades, logo definimos os eventos:
     \begin{equation}
         \begin{cases}
             A: \text{Usar cinto de segurança}\\
@@ -350,37 +354,37 @@ Uma estratégia para calcularmos a probabilidade da segunda pergunta é usarmos 
  
 
 \section{Teorema da Probabilidade Total}
-Em alguns casos condicionar o evento em apenas um evento mais simples, não é viável, algumas vezes nem mesmo é possível, para os casos em que necessitamos fazer o condicionamento em diversos eventos, mais precisamente uma sequência de eventos usamos o Teorema \ref{probtotal}.
-\begin{teo}{(Probabilidade Total)}
+Em alguns casos, condicionar em apenas um evento mais simples não é viável e, às vezes, nem mesmo é possível. Quando precisamos condicionar em diversos eventos, mais precisamente em uma partição do espaço amostral, usamos o Teorema \ref{probtotal}.
+\begin{teo}[Probabilidade Total]
 \label{probtotal}
-Seja $\mathnormal{B}_1, \mathnormal{B}_2, \mathnormal{B}_3, \dots, \mathnormal{B_n}$ uma partição de  $\mathnormal{\Omega}$, isto é, são eventos mutuamente excludentes e a sua reunião é $\mathnormal{\Omega}$. Seja $\mathnormal{A}$ um evento e $\mathbb{P}(\mathnormal{A})$ uma probabilidade definida nos eventos de $\mathnormal{\Omega}$, temos:
+Sejam $\mathnormal{B}_1, \mathnormal{B}_2, \mathnormal{B}_3, \dots, \mathnormal{B_n}$ uma partição de  $\mathnormal{\Omega}$, isto é, são eventos mutuamente excludentes e a sua reunião é $\mathnormal{\Omega}$, com $\mathbb{P}(\mathnormal{B_i})>0$ para todo $i$. Para qualquer evento $\mathnormal{A}$, temos:
 	\begin{equation*}
 		\mathbb{P}(\mathnormal{A}) = \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}}\mathbb{P}(\mathnormal{A|B_i})\mathbb{P}(\mathnormal{B_i})
 	\end{equation*}
 \end{teo}
-	Em suma, o Teorema \ref{probtotal} é extremamente útil quando o espaço amostral está $n$ particionado note o exemplo
+	Em suma, o Teorema \ref{probtotal} é extremamente útil quando o espaço amostral está particionado em $n$ eventos, como no exemplo a seguir.
 
 \begin{exemplo}
-	    Dadas as urnas $\mathnormal{U}_1, \mathnormal{U}_2$ e $\mathnormal{U}_3$ com as seguintes composições: a $\mathnormal{U}_1$ tem 3 bolas brancas e 5 bolas vermelhas, a $\mathnormal{U}_2$ tem 4 brancas e 2 vermelhas e a $\mathnormal{U}_3$ tem tem 1 branca e 3 vermelhas. Escolhe-se uma das três urnas sendo: $\mathbb{P}(\mathnormal{U}_1) = 2/6$, $\mathbb{P}(\mathnormal{U}_2) = 3/6$ e $\mathbb{P}(\mathnormal{U}_3) = 1/6$, retira-se uma bola, determine a probabilidade desta ser branca. 
+	    Dadas as urnas $\mathnormal{U}_1, \mathnormal{U}_2$ e $\mathnormal{U}_3$ com as seguintes composições: a $\mathnormal{U}_1$ tem 3 bolas brancas e 5 bolas vermelhas, a $\mathnormal{U}_2$ tem 4 brancas e 2 vermelhas e a $\mathnormal{U}_3$ tem 1 branca e 3 vermelhas. Escolhe-se uma das três urnas sendo: $\mathbb{P}(\mathnormal{U}_1) = 2/6$, $\mathbb{P}(\mathnormal{U}_2) = 3/6$ e $\mathbb{P}(\mathnormal{U}_3) = 1/6$, retira-se uma bola, determine a probabilidade desta ser branca. 
 	     
-	     \inic Note que o espaço de bolas brancas está dividido em 3 urnas ($U_1, U_2, U_3$) logo para este caso temos $n=3$. a probabilidade de cada urna é dada no problema então, seja $A$: retirar uma bola branca. Logo
+	     \inic Note que o espaço de bolas brancas está dividido em 3 urnas ($U_1, U_2, U_3$) logo para este caso temos $n=3$. A probabilidade de cada urna é dada no problema então, seja $A$: retirar uma bola branca. Logo
 	         \begin{align*}
-	              \mathbb{P}(\mathnormal{A}) &= \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{3}}\mathbb{P}(\mathnormal{A|B_i})\mathbb{P}(\mathnormal{B_i})\\
+	              \mathbb{P}(\mathnormal{A}) &= \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{3}}\mathbb{P}(\mathnormal{A|U_i})\mathbb{P}(\mathnormal{U_i})\\
 	              &= \displaystyle \mathbb{P}(\mathnormal{A|U_1})\mathbb{P}(\mathnormal{U_1}) + \mathbb{P}(\mathnormal{A|U_2})\mathbb{P}(\mathnormal{U_2}) + \mathbb{P}(\mathnormal{A|U_3})\mathbb{P}(\mathnormal{U_3})\\
-	              &= \dfrac{3}{8}.\dfrac{2}{6} + \dfrac{4}{6}.\dfrac{3}{6} + \dfrac{1}{4}.\dfrac{1}{6}
+	              &= \dfrac{3}{8}\cdot\dfrac{2}{6} + \dfrac{4}{6}\cdot\dfrac{3}{6} + \dfrac{1}{4}\cdot\dfrac{1}{6} = \dfrac{1}{8} + \dfrac{1}{3} + \dfrac{1}{24} = \dfrac{1}{2}.
 	         \end{align*}
 \end{exemplo}	
 
-O Teorema \ref{probtotal} permite calcular a probabilidade de um evento $B$ a partir das causas $A_1, \dots, A_n$ que podem levar a ele: conhecemos cada $\mathbb{P}(B \mid A_i)$ e obtemos $\mathbb{P}(B)$. Em muitas situações, porém, a pergunta é a inversa: sabendo que $B$ ocorreu, qual é a probabilidade de que a causa tenha sido $A_i$? Por exemplo, se uma peça produzida por uma de três máquinas é defeituosa, qual é a chance de ela ter vindo da primeira? Queremos, então, passar de $\mathbb{P}(B \mid A_i)$ para $\mathbb{P}(A_i \mid B)$. É isso que faz o Teorema \ref{bayes}, no qual a probabilidade total aparece no denominador.
+O Teorema \ref{probtotal} permite calcular a probabilidade de um evento $A$ a partir das causas $B_1, \dots, B_n$ que podem levar a ele: conhecemos cada $\mathbb{P}(A \mid B_i)$ e obtemos $\mathbb{P}(A)$. Em muitas situações, porém, a pergunta é a inversa: sabendo que $A$ ocorreu, qual é a probabilidade de que a causa tenha sido $B_i$? Por exemplo, se uma peça produzida por uma de três máquinas é defeituosa, qual é a chance de ela ter vindo da primeira? Queremos, então, passar de $\mathbb{P}(A \mid B_i)$ para $\mathbb{P}(B_i \mid A)$. É isso que faz o Teorema \ref{bayes}, no qual a probabilidade total aparece no denominador.
 
-\begin{teo}{(De Bayes)}
+\begin{teo}[Bayes]
 \label{bayes}
-Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ partições do espaço amostral $\mathnormal{\Omega}$, seja $\mathbb{P}$ uma probabilidade definida em $\mathnormal{\Omega}$, temos:
+Seja $B_1,\dots,B_n$ uma partição do espaço amostral $\Omega$, com $\mathbb{P}(B_i)>0$ para todo $i$, e seja $A$ um evento com $\mathbb{P}(A)>0$. Então, para cada $i = 1,\dots,n$,
 	\begin{equation*}
-		\mathbb{P}(\mathnormal{A_i|B}) = \frac{\mathbb{P}(\mathnormal{B|A_i})\mathbb{P}(\mathnormal{A_i})}{\displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}}\mathbb{P}(\mathnormal{B|A_i})\mathbb{P}(\mathnormal{A_i})}
-	\end{equation*} 
+		\mathbb{P}(B_i|A) = \frac{\mathbb{P}(A|B_i)\mathbb{P}(B_i)}{\displaystyle \sum_{j=1}^{n}\mathbb{P}(A|B_j)\mathbb{P}(B_j)}.
+	\end{equation*}
 \end{teo}
-\inic O principal objetivo do Teorema de Bayes é calcular a probabilidade de uma partição de $\Omega$ tendo conhecimento do evento $B$.
+\inic O principal objetivo do Teorema de Bayes é calcular a probabilidade de cada evento $B_i$ da partição de $\Omega$, sabendo que o evento $A$ ocorreu.
 
 \exercicios
 
@@ -475,32 +479,32 @@ Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ par
 \chapter{Variáveis Aleatórias}
 \section{Conceito}
 
- Este capítulo tem por objetivo construir uma das principais — senão a principal — partes da teoria das probabilidades: o conceito de variáveis aleatórias, um objeto matemático fundamental para resolver diversos problemas práticos nas áreas abordadas nestas notas. Em suma, estudar variáveis aleatórias é estudar funções que possuem propriedades muito especiais. vejamos alguns exemplos.\\
+ Este capítulo tem por objetivo construir uma das principais — senão a principal — partes da teoria das probabilidades: o conceito de variáveis aleatórias, um objeto matemático fundamental para resolver diversos problemas práticos nas áreas abordadas nestas notas. Em suma, estudar variáveis aleatórias é estudar funções que possuem propriedades muito especiais. Vejamos alguns exemplos.
 
-\exemplo
+\begin{exemplo}
     \begin{enumerate}
         \item [(i)]
-    Lance uma moeda 10 vezes e observe a sequência de caras que ocorreram, seria interessante determinarmos uma função que fizesse a contagem destas variáveis, pois bem esta tarefa é de uma variável aleatória. Uma sugestão é, construir a variável $X$ tal que:
+    Lance uma moeda 10 vezes e observe a sequência de caras e coroas. Seria interessante ter uma função que contasse as caras, e essa é uma tarefa para uma variável aleatória. Uma sugestão é construir, para cada lançamento, a variável $X$ tal que:
     \begin{equation}
     \label{01}
         X(\omega):= \begin{cases}
-            1,\,\,\text{se cara}\\
-            0,\,\,\text{se coroa}, 
+            1, & \text{se cara},\\
+            0, & \text{se coroa}.
         \end{cases}
     \end{equation}
-    atentemos as dois detalhes, estamos substituindo no nosso problema ``caras''  pelo número 1 pelo fato de estarmos interessados na contagem desta face da moeda. a variável X em questão não é a única forma de modelar o problema em questão, porém a a mais usual.
-    \item[(ii)] Escolhe um ponto ao acaso no circulo unitário temos, $\Omega = \{(x,y): x^2 + y^2 \leq 1\}$ neste caso temos duas coordenadas a serem observadas, a coordenada $X$ e $Y$ que são sorteadas independente uma da outra.
-    \item[(iii)] Uma área da engenharia possui bastante aleatoriedades é a parte de trânsito, podemos definir variáveis as quais façam contagem de carros que passam em uma determinada esquina que meça quantas pessoas atravessam uma faixa de trânsito ou pessoas que utilizam um determinado transporte público e etc. 
+    Note que substituímos ``cara'' pelo número 1 porque estamos interessados na contagem dessa face: somando os valores de $X$ nos 10 lançamentos, obtemos o número total de caras. Essa não é a única forma de modelar o problema, porém é a mais usual.
+    \item[(ii)] Escolha um ponto ao acaso no círculo unitário, $\Omega = \{(x,y): x^2 + y^2 \leq 1\}$. Neste caso, temos duas coordenadas a serem observadas, $X$ e $Y$. Note que elas não são independentes: se $X$ está próximo de $1$, por exemplo, $Y$ precisa estar próximo de $0$.
+    \item[(iii)] Uma área da engenharia com bastante aleatoriedade é a de trânsito. Podemos definir variáveis que contem os carros que passam em uma determinada esquina, quantas pessoas atravessam uma faixa de trânsito ou pessoas que utilizam um determinado transporte público etc.
     \end{enumerate}
+\end{exemplo}
 
     \begin{defin}[Variáveis aleatórias]
         Uma variável aleatória é uma função $X: \Omega \rightarrow \mathbb{R}$ que associa cada elemento do espaço amostral a um único número real. 
     \end{defin}
-    Tais variáveis são classificadas como \textit{Discretas}, \textit{Contínuas} ou \textit{Mistas}. Em suma, estamos tratando com funções que associam pontos do espaço amostral a um número. E porque acrescentar o nome ``aleatória"? Pelo fato para cada valor (ou área) destas variáveis atribui-se uma probabilidade de esta ocorrer.\\
+    Tais variáveis são classificadas como \textit{Discretas}, \textit{Contínuas} ou \textit{Mistas}. Em suma, estamos tratando com funções que associam pontos do espaço amostral a um número. E por que acrescentar o nome ``aleatória''? Porque a cada valor (ou intervalo de valores) dessas variáveis atribui-se uma probabilidade de ela ocorrer.
     
-    \exemplo
-    
-    Um jogo de dado com seis faces, pode ser entendido com uma variável aleatória, considere que todas as faces possuem a mesma probabilidade de ocorrência $1/6$ então $\Omega = \{f_1,f_2,f_3,f_4,f_5,f_6\}$ são todas as faces do dado. Podemos definir uma variável $Y$ tal que $Y(f_i):=i$ com $i = 1,\dots,6$, ou seja, cada face terá um número atribuído, conforme a figura 
+    \begin{exemplo}
+    Um jogo de dado com seis faces, pode ser entendido como uma variável aleatória, considere que todas as faces possuem a mesma probabilidade de ocorrência $1/6$ então $\Omega = \{f_1,f_2,f_3,f_4,f_5,f_6\}$ são todas as faces do dado. Podemos definir uma variável $Y$ tal que $Y(f_i):=i$ com $i = 1,\dots,6$, ou seja, cada face terá um número atribuído, conforme a figura a seguir.
 
         \begin{figure}[H]
             \caption{Diagrama variável $Y$}		\centering\includegraphics[scale=0.4]{figuras/va_dado.png}
@@ -514,14 +518,14 @@ Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ par
 	\end{figure}
 
     Os dois modelos de exemplos citados são muito importantes, pois são demasiadamente citados em problemas probabilísticos e problemas de pesquisa.
-    
+    \end{exemplo}
+
 \section{Distribuição de probabilidade}
 
 Em linhas gerais, uma distribuição de probabilidade é uma tabela que apresenta todos os valores possíveis de uma variável aleatória juntamente com a probabilidade desses valores ocorrerem, em geral para começar a estudar bem um problema probabilístico precisamos ter bem definida a distribuição de probabilidade das variáveis em questão, por exemplo, as variáveis $X$ e $Y$ definidas anteriormente possuem as seguintes distribuições
 
 \begin{table}[H]
         \centering
-        \label{cinto}
         \begin{tabular}{c|c|c}
 	    X & 0 & 1\\
 	    \hline
@@ -531,42 +535,40 @@ Em linhas gerais, uma distribuição de probabilidade é uma tabela que apresent
 e 
 \begin{table}[H]
     \centering
-    \label{cinto}
     \begin{tabular}{c|c|c|c|c|c|c}
 	Y & 1 & 2 & 3&4&5&6\\
 	\hline
 	$\mathbb{P}(Y=y)$ & $1/6$ & $1/6$ & $1/6$ & $1/6$ & $1/6$ & $1/6$    
     \end{tabular}
 \end{table}
-\inic Observe que a somas das probabilidades tem que ser sempre 1. Imagine que vamos unir esse dois jogos, então não estamos mais interessados na variáveis separada estamos por exemplo interessados em $X+Y$, como ficaria a distribuição? sendo a moeda independente do dado. 
+\inic Observe que a soma das probabilidades tem que ser sempre 1. Imagine agora que vamos unir esses dois jogos, sendo a moeda independente do dado. Se estivermos interessados em $X+Y$, como ficaria a distribuição?
 Os possíveis valores para $Z=X+Y$ são $\{1,2,\dots,7\}$, pois podemos ter no mínimo o dado assumindo 1 e a moeda 0, bem como no máximo o dado assumindo 6 e a moeda 1, logo temos 
 \begin{equation*}
     \begin{cases}
-        \mathbb{P}(Z = 1) = \mathbb{P}(X=0)\mathbb{P}(Y=1) = \dfrac{1}{2}.\dfrac{1}{6} = \dfrac{1}{12}\\
-        \mathbb{P}(Z = 2) = \mathbb{P}(X=0)\mathbb{P}(Y=2) + \mathbb{P}(X=1)\mathbb{P}(Y=1) = \dfrac{1}{2}.\dfrac{1}{6} + \dfrac{1}{2}.\dfrac{1}{6} = \dfrac{2}{12}\\
-        \mathbb{P}(Z = 3) = \mathbb{P}(X=0)\mathbb{P}(Y=3) + \mathbb{P}(X=1)\mathbb{P}(Y=2) = \dfrac{1}{2}.\dfrac{1}{6} + \dfrac{1}{2}.\dfrac{1}{6} = \dfrac{2}{12}\\
+        \mathbb{P}(Z = 1) = \mathbb{P}(X=0)\mathbb{P}(Y=1) = \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{1}{12}\\
+        \mathbb{P}(Z = 2) = \mathbb{P}(X=0)\mathbb{P}(Y=2) + \mathbb{P}(X=1)\mathbb{P}(Y=1) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
+        \mathbb{P}(Z = 3) = \mathbb{P}(X=0)\mathbb{P}(Y=3) + \mathbb{P}(X=1)\mathbb{P}(Y=2) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
         \vdots\\
-        \mathbb{P}(Z = 6) = \mathbb{P}(X=0)\mathbb{P}(Y=6) + \mathbb{P}(X=1)\mathbb{P}(Y=5) = \dfrac{1}{2}.\dfrac{1}{6} + \dfrac{1}{2}.\dfrac{1}{6} = \dfrac{2}{12}\\
-        \mathbb{P}(Z = 7) = \mathbb{P}(X=0)\mathbb{P}(Y=6) = \dfrac{1}{2}.\dfrac{1}{6} = \dfrac{1}{12}
+        \mathbb{P}(Z = 6) = \mathbb{P}(X=0)\mathbb{P}(Y=6) + \mathbb{P}(X=1)\mathbb{P}(Y=5) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
+        \mathbb{P}(Z = 7) = \mathbb{P}(X=1)\mathbb{P}(Y=6) = \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{1}{12}
     \end{cases}
 \end{equation*}
 Assim a distribuição será
 \begin{table}[H]
     \centering
-    \label{cinto}
     \begin{tabular}{c|c|c|c|c|c|c|c}
 	Z & 1 & 2 & 3&4&5&6& 7\\
 	\hline
 	$\mathbb{P}(Z=z)$ & $1/12$ & $2/12$ & $2/12$ & $2/12$ & $2/12$ & $2/12$ & $1/12$    
     \end{tabular}
 \end{table}
-Assim, um jogo com a dinâmica da variável $Z$ os números que não são indicados apostar são $Z=1$ e $Z=7$, pois são os menos prováveis de acontecer. Podemos representar essa dinâmica via função escada.
+Assim, em um jogo com a dinâmica da variável $Z$, os números em que menos vale a pena apostar são $Z=1$ e $Z=7$, pois são os menos prováveis de acontecer. Podemos representar essa dinâmica via função escada.
         \begin{figure}[H]
-            \caption{Diagrama variável $X$}
+            \caption{Representação da distribuição de $Z$}
 		\centering\includegraphics[scale=0.5]{figuras/va_Z.png}
 	\end{figure}
     
-Observe que esta estrutura de gráfico e tabelas para representar as distribuições de probabilidade não são uteis para variáveis contínuas, e para estas usaremos outra representação. 
+Observe que as estruturas de gráfico e tabela para representar as distribuições de probabilidade não são úteis para variáveis contínuas, e para estas usaremos outra representação. 
 
 \section{Função densidade de probabilidade}
 	As funções densidade de probabilidade desempenham, no caso de variáveis aleatórias contínuas, um papel semelhante ao das funções de probabilidade no caso discreto. A principal diferença é que, para uma variável aleatória contínua, as probabilidades não são atribuídas diretamente a valores isolados, mas sim a \textbf{intervalos } do conjunto dos números reais.
@@ -574,14 +576,14 @@ Observe que esta estrutura de gráfico e tabelas para representar as distribuiç
 Em outras palavras, se \(X\) é uma variável aleatória contínua, uma função \(f_X:\mathbb{R}\to\mathbb{R}\) será chamada de \textit{função densidade de probabilidade} de \(X\) se satisfizer as seguintes propriedades:
 
 \begin{enumerate}
-    \item[(i)] $ f_X(x)\geq 0,\qquad \forall x\in\mathbb{R},$\\
-    \item[(ii)]$\int_{-\infty}^{+\infty}f_X(x),dx=1.$
+    \item[(i)] $ f_X(x)\geq 0,\qquad \forall x\in\mathbb{R};$
+    \item[(ii)]$\displaystyle\int_{-\infty}^{+\infty}f_X(x)\,dx=1.$
 \end{enumerate}
 
 A probabilidade de \(X\) assumir um valor em determinado intervalo é obtida pela área sob a curva da função densidade nesse intervalo. Assim,
 
 \begin{equation}
-\mathbb P(a\leq X\leq b)=\int_a^b f_X(x),dx.
+\mathbb P(a\leq X\leq b)=\int_a^b f_X(x)\,dx.
 \end{equation}
 
 Portanto, diferentemente do caso discreto, $f_X(x)$ não representa diretamente a probabilidade $\mathbb P(X=x)$. De fato, para uma variável aleatória contínua,
@@ -598,17 +600,17 @@ Isso ocorre porque a probabilidade está associada à área de um intervalo, enq
 
 É importante observar ainda que a função densidade pode assumir valores maiores que \(1\). O que deve estar entre \(0\) e \(1\) é a probabilidade obtida pela integral da densidade sobre um conjunto, e não necessariamente o valor da própria função \(f_X(x)\).
 
-\exemplo
+\begin{exemplo}
 \begin{enumerate}
     \item[(i)] A função $f(x)=-x^2$ no intervalo $[-1,1]$ não é uma função densidade, pois, para $x=1$, temos $f(1)=-1<0$, fato que por si só já elimina a possibilidade de $f$ ser uma função densidade. Além disso,
     \begin{equation}
-    \int_{-1}^{1}-x^2,dx=-\left[\frac{x^3}{3}\right]_{-1}^{1}=-\left(\frac{1}{3}+\frac{1}{3}\right)=-\frac{2}{3}\neq 1.
+    \int_{-1}^{1}-x^2\,dx=-\left[\frac{x^3}{3}\right]_{-1}^{1}=-\left(\frac{1}{3}+\frac{1}{3}\right)=-\frac{2}{3}\neq 1.
 \end{equation}
 Portanto, a função viola as duas condições necessárias para ser uma função densidade de probabilidade.
 
 \item[(ii)] Considere a função $f(x)=x+\frac{1}{2}$ no intervalo $[-1,1]$. Temos
 \begin{equation}
-\int_{-1}^{1}\left(x+\frac{1}{2}\right),dx
+\int_{-1}^{1}\left(x+\frac{1}{2}\right)\,dx
 =\left[\frac{x^2}{2}+\frac{x}{2}\right]_{-1}^{1}=1.
 \end{equation}
 Portanto, a função satisfaz a condição de que a integral sobre todo o domínio seja igual a $1$. Entretanto, para $x=-1$, temos
@@ -626,6 +628,7 @@ Assim, $f$ não é uma função densidade, pois viola apenas a condição de nã
 Portanto, $f$ não é uma função densidade, pois, embora seja não negativa em todo o seu domínio, sua integral total é diferente de $1$.
 
 \end{enumerate}
+\end{exemplo}
 
 Ou seja, os exemplos (i), (ii) e (iii) mostram que nem toda função pode ser considerada uma função densidade de probabilidade. Portanto, antes de utilizarmos uma determinada função nesse contexto, devemos verificar se ela satisfaz as condições necessárias para ser classificada como uma função densidade de probabilidade.
 
@@ -646,7 +649,7 @@ A esperança de $X$ será denotada por
 \mathbb{E}[X]=\mu.
 \end{equation}
 
-É importante observar que $\mathbb{E}[X]$ não precisa ser um valor que a variável aleatória possa efetivamente assumir. Por exemplo, ao lançarmos um dado equilibrado, os possíveis resultados são $1,2,3,4,5$ e $6$, porém o valor esperado é $3,5$. Portanto, a esperança deve ser interpretada como uma medida de tendência central da distribuição, e não necessariamente como um possível resultado do experimento.
+É importante observar que $\mathbb{E}[X]$ não precisa ser um valor que a variável aleatória possa efetivamente assumir. Por exemplo, ao lançarmos um dado equilibrado, os possíveis resultados são $1,2,3,4,5$ e $6$, porém o valor esperado é $3{,}5$. Portanto, a esperança deve ser interpretada como uma medida de tendência central da distribuição, e não necessariamente como um possível resultado do experimento.
 
 A maneira como calculamos $\mathbb{E}[X]$ depende do tipo da variável aleatória. Para variáveis discretas utilizamos uma soma ponderada pelas probabilidades, enquanto para variáveis contínuas utilizamos uma integral ponderada pela função densidade.
 
@@ -671,19 +674,19 @@ Por exemplo, considere o lançamento de um dado equilibrado. Se $X$ representa o
 \end{equation}
 Consequentemente,
 \begin{equation}
-\mathbb{E}[X]=\sum_{x=1}^{6}x\mathbb P(X=x)=\frac{1}{6}(1+2+3+4+5+6)=\frac{21}{6}=3,5.
+\mathbb{E}[X]=\sum_{x=1}^{6}x\mathbb P(X=x)=\frac{1}{6}(1+2+3+4+5+6)=\frac{21}{6}=3{,}5.
 \end{equation}
 
-Note que $3,5$ não é um possível resultado do lançamento de um dado. Esse valor representa o comportamento médio dos resultados quando imaginamos a repetição do experimento muitas vezes.
+Note que $3{,}5$ não é um possível resultado do lançamento de um dado. Esse valor representa o comportamento médio dos resultados quando imaginamos a repetição do experimento muitas vezes.
 
 \subsubsection{Esperança de uma variável aleatória contínua}
 
 No caso de uma variável aleatória contínua, não podemos calcular a esperança somando valores individuais, pois cada ponto possui probabilidade igual a zero. Nesse caso, utilizamos a função densidade de probabilidade.
 
-Seja $X$ uma variável aleatória contínua com função densidade $f_X(x)$. A esperança de $X$ definida no espaço $\Theta$ é definida por
+Seja $X$ uma variável aleatória contínua com função densidade $f_X(x)$. A esperança de $X$ é definida por
 \begin{equation}
 \mathbb{E}[X]
-=\int_\Theta x f_X(x),dx,
+=\int_{-\infty}^{+\infty} x f_X(x)\,dx,
 \end{equation}
 desde que a integral esteja bem definida.
 
@@ -693,7 +696,7 @@ De maneira resumida, temos
 \begin{equation}
 \mathbb{E}[X] =
 \begin{cases}
-    \displaystyle\sum_x x\mathbb P(X=x),\,\, \text{se $X$ é discreta}\\ \displaystyle\int_{-\infty}^{+\infty}x f_X(x),dx,\,\, \text{se $X$ é contínua}.
+    \displaystyle\sum_x x\mathbb P(X=x),\,\, \text{se $X$ é discreta},\\ \displaystyle\int_{-\infty}^{+\infty}x f_X(x)\,dx,\,\, \text{se $X$ é contínua}.
 \end{cases}
 \end{equation}
 
@@ -713,15 +716,19 @@ De maneira resumida, temos
 \begin{proof}
 Para o item (i), se $c$ é constante, então ela assume o valor $c$ com probabilidade $1$. Logo, no caso discreto, $\mathbb{E}[c]=c\cdot1=c$. Além disso, pela definição de esperança,
 \begin{equation*}
-\mathbb{E}[cX]=\sum_x cx,\mathbb{P}(X=x)=c\sum_x x,\mathbb{P}(X=x)=c\mathbb{E}[X].
+\mathbb{E}[cX]=\sum_x cx\,\mathbb{P}(X=x)=c\sum_x x\,\mathbb{P}(X=x)=c\mathbb{E}[X].
 \end{equation*}
 O mesmo argumento vale no caso contínuo, substituindo a soma pela integral.
 
-Para o item (ii), usando novamente a definição de esperança e a distributividade da soma, temos
-\begin{equation*}
-    \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
-\end{equation*}
-Portanto, a esperança de uma soma é a soma das esperanças. Observe que em nenhum momento é necessário supor independência entre as variáveis.
+Para o item (ii), considere primeiro duas variáveis discretas $X$ e $Y$. Somando sobre todos os pares de valores possíveis,
+\begin{align*}
+    \mathbb{E}[aX+bY]
+    &=\sum_x\sum_y(ax+by)\,\mathbb{P}(X=x,Y=y)\\
+    &=a\sum_x x\sum_y\mathbb{P}(X=x,Y=y)+b\sum_y y\sum_x\mathbb{P}(X=x,Y=y)\\
+    &=a\sum_x x\,\mathbb{P}(X=x)+b\sum_y y\,\mathbb{P}(Y=y)
+    =a\mathbb{E}[X]+b\mathbb{E}[Y].
+\end{align*}
+Aplicando esse resultado repetidamente, obtemos o caso de $n$ variáveis. No caso contínuo, trocamos as somas por integrais. Observe que em nenhum momento foi necessário supor independência entre as variáveis.
 \end{proof}
 
 \subsection{Variância}
@@ -730,9 +737,9 @@ Conhecer apenas a esperança de uma variável aleatória nem sempre é suficient
 
 Considere, por exemplo, duas variáveis aleatórias cujos valores estão concentrados em torno de sua média. Em outra situação, os valores podem estar muito espalhados, embora a média permaneça a mesma. Surge então a necessidade de uma medida capaz de quantificar essa dispersão.
 
-A \textit{variância} de uma variável aleatória $X$ mede, em média, o quadrado da distância entre os valores de $X$ e sua esperança. Se então definimos
+A \textit{variância} de uma variável aleatória $X$ mede, em média, o quadrado da distância entre os valores de $X$ e sua esperança. Definimos, então,
 \begin{equation*}
-    Var(X) =\mathbb{E}\left[(X-\mathbb{E}[X])^2\right].
+    \operatorname{Var}(X) =\mathbb{E}\left[(X-\mathbb{E}[X])^2\right].
 \end{equation*}
 
 \begin{figure}[h!]
@@ -783,11 +790,11 @@ Portanto, para calcular a variância de uma variável aleatória discreta, podem
 
 Se $X$ é uma variável aleatória contínua com função densidade $f_X(x)$ e média $\mu=\mathbb{E}[X]$, então
 \begin{equation*}
-    \operatorname{Var}(X) =\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x),dx.
+    \operatorname{Var}(X) =\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx.
 \end{equation*}
-
+Para usar a forma equivalente, calculamos
 \begin{equation*}
-    \mathbb{E}[X^2] =\int_{-\infty}^{+\infty}x^2f_X(x),dx.
+    \mathbb{E}[X^2] =\int_{-\infty}^{+\infty}x^2f_X(x)\,dx.
 \end{equation*}
 
 Assim, embora as expressões utilizadas nos casos discreto e contínuo sejam diferentes, a ideia por trás da variância é exatamente a mesma: medir o grau de dispersão dos possíveis valores da variável aleatória em torno de sua esperança.
@@ -797,7 +804,7 @@ De maneira resumida,
 \operatorname{Var}(X)
 =\begin{cases}
 \displaystyle\sum_x (x-\mu)^2\mathbb P(X=x), & \text{se $X$ é discreta},\\
-\displaystyle\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x),dx, & \text{se $X$ é contínua}.
+\displaystyle\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx, & \text{se $X$ é contínua}.
 \end{cases}
 \end{equation*}
 
@@ -852,7 +859,7 @@ Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para
 
 \chapter{Vetores aleatórios}
 
-Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. Nesse capitulo fazemos um estudo para um par $(X,Y)$, mas que a maiorias dos resultados deste são generalizáveis para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
+Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. Neste capítulo, fazemos um estudo para um par $(X,Y)$, mas a maioria dos resultados é generalizável para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
 
 \begin{exemplo}
 Considere uma sorveteria localizada à beira da praia. Ao final de cada dia, o proprietário registra duas informações: a temperatura máxima atingida no dia, que denotamos por $X$ (em $^\circ$C), e a quantidade de sorvetes vendidos, que denotamos por $Y$. Antes do dia começar, nenhum desses valores é conhecido, de modo que ambos são variáveis aleatórias definidas sobre o mesmo experimento: observar o dia seguinte.
@@ -889,7 +896,7 @@ A partir desta introdução definimos o conceito de distribuição de um vetor a
 
 \begin{exemplo}[Discreto $\times$ Contínuo]
     
-Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = P(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. O exemplo abaixo mostra um exemplo de como construir as distribuições.
+Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = \mathbb{P}(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. A seguir, mostramos como construir essas distribuições nos casos discreto e contínuo.
 \begin{enumerate}
     \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é $\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$, com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
 \begin{center}
@@ -926,7 +933,7 @@ A partir da tabela, calcula-se qualquer probabilidade envolvendo o par. Por exem
 \end{enumerate}
 \end{exemplo}
 
-A distribuição conjunta descreve o comportamento de $X$ e $Y$ simultaneamente. Porém, quando há a necessidade de estudar apenas uma das variáveis, sem levar em conta o valor da outra essa informação já está contida na distribuição conjunta e nesse caso chamamos distribuição Marginal. Na tabela do caso discreto, por exemplo, o evento $\{X=1\}$ ocorre com $Y=0$ ou com $Y=1$, de modo que basta somar a coluna correspondente:
+A distribuição conjunta descreve o comportamento de $X$ e $Y$ simultaneamente. Porém, quando há a necessidade de estudar apenas uma das variáveis, sem levar em conta o valor da outra, essa informação já está contida na distribuição conjunta e recebe o nome de distribuição marginal. Na tabela do caso discreto, por exemplo, o evento $\{X=1\}$ ocorre com $Y=0$ ou com $Y=1$, de modo que basta somar a coluna correspondente:
 $$
 \mathbb{P}(X=1) = p(1,0) + p(1,1) = \frac{2}{8} + \frac{1}{8} = \frac{3}{8}.
 $$
@@ -967,7 +974,7 @@ $$
 $$
 \end{exemplo}
 
-Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em obter também o quanto uma pode dependente da outra, ou até mesmo se essas são independentes. Sobre essa ideia é que estudamos a distribuição condicional e suas medias centrais e de dispersão. 
+Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em obter também o quanto uma depende da outra, ou até mesmo se são independentes. É com essa ideia que estudamos a distribuição condicional e suas medidas centrais e de dispersão. 
 
 \begin{defin}[Distribuição condicional -- caso discreto]
     Sejam $X$ e $Y$ variáveis aleatórias discretas com função de probabilidade conjunta $p(x,y)$ e seja $p_Y(y) = \sum_x p(x,y)$ a função de probabilidade marginal de $Y$. Para cada $y$ tal que $p_Y(y) > 0$, a \textit{função de probabilidade condicional} de $X$ dado $Y = y$ é definida por
@@ -1003,9 +1010,9 @@ Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probab
     \end{equation*}
     desde que a integral exista, onde $f_{X\mid Y}(x\mid y)$ é a densidade condicional de $X$ dado $Y=y$.
 
-    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. O Exemplo mostra a influencia de uma variável $Y$ para o lançamento de um dado
+    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. O Exemplo \ref{exemplo_dado_par} mostra a influência de uma variável $Y$ no lançamento de um dado.
 
-    \begin{exemplo}
+    \begin{exemplo}\label{exemplo_dado_par}
     Lança-se um dado honesto. Seja $X$ o resultado obtido e
     $Y=\mathbf{1}_{\{X \text{ é par}\}}$. Então
     $\mathbb{E}[X]=\frac{1+2+\cdots+6}{6}=3{,}5$, enquanto
@@ -1019,7 +1026,7 @@ Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probab
     $\mathbb{E}[X\mid Y]\neq\mathbb{E}[X]$. 
 \end{exemplo}
 
-Uma maneira bem eficiente de recuperar a esperança é via Teorema\ref{teo:lei-esp-tot}. 
+Uma maneira bem eficiente de recuperar a esperança é via Teorema~\ref{teo:lei-esp-tot}. 
 
     \begin{teo}[Lei da esperança total]
     \label{teo:lei-esp-tot}
@@ -1049,9 +1056,9 @@ Uma maneira bem eficiente de recuperar a esperança é via Teorema\ref{teo:lei-e
     =\sum_x x\,\mathbb{P}(X=x)
     =\mathbb{E}[X].
 \end{align*}
-Assim, $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y]]$, como queríamos demonstrar.
+O caso contínuo é análogo, trocando as somas por integrais e as probabilidades por densidades.
 \end{proof}
-Se retomarmos o Exemplo anterior temos: 
+Retomando o Exemplo \ref{exemplo_dado_par}, temos
     \begin{equation*}
         \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
         =4\cdot\tfrac{1}{2}+3\cdot\tfrac{1}{2}=3{,}5=\mathbb{E}[X],
@@ -1112,7 +1119,7 @@ $$
 Para cada $y$ fixo, $\operatorname{Var}(X \mid Y=y)$ é um número. Como o valor de $Y$ é aleatório, $\operatorname{Var}(X \mid Y)$ é uma variável aleatória, função de $Y$. Se $\operatorname{Var}(X \mid Y=y)=0$, então saber que $Y=y$ determina o valor de $X$, com probabilidade $1$.
 
 \begin{exemplo}\label{exemplo_condicional}
-Voltamos a apresentar exemplos para casos discretos e contínuos da importância da variância condicional 
+Voltamos a apresentar exemplos para casos discretos e contínuos de variância condicional.
 \begin{enumerate}
     \item[(a)] \textbf{Caso discreto.} Em uma turma com 4 alunos, escolhemos um aluno ao acaso, todos com a mesma chance. Seja $X$ o número de listas de exercícios que ele entregou, e seja $Y=1$ se ele foi aprovado e $Y=0$ caso contrário:
 \begin{center}
@@ -1156,7 +1163,7 @@ Quanto maior o valor de $y$, maior o intervalo em que $X$ pode estar e, por isso
 
 \section{Correlação entre Variáveis}
 
-A correlação é uma medida utilizada para quantificar a intensidade e a direção da relação linear entre duas variáveis aleatórias. Antes de defini-la formalmente, é conveniente introduzir a \textbf{covariância}. Sejam $X$ e $Y$ duas variáveis aleatórias com esperanças finitas. A covariância entre $X$ e $Y$ é definida por
+A correlação é uma medida utilizada para quantificar a intensidade e a direção da relação linear entre duas variáveis aleatórias. Antes de defini-la formalmente, é conveniente introduzir a \textbf{covariância}. Sejam $X$ e $Y$ duas variáveis aleatórias com variâncias finitas. A covariância entre $X$ e $Y$ é definida por
 \begin{equation}
 \label{correlacao}
     \operatorname{Cov}(X,Y)=\mathbb{E}\left[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])\right].
@@ -1212,7 +1219,7 @@ $$
 $$
 A covariância é positiva: nesta rede, pessoas com mais amigos tendem a participar de mais triângulos.
 \end{exemplo}
-O exemplo \ref{rede_exemplo} é uma aplicação simples na área de redes complexas, que estudar a relação entre objetos que ocupam mesmo espaço. O Exemplo \ref{exemplo_ML} faz referencias a aplicaçao na área de aprendizado de máquina. 
+O Exemplo \ref{rede_exemplo} é uma aplicação simples na área de redes complexas, que estuda as relações entre os elementos de um mesmo sistema. O Exemplo \ref{exemplo_ML} faz referência a uma aplicação na área de aprendizado de máquina. 
 
 \begin{exemplo}\label{exemplo_ML}
 Em aprendizado de máquina, um problema comum é prever uma variável a partir de outra. Suponha que queremos prever a nota de um aluno a partir de suas horas de estudo, usando os dados de 4 alunos. Escolhemos um aluno ao acaso, todos com a mesma chance, e chamamos de $X$ suas horas de estudo e de $Y$ sua nota:
@@ -1293,15 +1300,3 @@ Na identidade (b), as duas parcelas são não negativas. Logo, $\mathbb{E}\big[\
 \fimexercicios
 
 \chapter{Modelos Clássicos de Probabilidade}
-
-
-
-
- 
-
- 
-	
-	
-	
-	
-	
