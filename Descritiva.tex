@@ -16,7 +16,6 @@ Como referências principais, utilizamos \cite{morettin2017estatistica} e \cite{
 População é o conjunto de indivíduos que apresentam pelo menos uma característica em comum.
 \end{defin}
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] O conjunto de pessoas que torcem para o clube A. Um pesquisador pode estudar a proporção de homens e mulheres nessa população;
     
@@ -35,7 +34,6 @@ População é o conjunto de indivíduos que apresentam pelo menos uma caracter�
 Uma amostra é um subconjunto da população.
 \end{defin}
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] No conjunto de torcedores do clube A, pode-se selecionar uma amostra de indivíduos de diferentes faixas etárias;
     
@@ -56,7 +54,6 @@ Uma amostra é um subconjunto da população.
 
 \inic Chamamos de \textit{variável quantitativa} aquela que expressa uma medida numérica do fenômeno estudado.
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] Número de pessoas que entram em uma loja, com valores em $\mathbb{N} = \{0,1,2,3,\ldots\}$;
     
@@ -75,7 +72,6 @@ Uma variável é discreta quando assume valores finitos ou enumeráveis.
 Uma variável é contínua quando pode assumir qualquer valor em um intervalo da reta real.
 \end{defin}
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] Número de mulheres em um grupo de 10 pessoas (discreta);
     
@@ -96,7 +92,6 @@ As variáveis qualitativas podem ser classificadas em:
     \item \textbf{Ordinais}: possuem ordem natural.
 \end{itemize}
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] Sexo de uma pessoa: masculino ou feminino;
     
@@ -140,7 +135,6 @@ Seja um banco de dados $X = \{x_1,x_2,x_3, \cdots, x_n\}$ chamamos de frequênci
 \end{defin}
 Vale salientar que cada $x_i$ pode ter diferentes significados, podendo até mesmo representar intervalos da reta (classes). O arranjo de valores com suas respectivas frequências é denominado \textit{Distribuição de Frequência}.
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] Em um hospital há cinco setores, a Tabela \ref{exemplo1} mostra a os leitos ocupados por setor:
 \begin{table}[H]
@@ -274,7 +268,6 @@ Sendo $\vdash \hspace{-0.2 cm }\dashv$ intervalo fechado à direita e à esquerd
     \overline{x} = \frac{\displaystyle\sum_{i=1}^{n}x_i}{n} = \frac{x_1+ x_2 + x_3 + \cdots + x_n}{n}
 \end{equation}
 
-\noindent \exemplo
 \begin{enumerate}
     \item[(i)] Seja o banco de dados $X = \{2,2,2,2,3,4,5,5,10\}$ determine a sua média aritmética. Basta usar a expressão (\ref{media}) logo
     \begin{align*}
@@ -318,7 +311,6 @@ Como já vimos, dados tabelados são colocados em distribuição de frequência,
 \end{equation}
 isto é, multiplicamos cada valor pela sua frequência e dividir pelo total de dados, ou seja, a soma das frequências.
 
-\noindent \exemplo
 \begin{enumerate}
     \item [(i)] Dada as distribuição de frequência, calcule a média aritmética
     \begin{table}[H]
@@ -387,7 +379,8 @@ Sejam os número reais $\{\omega_1, \omega_2,\omega_3,\cdots, \omega_n$\}. Quand
 \end{equation}
 note que a média ponderada é uma generalização da média para dados tabelados, tento em vista que cada $f_i \in \mathbb{N}$ e cada $\omega_i \in \mathbb{R}$ sendo $\mathbb{N}\subset \mathbb{R}$.
 
-\noindent \exemplo
+\begin{exemplo}
+
 \begin{enumerate}
     \item [(i)] Uma empresa de comunicação conta com 4 categorias de funcionários: Recepcionistas, Motoristas, Telemarketing e Diretoria. Os funcionários da primeira categoria recebem R\$ 950,35 mensalmente, segunda ganha R\$1.100,35 a terceira R\$ 1.111,21 enquanto os da quarta recebem R\$ 9501,53. Sabendo que essa empresa possui 63 funcionários no setor de telemarketing, 5 diretores, 4 motoristas e 12 recepcionistas, qual o salário médio pago por essa empresa? 
     \begin{align*}
@@ -403,6 +396,7 @@ note que a média ponderada é uma generalização da média para dados tabelado
         N_3&=85
     \end{align*}
 \end{enumerate}
+\end{exemplo}
 
 \subsection{Média em Intervalos de Classe}
 \inic Para o cálculo da média quando os dados são contínuos, isto é, estão tabulados em intervalos de classe, basta definimos o ponto $p_i$ que é o ponto médio do intervalo da classe ($\ell_i$ = limite inferior do intervalo, $\ell_s$ = limite superior do intervalo) de calcularmos uma média para dado tabulados, levando em consideração o centro do intervalo, ou seja, sejam $n$ intervalos de classe, cada um com frequência $f_i$, então
@@ -410,7 +404,7 @@ note que a média ponderada é uma generalização da média para dados tabelado
     \overline{x} = \dfrac{\sum^{n}_{i=1}x_ip_i}{\sum^{n}_{i=1}p_i}
 \end{equation}
 Com $p_i = \dfrac{\ell_i + \ell_s}{2}$. 
-\subsection{Média Geral}
+
 \inic Sejam $\overline{x}_1, \overline{x}_2, \overline{x}_3, \cdots, \overline{x}_k$ as médias de $k$ séries de dados, com $n_1,n_2,n_3, \cdots, n_k$ o número de termos de cada série. Chamamos média geral, denotada por $\overline{x}^{(g)}$ a expressão
 \begin{equation}
     \overline{x}^{(g)} =  \frac{\displaystyle\sum_{i=1}^{n}\overline{x}_in_i}{\displaystyle\sum_{i=1}^{n}n_i} = \frac{n_1\overline{x}_1 + n_2\overline{x}_2 + n_3\overline{x}_3 + \cdots + n_k\overline{x}_k}{n_1 + n_2 + n_3 +  \cdots, + n_k},
@@ -421,10 +415,11 @@ em suma, para calcular uma média geral, você precisa ter $k$ bancos de dados, 
     \label{mediaintgeo}
 	\centering
 	\caption{Média Geral}
-	\includegraphics[scale=.8]{figuras/banco6}
+	\includegraphics[scale=.8]{figuras/banco6 (1).png}
 \end{figure}
 
-\noindent \exemplo
+\begin{exemplo}
+
 \begin{enumerate}
     \item [(i)] Considere o banco de dados com médias $\overline{x} = 10$ e $\overline{y} = 11,42$ sendo $\sum_{i=1}^{n}x_i=50$ e $\sum_{j=1}^{m}y_i=80$, calcule o número de elementos de cada população e a média geral.
     
@@ -449,48 +444,43 @@ em suma, para calcular uma média geral, você precisa ter $k$ bancos de dados, 
     \begin{equation*}
         \overline{x}^{(g)} = \frac{\overline{H}n_H + \overline{M}n_M}{n_H+n_M} = \frac{32.17 + 28.23}{23+17} = 29,7.
     \end{equation*}
-    
 \end{enumerate}
+\end{exemplo}
+\section{Outras Médias}
+\subsection{Média Geométrica}
 
-\subsection{Outras Médias}
-\subsubsection{Média Geométrica}
-Considere novamente o banco de dados $X$ associados ao conjunto de frequências $F$, a média geométrica $\overline{x}_g$ é definida por
-
-\begin{equation}
-    \overline{x}_g = \sqrt[n]{\prod_{i=1}^nx_i} = \sqrt[n]{x_1x_2x_3\cdots x_n}.
+\inic Considere um banco de dados $X = \{x_1, x_2, \dots, x_n\}$, com todos os valores positivos. A \textit{média geométrica} $\overline{x}_g$ é definida por
+\begin{equation}\label{media_geometrica}
+    \overline{x}_g = \sqrt[n]{\prod_{i=1}^n x_i} = \sqrt[n]{x_1 x_2 x_3 \cdots x_n}.
 \end{equation}
-\inic A média geométrica possui aplicações em diversas áreas da ciência, uma das aplicações mais usuais é no mercado financeiro, ao invés de calcularmos a média arimética, usamos a geométrica para cálculos de taxas médias.
-Seja o banco de dados $\mathnormal{X}= \{\mathnormal{x}_1,\mathnormal{x}_2,\mathnormal{x}_3,\cdots, \mathnormal{x_n}\}$ com $\mathnormal{n}$ elementos, e suas respectivas frequências $\mathnormal{F} = \{\mathnormal{f}_1,\mathnormal{f}_2,\cdots,\mathnormal{f_n}\}$, assim calculamos:
-
-
-\begin{equation}
-	\overline{\mathnormal{x}}_{\mathnormal{g}} = \sqrt[\mathnormal{n}]{\mathnormal{x}_1^{\mathnormal{f}_1}\mathnormal{x}_2^{\mathnormal{f}_2}\mathnormal{x}_3^{\mathnormal{f}_3}\cdots \mathnormal{x_n}^{\mathnormal{f_n}}}
+Se os dados estão agrupados em $k$ valores distintos $x_1, \dots, x_k$, com frequências $f_1, \dots, f_k$ e total $N = \sum_{i=1}^k f_i$, então
+\begin{equation}\label{media_geometrica_freq}
+    \overline{x}_g = \sqrt[N]{x_1^{f_1} x_2^{f_2} \cdots x_k^{f_k}}.
 \end{equation}
-em alguns momentos será necessário o cálculo de $\log \mathnormal{\overline{x}_g}$ pela expressão:
+Quando o produto é muito grande, é mais prático calcular primeiro o logaritmo:
 \begin{equation*}
-	\log \overline{x}_g = \dfrac{\displaystyle\sum_{i=1}^{n} f_i \log x_i}{n} = \frac{f_1 \log x_1 + \cdots + f_n \log x_n}{n}
+    \log \overline{x}_g = \frac{1}{N}\sum_{i=1}^{k} f_i \log x_i = \frac{f_1 \log x_1 + \cdots + f_k \log x_k}{N}.
 \end{equation*}
 
-\noindent \exemplo
-\begin{enumerate}
-	\item[(i)] Calcule a média geométrica dos dados abaixo:
-		\begin{enumerate}
-			\item[(a)] 3 - 6 - 12 - 24 - 48;
-			\item[(b)] \begin{tabular}{ll}
-				\hline
-				$\mathnormal{x_i}$ & $\mathnormal{f_i}$\\
-				\hline
-				1 & 8 \\
-				2 & 6 \\
-				3 & 5 \\
-				5 & 3 \\
-				\hline
-			\end{tabular}
-		\end{enumerate}
-		%\item[(ii)]
-	\end{enumerate}
+\inic Uma das aplicações mais usuais da média geométrica está no mercado financeiro, no cálculo de taxas médias. Como os rendimentos se acumulam por multiplicação, a média aritmética das taxas não fornece o resultado correto.
 
-\subsubsection{Média Harmônica}
+\begin{exemplo}[Taxa média de rendimento]
+Um investimento de R\$ 1000,00 rendeu $60\%$ no primeiro ano e perdeu $10\%$ no segundo. Qual foi a taxa média anual?
+
+\inic Render $60\%$ equivale a multiplicar o valor por $1{,}6$, e perder $10\%$ equivale a multiplicá-lo por $0{,}9$. O valor final é
+$$
+1000 \cdot 1{,}6 \cdot 0{,}9 = 1440.
+$$
+A taxa média é aquela que, repetida nos dois anos, produz o mesmo valor final. Ela é obtida pela média geométrica dos fatores:
+$$
+\overline{x}_g = \sqrt{1{,}6 \cdot 0{,}9} = \sqrt{1{,}44} = 1{,}2,
+$$
+ou seja, $20\%$ ao ano. De fato, $1000 \cdot 1{,}2^2 = 1440$.
+
+A média aritmética das taxas seria $\frac{60\% - 10\%}{2} = 25\%$, o que daria $1000 \cdot 1{,}25^2 = 1562{,}50$, um valor maior do que o realmente obtido.
+\end{exemplo}
+
+\subsection{Média Harmônica}
 Os comentários e exemplos aqui citados, foram retirados de \cite{hariki1996media}.
 
 Um número $\overline{x}_H$ é a média harmônica de um conjunto de banco de dados $X$ se 
@@ -508,21 +498,17 @@ Para dados agrupados temos
 \end{equation}
 a ideia de média harmônica aparece quanto pretendemos calcular uma média entre razões de grandezas sendo a grandeza do numerador é a mesma dentro do problema específico. 
 
-\noindent \exemplo
-\begin{enumerate}
-    \item [(i)] Determine a média harmônica entre 2, 5, 8.
-    Basta aplicarmos a expressão \ref{harmonica3}, para $n=3$, logo
-    \begin{align*}
-        \overline{x}_H = \frac{3}{\frac{1}{2} + \frac{1}{5} + \frac{1}{8}} = 3,64
-    \end{align*}
-    \item[(ii)] Um motorista vai de Recife a Caruaru com uma velocidade média de $80 km/h$. Chegando lá, retorna, utilizando o mesmo percurso, para o local onde partiu em Recife, com velocidade de média de $100 km/h$. Qual a velocidade média do percurso? 
+\begin{exemplo}
+ Apresentamos dois exemplos práticos de como aplicar a ideia de média harmônica 
+    \begin{enumerate}
+    \item[(i)] Um motorista vai de Recife a Caruaru com uma velocidade média de $80 km/h$. Chegando lá, retorna, utilizando o mesmo percurso, para o local onde partiu em Recife, com velocidade de média de $100 km/h$. Qual a velocidade média do percurso? 
     
     \inic Note que no problema queremos a média da razão \textit{deslocamento}/\textit{tempo}, na qual o deslocamento é o mesmo para as duas razões. Então tome $d$ deslocamento, $t_i$ o tempo de ida, $t_v$ o tempo de volta e $V$ a velocidade média, logo
     \begin{align*}
         V&= \frac{2d}{t_i + t_v}\Rightarrow t_i + t_v = \frac{2d}{V},\,\, \text{como}\,\, t_i = \frac{d}{80}\,\, \text{e}\,\, t_v = \frac{d}{100}\\
         \frac{2}{V} &= \frac{1}{80} + \frac{1}{100} \Rightarrow V \approx 88,9 km/h
     \end{align*}
-    \item[(iii)] Um grande tanque possui três torneiras. A torneira A enche o tanque em 4h, a B, em 3h e a C em 6h. Deseja-se substituí-las por três torneiras idênticas, de modo que essas três novas ligadas simultaneamente encham o tanque no mesmo tempo que as torneiras A, B e C ligadas juntas. Quanto tempo será necessário par apenas umas dessas novas torneiras encher o tanque? 
+    \item[(ii)] Um grande tanque possui três torneiras. A torneira A enche o tanque em 4h, a B, em 3h e a C em 6h. Deseja-se substituí-las por três torneiras idênticas, de modo que essas três novas ligadas simultaneamente encham o tanque no mesmo tempo que as torneiras A, B e C ligadas juntas. Quanto tempo será necessário par apenas umas dessas novas torneiras encher o tanque? 
     
     \inic Aqui tomaremos o tempo unitário, isto é, em 1h vemos que a torneira $A$ enche $1/4$ do tanque, a $B,\,\,1/3$ e a $C,\,\,1/6$. Digamos que as torneiras novas encham, sozinhas, cada uma o tanque em $T$ horas. Logo, cada uma, em 1h encherá $1/T$ do tanque. Portanto, em uma hora a fração do tanque que estará cheia será: 
     \begin{align*}
@@ -530,11 +516,50 @@ a ideia de média harmônica aparece quanto pretendemos calcular uma média entr
         T&=4.
     \end{align*}
 \end{enumerate}
+\end{exemplo}
+
+\inic No exemplo anterior, a média geométrica dos fatores ($1{,}2$) é menor do que a aritmética ($1{,}25$). Isso não é coincidência, como mostra o resultado a seguir.
+
+\begin{prop}[Desigualdade das médias]\label{prop_medias}
+Sejam $x_1, \dots, x_n$ números reais positivos e considere suas médias aritmética, geométrica e harmônica:
+$$
+\overline{x} = \frac{1}{n}\sum_{i=1}^n x_i, \qquad
+\overline{x}_g = \sqrt[n]{x_1 x_2 \cdots x_n}, \qquad
+\overline{x}_h = \frac{n}{\displaystyle\sum_{i=1}^n \frac{1}{x_i}}.
+$$
+Então
+$$
+\overline{x}_h \leq \overline{x}_g \leq \overline{x},
+$$
+e cada igualdade ocorre se, e somente se, $x_1 = x_2 = \cdots = x_n$.
+\end{prop}
+
+\begin{proof}
+Note que $\ln t \leq t - 1$ para todo $t > 0$, com igualdade apenas em $t=1$. Com essa desigualdade verdadeira, temos
+
+\textbf{Geométrica e aritmética.} Tomando $t = x_i/\overline{x}$ e somando em $i$, obtemos
+$$
+\sum_{i=1}^n \ln\left(\frac{x_i}{\overline{x}}\right)
+\leq \sum_{i=1}^n \left(\frac{x_i}{\overline{x}} - 1\right)
+= \frac{n\overline{x}}{\overline{x}} - n = 0.
+$$
+O lado esquerdo é igual a
+$$
+\ln\left(\frac{x_1 x_2 \cdots x_n}{\overline{x}^{\,n}}\right) = n \ln\left(\frac{\overline{x}_g}{\overline{x}}\right).
+$$
+Portanto, $\ln(\overline{x}_g/\overline{x}) \leq 0$, isto é, $\overline{x}_g \leq \overline{x}$. A igualdade ocorre se, e somente se, $x_i/\overline{x} = 1$ para todo $i$, ou seja, quando todos os valores são iguais.
+
+\textbf{Harmônica e geométrica.} Aplicando a desigualdade já provada aos números positivos $\frac{1}{x_1}, \dots, \frac{1}{x_n}$, temos
+$$
+\frac{1}{\overline{x}_g} = \sqrt[n]{\frac{1}{x_1}\cdot\frac{1}{x_2}\cdots\frac{1}{x_n}}
+\leq \frac{1}{n}\sum_{i=1}^n \frac{1}{x_i} = \frac{1}{\overline{x}_h}.
+$$
+Como as médias são positivas, segue que $\overline{x}_h \leq \overline{x}_g$, com igualdade se, e somente se, todos os $x_i$ são iguais.
+\end{proof}
 
 \section{Medidas de Posição}
-\subsection{Mediana}
 
-\begin{defin}
+\begin{defin}[Mediana]
 Sejam um banco de dados $X = \{x_1,x_2,x_3,\cdots, x_n\}$, definimos mediana, denotado por $\Tilde{x}$, o valor numérico que divide a série de dados em duas partes de tamanhos iguais.
 \end{defin}
 Geometricamente, em uma dimensão, podemos representar a medida por
@@ -570,182 +595,217 @@ sendo
      \item $N$: número de elementos;
      \item $\sum f$: soma das frequências anteriores à classe mediana;
      \item $h$: amplitude da classe mediana;
-     \item $f_{\tilde{x}}$: frequência da classe mediana.
+     \item1 $f_{\tilde{x}}$: frequência da classe mediana.
 \end{itemize}
 
-\noindent \exemplo
+\begin{exemplo}\label{exemplo_mediana}
+Calcule a mediana dos dados em cada situação:
 \begin{enumerate}
-    \item[(i)] Calcule a mediana dos dados abaixo:
-    \begin{enumerate}
-        \item[(a)] 8 - 5 - 8 - 10 - 8 - 9 - 10 - 9 - 12 - 13 - 20 - 30 - 40;
-        \item[(b)] 
-        \begin{center}
-        \begin{tabular}{cc}
-            \hline
-            $x_i$ & $f_i$ \\
-            \hline
-            2  & 4  \\
-            4  & 8  \\
-            8  & 16 \\
-            16 & 32 \\
-            32 & 64 \\
-            \hline
-        \end{tabular}
-        \end{center}
+    \item[(a)] Tempo de espera, em minutos, de 15 clientes em uma fila de banco:
+    \begin{center}
+        8 - 5 - 8 - 10 - 8 - 9 - 10 - 9 - 12 - 13 - 20 - 30 - 40 - 8 - 9
+    \end{center}
 
-        \item[(c)] 
-        \begin{center}
-        \begin{tabular}{cc}
-            \hline
-            $x_i$ (classe) & $f_i$ \\
-            \hline
-            35 $\vdash$ 45 & 5  \\
-            45 $\vdash$ 55 & 12 \\
-            55 $\vdash$ 65 & 18 \\
-            65 $\vdash$ 75 & 14 \\
-            75 $\vdash$ 85 & 6  \\
-            85 $\vdash\hspace{-0.2cm}\dashv$ 95 & 3 \\
-            \hline
-        \end{tabular}
-        \end{center}
-    \end{enumerate}
+    \item[(b)] Memória RAM, em GB, dos 124 computadores de uma empresa:
+    \begin{center}
+    \begin{tabular}{cc}
+        \hline
+        $x_i$ & $f_i$ \\
+        \hline
+        2  & 4  \\
+        4  & 8  \\
+        8  & 16 \\
+        16 & 32 \\
+        32 & 64 \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    \item[(c)] Massa, em kg, de 58 frequentadores de uma academia:
+    \begin{center}
+    \begin{tabular}{cc}
+        \hline
+        $x_i$ (classe) & $f_i$ \\
+        \hline
+        35 $\vdash$ 45 & 5  \\
+        45 $\vdash$ 55 & 12 \\
+        55 $\vdash$ 65 & 18 \\
+        65 $\vdash$ 75 & 14 \\
+        75 $\vdash$ 85 & 6  \\
+        85 $\vdash\hspace{-0.2cm}\dashv$ 95 & 3 \\
+        \hline
+    \end{tabular}
+    \end{center}
 \end{enumerate}
 
-\inic O item (a) basta colocarmos os dados em ordem crescente identificarmos a paridade de $n$, logo\\
-
+\inic Para o item (a), basta colocarmos os dados em ordem crescente e identificarmos a paridade de $n$:
 \begin{center}
- 5 - 8 - 8 - 8 - 8 - 9 - 9 - 9 - 10 - 10 - 12 - 13 - 20 - 30 - 40   
+    5 - 8 - 8 - 8 - 8 - 9 - 9 - 9 - 10 - 10 - 12 - 13 - 20 - 30 - 40
 \end{center}
- como temos $ n = 15$, logo usando a expressão (\ref{medianadis}), temos
- $$
- \Tilde{x} = x_{\left(\frac{n+1}{2}\right)} = x_{\left(\frac{15+1}{2}\right)} = x_{(8)}
- $$
-isto é, a mediana será o elemento $x_{(8)} = 9$.
+Como $n = 15$ é ímpar, usando a expressão (\ref{medianadis}), temos
+$$
+\tilde{x} = x_{\left(\frac{n+1}{2}\right)} = x_{\left(\frac{15+1}{2}\right)} = x_{(8)} = 9,
+$$
+isto é, a mediana do tempo de espera é de $9$ minutos.
 
-\inic Para o item (b), basta identificarmos a também onde se localiza $\sum f_i/2$, isto é, $\sum f_i/2 = 124/2 = 62$ e agora construimos a coluna de frequências acumuladas, logo
+Vamos comparar com a média:
+$$
+\bar{x} = \frac{5 + 4 \cdot 8 + 3 \cdot 9 + 2 \cdot 10 + 12 + 13 + 20 + 30 + 40}{15} = \frac{199}{15} \approx 13{,}27.
+$$
+Dos 15 clientes, 12 esperaram menos do que a média. Isso ocorre porque os três tempos mais longos ($20$, $30$ e $40$) puxam a média para cima, enquanto a mediana depende apenas da posição central dos dados. Se o último cliente tivesse esperado $400$ minutos em vez de $40$, a média subiria para cerca de $37{,}27$, mas a mediana continuaria sendo $9$. Por isso, quando há valores muito extremos, a mediana costuma representar melhor um dado típico.
 
-\begin{table}[H]
-    \centering
+\inic Para o item (b), calculamos $\sum f_i/2 = 124/2 = 62$ e construímos a coluna de frequências acumuladas:
+\begin{center}
     \begin{tabular}{ccc}
-	\hline
-	$x_i$ & $f_i$ & $f_{ac}$\\
-	\hline
-	2 & 4 & 4\\
-	4 & 8 & 12\\
-	8 & 16 & 28\\
-	16 & 32 & 60\\
-	32 & 64 & 124\\
-	\hline
+        \hline
+        $x_i$ & $f_i$ & $f_{ac}$ \\
+        \hline
+        2  & 4  & 4   \\
+        4  & 8  & 12  \\
+        8  & 16 & 28  \\
+        16 & 32 & 60  \\
+        32 & 64 & 124 \\
+        \hline
     \end{tabular}
-\end{table}
-\inic Logo a mediana será o dado cuja frequência ultrapassou $\sum f_i/2 = 62$, isto é, $\Tilde{x} = 32$.
+\end{center}
+A mediana é o primeiro valor cuja frequência acumulada ultrapassa $62$, isto é, $\tilde{x} = 32$ GB. Já a média é
+$$
+\bar{x} = \frac{2 \cdot 4 + 4 \cdot 8 + 8 \cdot 16 + 16 \cdot 32 + 32 \cdot 64}{124} = \frac{2728}{124} = 22.
+$$
+Nenhum computador da empresa tem $22$ GB de memória, enquanto mais da metade deles tem $32$ GB. Aqui, são os valores baixos que puxam a média para baixo, e a mediana descreve melhor o computador típico.
 
-\inic Para o item (c) usaremos (\ref{medianacont}) e seguiremos os passos dados, assim 
-\begin{table}[H]
-    \centering
+\inic Para o item (c), usamos (\ref{medianacont}) e construímos novamente a coluna de frequências acumuladas:
+\begin{center}
     \begin{tabular}{ccc}
-	    \hline
-	    $x_i$ & $f_i$ & $f_{ac}$\\
-	    \hline
-	    35 $\vdash$ 45 & 5 & 5\\
-        45 $\vdash$ 55 & 12 & 17\\
-	    55 $\vdash$ 65 & 18 & 35\\
-        65 $\vdash$ 75 & 14 & 49\\
-	    75 $\vdash$ 85 & 6 & 55\\
-	    85 $\vdash \hspace{-0.2 cm }\dashv$ 95 & 3 & 58\\
-	    \hline
+        \hline
+        $x_i$ & $f_i$ & $f_{ac}$ \\
+        \hline
+        35 $\vdash$ 45 & 5  & 5  \\
+        45 $\vdash$ 55 & 12 & 17 \\
+        55 $\vdash$ 65 & 18 & 35 \\
+        65 $\vdash$ 75 & 14 & 49 \\
+        75 $\vdash$ 85 & 6  & 55 \\
+        85 $\vdash\hspace{-0.2cm}\dashv$ 95 & 3 & 58 \\
+        \hline
     \end{tabular}
-\end{table}
-
-\inic Logo pelo critério do item (b)  definimos a classe que contém a mediana como sendo $55 \vdash 65$ e assim
-
+\end{center}
+Como $N/2 = 29$, pelo critério do item (b), a classe que contém a mediana é $55 \vdash 65$. Assim,
 \begin{equation*}
-    \begin{cases}   
-        \ell_{\Tilde{x}} = 55\\
-        N/2 = 29\\
-        \sum f_i = 17\\
-        h = 65-55 = 10\\
-        f_{\Tilde{x}} = 18,
+    \begin{cases}
+        \ell_{\tilde{x}} = 55 \\
+        N/2 = 29 \\
+        \sum f_i = 17 \quad \text{(soma das frequências anteriores à classe mediana)} \\
+        h = 65 - 55 = 10 \\
+        f_{\tilde{x}} = 18.
     \end{cases}
 \end{equation*}
-Agora basta substituir em (\ref{medianacont}), temos
-
+Substituindo em (\ref{medianacont}), temos
 \begin{align*}
-    \tilde{x} &= \ell_{\tilde{x}} + \frac{\left(\dfrac{N}{2} - \sum f_i \right) h}{f_{\tilde{x}}} \\
-    &= 55 + \frac{(29 - 17) \cdot 10}{18} \approx 61{,}67
+    \tilde{x} &= \ell_{\tilde{x}} + \frac{\left(\dfrac{N}{2} - \sum f_i\right) h}{f_{\tilde{x}}} \\
+    &= 55 + \frac{(29 - 17) \cdot 10}{18} \approx 61{,}67 \text{ kg}.
 \end{align*}
+Usando os pontos médios das classes, a média é
+$$
+\bar{x} \approx \frac{40 \cdot 5 + 50 \cdot 12 + 60 \cdot 18 + 70 \cdot 14 + 80 \cdot 6 + 90 \cdot 3}{58} = \frac{3610}{58} \approx 62{,}24 \text{ kg}.
+$$
+Neste caso, os dados são aproximadamente simétricos e não há valores muito extremos. Por isso, a média e a mediana ficam próximas, e qualquer uma delas representa bem os dados.
+\end{exemplo}
 
+\subsection{Quartis, decis e percentis}
 
+\inic A mediana indica o centro dos dados, mas nem sempre isso é suficiente. Ela não responde, por exemplo, a partir de que valor estão os $25\%$ maiores dados, nem abaixo de que valor estão os $10\%$ menores. Para perguntas desse tipo, usamos a mesma ideia da mediana, mas dividindo os dados em mais partes.
 
-\subsection{Quartis}
-\inic Seja o banco de dados $X$ organizados em rol, definem-se \textit{quartis} os valores da distribuição que dividem o banco de dados em quatro partes iguais, isto é:
-
-	\begin{figure}[H]
-		\centering
-		\caption{Forma geométrica dos quartis em uma dimensão}
-		\includegraphics[scale=.8]{figuras/quartis.png}
-	\end{figure}
-	
-	Como $Q_2 = \tilde{x}$, para calcular $Q_1$ e $Q_3$, temos:
-\begin{equation}
-    \label{quartis}
-    Q_i = \ell_{Q_i} + \dfrac{\left(\dfrac{in}{4} - \sum f_i \right) h}{f_{Q_i}}.
-\end{equation}
-
+Seja $X$ um banco de dados organizado em rol. Os valores que o dividem em partes com a mesma quantidade de dados são chamados de \textit{separatrizes}. As mais usadas são:
 \begin{itemize}
-    \item $\ell_{Q_i}$: limite inferior da classe do quartil;
-    \item $\sum f$: soma das frequências anteriores à classe do quartil;
-    \item $h$: amplitude da classe do quartil;
-    \item $f_{Q_i}$: frequência da classe do quartil.
+    \item \textit{quartis} ($Q_1, Q_2, Q_3$): dividem os dados em $4$ partes;
+    \item \textit{decis} ($D_1, \dots, D_9$): dividem os dados em $10$ partes;
+    \item \textit{percentis} ($P_1, \dots, P_{99}$): dividem os dados em $100$ partes.
 \end{itemize}
 
-\noindent \exemplo
-
-\subsection{Decis}
-
-\inic Agora $X$ será organizado em rol. Definem-se \textit{decis} os valores da distribuição que dividem o banco de dados em dez partes iguais, isto é:
 \begin{figure}[H]
     \centering
-    \caption{Interpretação geométrica dos Decis em uma dimensão}
-    \includegraphics[scale=.7]{figuras/decil}
+    \caption{Interpretação geométrica dos quartis, decis e percentis em uma dimensão}
+    \label{fig_separatrizes}
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \textbf{Quartis}\\[0.2cm]
+        \includegraphics[width=\linewidth]{figuras/quartis.png}
+    \end{minipage}
+
+    \vspace{0.5cm}
+
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \textbf{Decis}\\[0.2cm]
+        \includegraphics[width=\linewidth]{figuras/decil}
+    \end{minipage}
+
+    \vspace{0.5cm}
+
+    \begin{minipage}{0.9\textwidth}
+        \centering
+        \textbf{Percentis}\\[0.2cm]
+        \includegraphics[width=\linewidth]{figuras/percentil}
+    \end{minipage}
 \end{figure}
 
-Como $D_5 = \tilde{x}$, para calcular os demais, temos:
-\begin{equation}
-\label{decil}
-D_i = \ell_{D_i} + \dfrac{\left(\dfrac{in}{10} - \sum f_i \right) h}{f_{D_i}}.
-\end{equation}
+A mediana é um caso particular das três medidas, pois $\tilde{x} = Q_2 = D_5 = P_{50}$. Por isso, para dados agrupados em classes, as fórmulas da Tabela \ref{tab_separatrizes} são semelhantes à expressão (\ref{medianacont}). A única mudança é a posição procurada, que deixa de ser $n/2$.
 
-\begin{itemize}
-    \item $\ell_{D_i}$: limite inferior da classe do decil;
-    \item $\sum f$: soma das frequências anteriores à classe do decil;
-    \item $h$: amplitude
-\end{itemize}
-
-\subsection{Percentis}
-
-\inic Seja $X$ organizado em rol. Definem-se \textit{percentis} os valores da distribuição que dividem o banco de dados em cem partes iguais, isto é:
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \caption{Interpretação geométrica dos Percentis em uma dimensão}
-    \includegraphics[scale=.7]{figuras/percentil}
-\end{figure}
+    \caption{Separatrizes para dados agrupados em classes}
+    \label{tab_separatrizes}
+    \renewcommand{\arraystretch}{2.8}
+    \begin{tabular}{cccc}
+        \hline
+        Medida & Valores de $i$ & Posição & Fórmula \\
+        \hline
+        Quartil & $1, 2, 3$ & $\dfrac{in}{4}$ &
+        $Q_i = \ell_{Q_i} + \dfrac{\left(\frac{in}{4} - \sum f\right) h}{f_{Q_i}}$ \\
+        Decil & $1, \dots, 9$ & $\dfrac{in}{10}$ &
+        $D_i = \ell_{D_i} + \dfrac{\left(\frac{in}{10} - \sum f\right) h}{f_{D_i}}$ \\
+        Percentil & $1, \dots, 99$ & $\dfrac{in}{100}$ &
+        $P_i = \ell_{P_i} + \dfrac{\left(\frac{in}{100} - \sum f\right) h}{f_{P_i}}$ \\
+        \hline
+    \end{tabular}
+\end{table}
 
-Como $P_{50} = \tilde{x}$, para calcular os demais, temos:
-\begin{equation}
-\label{percentil}
-P_i = \ell_{P_i} + \dfrac{\left(\dfrac{in}{100} - \sum f_i \right) h}{f_{P_i}}.
-\end{equation}
-
+Em todas as fórmulas, a classe da separatriz é a primeira cuja frequência acumulada atinge a posição procurada, e
 \begin{itemize}
-    \item $\ell_{P_i}$: limite inferior da classe do percentil;
-    \item $\sum f$: soma das frequências anteriores à classe do percentil;
-    \item $h$: amplitude da classe do percentil;
-    \item $f_{P_i}$
+    \item $\ell$ é o limite inferior dessa classe;
+    \item $\sum f$ é a soma das frequências das classes anteriores a ela;
+    \item $h$ é a amplitude dessa classe;
+    \item $f_{Q_i}$, $f_{D_i}$ e $f_{P_i}$ são as frequências da classe do quartil, do decil e do percentil, respectivamente.
 \end{itemize}
-\inic O uso das fórmulas (\ref{quartis}), (\ref{decil}) e (\ref{percentil}) são todos semelhantes à (\ref{medianacont}), e podem ser perfeitamente aplicados a dados de exemplos anteriores.
-Um esquema importante é o \textit{Esquema dos cinco números}. este procura estabelece as cinco principais estatísticas de ordem existentes que são: $x_{(1)}, x_{(n)}, Q_1, Q_3, Md$, isto é, mínimo, máximo, 25\% dos dados 50\% dos dados e 75\% dos dados. 
 
+\begin{exemplo}\label{exemplo_separatrizes}
+Considere as massas do item (c) do Exemplo \ref{exemplo_mediana}, em que $n = 58$ e as frequências acumuladas são $5$, $17$, $35$, $49$, $55$ e $58$.
+\begin{itemize}
+    \item Para $Q_1$, a posição é $\frac{58}{4} = 14{,}5$, na classe $45 \vdash 55$:
+$$
+Q_1 = 45 + \frac{(14{,}5 - 5) \cdot 10}{12} \approx 52{,}92 \text{ kg}.
+$$
+    \item Para $Q_3$, a posição é $\frac{3 \cdot 58}{4} = 43{,}5$, na classe $65 \vdash 75$:
+$$
+Q_3 = 65 + \frac{(43{,}5 - 35) \cdot 10}{14} \approx 71{,}07 \text{ kg}.
+$$
+    \item Para $D_9$, a posição é $\frac{9 \cdot 58}{10} = 52{,}2$, na classe $75 \vdash 85$:
+$$
+D_9 = 75 + \frac{(52{,}2 - 49) \cdot 10}{6} \approx 80{,}33 \text{ kg}.
+$$
+    \item Para $P_{35}$, a posição é $\frac{35 \cdot 58}{100} = 20{,}3$, na classe $55 \vdash 65$:
+$$
+P_{35} = 55 + \frac{(20{,}3 - 17) \cdot 10}{18} \approx 56{,}83 \text{ kg}.
+$$
+\end{itemize}
+Assim, cerca de $25\%$ das pessoas têm até $52{,}92$ kg, e cerca de $10\%$ têm mais de $80{,}33$ kg.
+\end{exemplo}
+
+\inic Um resumo importante, construído com essas medidas, é o \textit{esquema dos cinco números}, formado por
+$$
+x_{(1)}, \quad Q_1, \quad \tilde{x}, \quad Q_3, \quad x_{(n)},
+$$
+isto é, o mínimo, o primeiro quartil, a mediana, o terceiro quartil e o máximo. Esses valores separam os dados em quatro partes, cada uma com cerca de $25\%$ das observações, e mostram ao mesmo tempo o centro e a dispersão dos dados.
 
 \subsection{Box plot}
 \inic O \textit{box plot} é um gráfico que dá a ideia da posição, dispersão, assimetria, caudas e dados discrepantes, em geral é usado para analisar geometricamente as medidas de posição, temos
@@ -801,82 +861,95 @@ para moda de dados discretos basta observamos a que possui maior $f_i$. Para dad
 		\item $\mathnormal{h}$: amplitude da classe modal.
 	\end{itemize}
 
-\exemplo
+\begin{exemplo}\label{exemplo_moda}
+Vamos retomar as situações do Exemplo \ref{exemplo_mediana}, agora com outra pergunta: qual é o valor \textbf{mais comum}? Calcule a moda em cada caso:
 \begin{enumerate}
-    \item[(i)] Calcule a moda dos dados abaixo:
-	\begin{enumerate}
-	    \item[(a)] 8 - 5 - 8 - 10 - 8 - 9 - 10 - 9 - 12 -13 - 20 - 30 - 40;
-		\item[(b)] \begin{tabular}{cc}
-	    	\hline
-			$\mathnormal{x_i}$ & $\mathnormal{f_i}$\\
-			\hline
-			2 & 4 \\
-			4 & 8 \\
-			8 & 16 \\
-			16 & 32 \\
-			32 & 64 \\
-			\hline
-		\end{tabular}
-		\qquad \qquad (c) \begin{tabular}{cc}
-			\hline
-			$\mathnormal{x_i}$ & $\mathnormal{f_i}$\\
-			\hline
-			35 $\vdash$ 45 & 5\\
-			45 $\vdash$ 55 & 12\\
-			55 $\vdash$ 65 & 18\\
-			65 $\vdash$ 75 & 14\\
-			75 $\vdash$ 85 & 6\\
-			85 $\vdash \hspace{-0.2 cm }\dashv$ 95 & 3\\
-			\hline
-		\end{tabular}
-	\end{enumerate}
-\end{enumerate}
+    \item[(a)] Tempo de espera, em minutos, de 15 clientes em uma fila de banco:
+    \begin{center}
+        8 - 5 - 8 - 10 - 8 - 9 - 10 - 9 - 12 - 13 - 20 - 30 - 40 - 8 - 9
+    \end{center}
 
-\inic No Item (a) basta contarmos quais elementos aparecem mais, daí note que $M_o = 8$. Para o item (b) basta olharmos a coluna de frequências absolutas, note que a maior é do dado $x_i = 32$, logo $M_o = 32$. Para o item (c) aplicaremos os passos da fórmula de Czuber, logo \begin{equation*}
+    \item[(b)] Memória RAM, em GB, dos 124 computadores de uma empresa (tabela à esquerda);
+
+    \item[(c)] Massa, em kg, de 58 frequentadores de uma academia (tabela à direita).
+\end{enumerate}
+\begin{center}
+    \begin{tabular}{cc}
+        \hline
+        $x_i$ (GB) & $f_i$ \\
+        \hline
+        2  & 4  \\
+        4  & 8  \\
+        8  & 16 \\
+        16 & 32 \\
+        32 & 64 \\
+        \hline
+    \end{tabular}
+    \qquad\qquad
+    \begin{tabular}{cc}
+        \hline
+        $x_i$ (kg) & $f_i$ \\
+        \hline
+        35 $\vdash$ 45 & 5  \\
+        45 $\vdash$ 55 & 12 \\
+        55 $\vdash$ 65 & 18 \\
+        65 $\vdash$ 75 & 14 \\
+        75 $\vdash$ 85 & 6  \\
+        85 $\vdash\hspace{-0.2cm}\dashv$ 95 & 3 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\inic Para o item (a), basta contar qual valor aparece mais vezes. O $8$ aparece quatro vezes, mais do que qualquer outro, logo $M_o = 8$. Ou seja, o tempo de espera mais comum foi de $8$ minutos. Assim como a mediana, a moda não foi afetada pelos clientes que esperaram $20$, $30$ e $40$ minutos.
+
+\inic Para o item (b), basta olhar a coluna de frequências. A maior é $64$, do valor $x_i = 32$, logo $M_o = 32$ GB. Se a empresa fosse comprar peças de reposição, essa seria a informação mais útil: o modelo de $32$ GB é o mais frequente, enquanto a média, de $22$ GB, não corresponde a nenhum computador.
+
+\inic Para o item (c), a classe de maior frequência é $55 \vdash 65$. Aplicando a fórmula de Czuber, temos
+\begin{equation*}
     \begin{cases}
-        \mathtt{l}_{Mo} = 55\\
-        \Delta_1 = 18-12 = 6\\
-        \Delta_2 = 18- 14 = 4\\
-        h = 10
+        \ell_{M_o} = 55 \\
+        \Delta_1 = 18 - 12 = 6 \\
+        \Delta_2 = 18 - 14 = 4 \\
+        h = 65 - 55 = 10
     \end{cases}
 \end{equation*}
+e, portanto,
+\begin{equation*}
+    M_o = \ell_{M_o} + \frac{\Delta_1}{\Delta_1 + \Delta_2}\, h = 55 + \frac{6}{6+4} \cdot 10 = 61 \text{ kg}.
+\end{equation*}
+Esse valor está próximo da mediana ($61{,}67$ kg) e da média ($62{,}24$ kg), como é comum em dados aproximadamente simétricos com uma única moda.
+\end{exemplo}
 
+\inic A moda também pode ser usada com dados que não são numéricos. Se uma loja vendeu $10$ camisetas P, $25$ M e $15$ G, não faz sentido calcular a média dos tamanhos, mas a moda é M, e isso já indica qual tamanho repor em maior quantidade.
 
-\begin{align*}
-    \mathnormal{Mo} &= \ell_{Mo} + \frac{\mathnormal{\Delta}_1}{\mathnormal{\Delta}_1 + \mathnormal{\Delta}_2}\mathnormal{h} = 55 + \frac{6}{6+4}10\\
-    &= 61
-\end{align*}
-\inic Uma observação importante é que nem toda a série de dados possui apenas uma moda, poderíamos ter, por exemplo, um banco $X = \{2,2,3,3,4,5,6,7\}$, ou seja,um banco que possui duas modas, o que chamamos de \textit{série bimodal}, bem como temos com $3,4,\cdots, n$ modas, que são as séries $n$-modais. Se a série não possuir moda chamamos de \textit{Amodal}, por exemplo $Y = \{1,1,2,2,3,3,4,4,5,5\}$ 
+\inic Nem todo conjunto de dados possui uma única moda. O banco $X = \{2,2,3,3,4,5,6,7\}$, por exemplo, tem duas modas, $2$ e $3$, e é chamado de \textit{bimodal}. Com três ou mais modas, o conjunto é chamado de \textit{multimodal}. Já quando todos os valores aparecem com a mesma frequência, como em $Y = \{1,1,2,2,3,3,4,4,5,5\}$, dizemos que o conjunto é \textit{amodal}.
 
 \section{Medidas de Dispersão}
-\inic São medidas que têm o objetivo de mensurar o afastamento dos dados de suas medidas de tendência central, em geral a média. Observe que na Figura há dois bancos de dados, que possuem a mesma média porém o dados não se comportam de maneira semelhante.
+\inic São medidas que têm o objetivo de mensurar o afastamento dos dados de suas medidas de tendência central, em geral a média. Observe que na Figura \ref{medidas} há dois bancos de dados, que possuem a mesma média porém o dados não se comportam de maneira semelhante.
 
 \begin{figure}[H]
+\label{medidas}
 	\centering
-	\includegraphics[scale=.65]{figuras/dispersao}
+	\includegraphics[scale=.65]{figuras/dispersao (1).png}
 \end{figure}
 \inic Note que em $X'$ os dados estão mais concentrados em torno da média, o que não ocorre com tanta evidência em $X$. Daremos agora um exemplo numérico da da situação explorada.
 
-\noindent\exemplo\\
+\begin{exemplo}
 Sejam os bancos de dados $\mathnormal{X}=\{40,40,40,40,40,40,40\}$ e $\mathnormal{Y}=\{40, 60, 10,30,100,0,50,30\}$, note que $\mathnormal{\overline{x}} = \mathnormal{\overline{y}}= 40$, porém os bancos não possuem o mesmo comportamento, enquanto todos os valores de $X$ são exatamente iguais a média, os demais estão a uma certa distância não nula. Em estatística não podemos dizer que um banco de dados como $X$ e $Y$ são iguais, para diferenciar esses bancos de dados defini-se as \textit{medidas de dispersão}.
-
+\end{exemplo}
 \subsection{Desvio}
 \inic Seja o banco de dados $\mathnormal{X}$ com $\mathnormal{n}$ elementos e média $\mathnormal{\overline{x}}$ definimos desvio em relação ao dado $\mathnormal{x_i}$, denotado por $\mathnormal{D_i}$,  com $\mathnormal{i}=1,2,3,\cdots,\mathnormal{n}$ tal que:
 
 \begin{equation}
 	\mathnormal{D_i} = \mathnormal{x_i} - \mathnormal{\overline{x}}.	
 \end{equation}
-\inic Pelo fato termos indexado os desvios, cada dado terá o seu, de fato, observe o banco de dados do exemplo. 
+\inic isto é, cada dado $i$ á o seu desvio para a média, podendo ser positivo ou negativo. O exemplo 
 
-\noindent \exemplo 
-
-\begin{enumerate}
-    \item [(i)] Determine os $D_i's$ do banco $X = \{5,2,3,4,5,5,6,10\}$.
-    Primeiramente, vamos calcular a média deste banco de dados, temos 
+\begin{exemplo} 
+Determine os $D_i's$ do banco $X = \{5,2,3,4,5,5,6,10\}$. Primeiramente, vamos calcular a média deste banco de dados, temos 
     \begin{align*}
         \overline{x} = \dfrac{5 + 2 + 3 + 4 + 5 + 5 + 6 + 10}{8} = 5
     \end{align*}
-\end{enumerate}
 Agora, calcularemos os desvios dos dados, nesta ordem, $X = \{x_1 = 5,x_2 = 2,\cdots, x_8 = 10\}$ logo
 \begin{equation*}
     \begin{cases}
@@ -890,6 +963,8 @@ Agora, calcularemos os desvios dos dados, nesta ordem, $X = \{x_1 = 5,x_2 = 2,\c
     D_8 = x_8 - \overline{x} = 10 - 5 =5
     \end{cases}
 \end{equation*}
+\end{exemplo}
+Observe que $\sum_{i=1}^{n} D_i = 0$, e este fato não é coincidência. Provaremos na Proposição \ref{desvios0} que essa propriedade vale para qualquer banco de dados.
 \begin{prop}
 \label{desvios0}
 A soma dos desvios é igual a zero.
@@ -907,7 +982,7 @@ Considere o banco de dados $X = \{x_1,x_2,x_3,\cdots,x_n\}$ sendo que cada $x_i$
 \end{align}
 mas pela definição de média temos $\overline{x} = \sum_{i=1}^{n} x_i/n \Rightarrow n\overline{x} = \sum_{i=1}^{n} x_i$ que substituindo em (\ref{p3}) concluímos a demonstração.
 \end{proof}
-
+Assim, não é possível usamos uma medida de média diretamente para calcular um valor médio para os desvios. Assim, faremos um ajuste matemático via módulo ou potenciação.
 \subsection{Desvio Médio}
 No banco de dados $\mathnormal{X}$ com $\mathnormal{n}$ elementos e média $\overline{x}$, definimos \textit{desvio médio}, denotado por $\mathnormal{D_M}$ a expressão:
 \begin{equation}
@@ -942,63 +1017,28 @@ Por exemplo, vamos calcular os desvio médio dos dados do exemplo da subseção 
     Definimos \textit{desvio padrão} por $\sigma = \sqrt{\sigma^2}$.
  \end{defin}
  
- \noindent \exemplo
- \begin{enumerate}
-	\item[(i)] Nos dados abaixo, o desvio médio e o desvio padrão  de cada distribuição:
-	\begin{enumerate}
-		\item[(a)] 8 - 5 - 8 - 10 - 8 - 9;
-		\item[(b)] \begin{tabular}{cc}
-			\hline
-			$x_i$ & $f_i$\\
-			\hline
-			5 & 2 \\
-			6 & 3 \\
-			8 & 5 \\
-			9 & 32 \\
-			11 & 64 \\
-			\hline
-		\end{tabular}
-		\qquad \qquad \qquad (c) \begin{tabular}{cc}
-			\hline
-			$x_i$ & $f_i$\\
-			\hline
-			35 $\vdash$ 45 & 5\\
-			45 $\vdash$ 55 & 12\\
-			55 $\vdash$ 65 & 18\\
-			65 $\vdash$ 75 & 14\\
-			75 $\vdash$ 85 & 6\\
-			85 $\vdash \hspace{-0.2 cm }\dashv$ 95 & 3\\
-			\hline
-		\end{tabular}
-	\end{enumerate}
-	Para solucionar o item (a) temos a aplicação da expressão (\ref{var}), para isso necessitamos da média, que será $\overline{x}=8$, logo o cálculo do desvio médio será
-	\begin{align*}
-	    D_M &= \frac{\displaystyle \sum_{i=1}^{6} |x_i-\overline{x}|}{n}\\
-	     &= \dfrac{|x_1-\overline{x}| + |x_2-\overline{x}| + |x_3-\overline{x}| + |x_4-\overline{x}| + x_5-\overline{x}| + |x_6-\overline{x}|}{6}\\
-	     &= \dfrac{|8-8| + |5-8| + |8-8| + |10-8| + |8-8| + |9-8|}{6}=\dfrac{6}{6}\\ 
-	    &= 1
-	\end{align*}
-	e o desvio padrão
-	\begin{align*}
-	    \sigma^2 &= \frac{\displaystyle \sum_{i=1}^{6} (x_i-\overline{x})^2}{n}\\
-	     &= \dfrac{(x_1-\overline{x})^2 + (x_2-\overline{x})^2 + (x_3-\overline{x})^2 + (x_4-\overline{x})^2 + (x_5-\overline{x})^2 + (x_6-\overline{x})^2}{6}\\
-	     &= \dfrac{(8-8)^2 + (5-8)^2 + (8-8)^2 + (10-8)^2 + (8-8)^2 + (9-8)^2}{6}=\dfrac{14}{6}\\ 
-	    &= 2,8,
-	\end{align*}
-	logo o desvio padrão será 
-	\begin{equation*}
-	    \sigma = \sqrt{\sigma^2} = \sqrt{2,8} = 1,6732
-	\end{equation*}
-\end{enumerate}
- No item (b) temos que $\overline{x} = 20$ e aplicaremos a expressão (\ref{varf}), logo
- \begin{align*}
-	    \sigma^2 &= \frac{\displaystyle \sum_{i=1}^{5} (x_i-\overline{x})^2f_i}{\displaystyle\sum_{i=1}^{5}f_i}\\
-	     &= \dfrac{(x_1-\overline{x})^2f_1 + (x_2-\overline{x})^2f_2 + (x_3-\overline{x})^2f_3 + (x_4-\overline{x})^2f_4 + (x_5-\overline{x})^2f_5}{f_1 + f_2 + f_3 + f_4 + f_5}\\
-	     &= \dfrac{(5-20)^22 + (6-20)^23 + (8-20)^25 + (9-20)^232 + (11-20)^264}{106}=\dfrac{10814}{106}\\ 
-	    &= 102,0188
-	\end{align*}
-\section{Assimetria e Curtose}
-\subsection{Assimetria}
+ \begin{exemplo}[Desvio médio $\times$ desvio padrão]\label{exemplo_dm_dp}
+Duas transportadoras fizeram $4$ entregas cada, com os seguintes prazos, em dias:
+\begin{center}
+    \begin{tabular}{c|cccc}
+        Transportadora $A$ & 8 & 8 & 12 & 12 \\ \hline
+        Transportadora $B$ & 6 & 10 & 10 & 14
+    \end{tabular}
+\end{center}
+Ambas têm média $\overline{x} = 10$ dias. Os desvios médios são
+$$
+D_M(A) = \frac{2+2+2+2}{4} = 2, \qquad
+D_M(B) = \frac{4+0+0+4}{4} = 2.
+$$
+Pelo desvio médio, as duas seriam igualmente regulares. Porém, os atrasos e adiantamentos de $A$ nunca passam de $2$ dias, enquanto os de $B$ chegam a $4$. O desvio padrão percebe essa diferença:
+$$
+\sigma_A = \sqrt{\frac{2^2+2^2+2^2+2^2}{4}} = 2, \qquad
+\sigma_B = \sqrt{\frac{4^2+0^2+0^2+4^2}{4}} = \sqrt{8} \approx 2{,}83.
+$$
+Isso ocorre porque, ao elevar os desvios ao quadrado, os maiores recebem mais peso. Assim, quando desvios grandes são mais graves do que vários desvios pequenos, o desvio padrão é mais informativo do que o desvio médio.
+\end{exemplo}
+
+\section{Assimetria}
 \inic Chamamos \textit{assimetria} o grau de afastamento de uma distribuição da unidade de simetria. Em uma distribuição simétrica tem-se a igualdade dos valores da média, mediana e moda, logo
 \begin{figure}[H]
 	\centering
@@ -1025,7 +1065,7 @@ Por exemplo, vamos calcular os desvio médio dos dados do exemplo da subseção 
 	    \item $AS > 0$ a distribuição é simétrica positiva;
 	    \item $AS < 0$ a distribuição é simétrica negativa.
 	\end{itemize}
-\subsection{Curtose}
+\section{Curtose}
 \inic Denomina-se \textit{curtose} o grau de achatamento da distribuição, que pode ser classificada como:
 \begin{enumerate}
 	\item[(i)] \textbf{Platicúrtica}: Uma distribuição achatada, isto é, possui um ``bico" menos acentuado.
@@ -1037,7 +1077,7 @@ Por exemplo, vamos calcular os desvio médio dos dados do exemplo da subseção 
 	\caption{Classificação quanto à curtose}
 	\includegraphics[scale=.9]{figuras/curtose}
 \end{figure}
-\subsubsection{Grau de curtose}
+\subsection{Grau de curtose}
 \inic Para medir o grau de curtose utiliza-se o coeficiente:
 	\begin{equation}
 	K = \frac{Q_1-Q_3}{2(P_{90} - P_{10})},    
@@ -1048,10 +1088,10 @@ Por exemplo, vamos calcular os desvio médio dos dados do exemplo da subseção 
 		\item[(ii)] Se $K>0,263$, diz-se distribuição platicúrtica;
 		\item[(iii)] Se $K<0,263$, diz-se distribuição leptocúrtica.
 	\end{enumerate}
-\noindent \exemplo
 
-\begin{enumerate}
-	\item[(i)] Num teste aplicado a 20 alunos, obteve-se a seguinte distribuição de pontos:
+
+\exercicios
+        \item Num teste aplicado a 20 alunos, obteve-se a seguinte distribuição de pontos:
 	\begin{equation*}
 	    \begin{tabular}{|c|c|c|c|c|c|c|c}
 		    35 $\vdash$ 45 & 45 $\vdash$ 55 & 55 $\vdash$ 65 & 65 $\vdash$ 75 & 75 $\vdash$ 85 & $85 \vdash \hspace{-0.2 cm }\dashv 95$ \\ 
@@ -1064,26 +1104,37 @@ Por exemplo, vamos calcular os desvio médio dos dados do exemplo da subseção 
 		\item[(b)] Determinar a variância populacional;
 		\item[(c)] Determinar o desvio padrão;
 		\item[(d)] Classifique a distribuição quanto a assimetria e curtose.
-	\end{enumerate}
+	\end{enumerate} 
+
+    \item Sejam $X = \{x_1, \dots, x_n\}$ e $Y = \{y_1, \dots, y_n\}$ dois bancos de dados com a mesma quantidade de elementos.
+\begin{enumerate}
+    \item[(a)] Considere $X = \{2, 4, 6\}$ e $Y = \{3, 5, 10\}$. Verifique que $x_i \leq y_i$ para $i = 1, 2, 3$ e compare $\overline{x}$ e $\overline{y}$.
+    \item[(b)] Para $n = 3$ e valores quaisquer, mostre que, se $x_i \leq y_i$ para $i = 1, 2, 3$, então $\overline{x} \leq \overline{y}$.
+    \item[(c)] Para $n$ qualquer, mostre que
+$$
+\sum_{i=1}^n x_i \leq \sum_{i=1}^n y_i
+\quad \text{se, e somente se,} \quad
+\overline{x} \leq \overline{y}.
+$$
+    \item[(d)] Se $\displaystyle\sum_{i=1}^n x_i \leq \sum_{i=1}^n y_i$, podemos concluir que $x_i \leq y_i$ para todo $i$? E que a mediana de $X$ é menor ou igual à de $Y$? Use $X = \{1, 5, 6\}$ e $Y = \{2, 3, 10\}$.
+        \item[(e)] E a variância, acompanha a média?
+    \begin{enumerate}
+        \item[(i)] Mostre que, se $y_i = x_i + c$ para todo $i$, com $c \geq 0$, então $\overline{x} \leq \overline{y}$, mas $\sigma_X^2 = \sigma_Y^2$.
+        \item[(ii)] Se $x_i \leq y_i$ para todo $i$, podemos concluir que $\sigma_X^2 \leq \sigma_Y^2$? Use $X = \{1, 5, 9\}$ e $Y = \{9, 10, 11\}$.
+    \end{enumerate}
 \end{enumerate}
-	
-% \section{Teorema da Probabilidade Total}
-% \section{O Teorema de Bayes}
-% \section{Variáveis aleatórias}
-% \subsection{Distribuição de probabilidade}
-% \subsection{Esperança Matemática}
-% \subsection{Variância}
-% \chapter{Amostragem}
+    \item Escolha um banco de dados no \href{https://archive.ics.uci.edu/datasets}{\textcolor{blue}{\underline{UCI Machine Learning Repository}}} e faça uma análise descritiva usando o software de sua preferência (Python, R, planilha etc.).
 
-% \chapter{Teoria da Estimação}
+\textit{Sugestão:} o banco \href{https://archive.ics.uci.edu/dataset/320/student+performance}{\textcolor{blue}{\underline{Student Performance}}}, sobre o desempenho de estudantes de duas escolas portuguesas. Use o arquivo \texttt{student-por.csv} e as variáveis \texttt{absences} (número de faltas), \texttt{G3} (nota final, de $0$ a $20$) e \texttt{studytime} (tempo semanal de estudo, em categorias de $1$ a $4$).
 
-% \chapter{Teoria da Decisão}
-
-% \chapter{Modelos de Regressão}
-
-% \chapter{Aplicações}
-
-% \section{Aplicações à Administração}
-% \section{Aplicações à Física}
-% \section{Aplicações à Análise de Reflorestamento}
-% \section{Aplicação à Propagação de Doenças}
+\begin{enumerate}
+    \item[(a)] Descreva o banco escolhido: o que ele representa, quantas observações possui e quais variáveis serão analisadas. Classifique cada variável como qualitativa ou quantitativa.
+    \item[(b)] Escolha duas variáveis quantitativas e calcule, para cada uma, a média, a mediana e a moda. Qual dessas medidas representa melhor os dados? Justifique.
+    \item[(c)] Calcule o desvio médio, a variância e o desvio padrão das duas variáveis.
+    \item[(d)] Obtenha o esquema dos cinco números de cada variável e construa um histograma e um \textit{boxplot}. Há valores muito extremos?
+    \item[(e)] Retire os $5\%$ maiores valores de uma das variáveis e recalcule a média, a mediana e o desvio padrão. Quais medidas mudaram mais? Relacione com o que foi visto no texto.
+    \item[(f)] Separe os dados em grupos, usando uma variável qualitativa, e compare a média e o desvio padrão entre os grupos. No banco sugerido, compare \texttt{G3} para cada valor de \texttt{studytime}.
+    \item[(g)] Escreva um parágrafo com as principais conclusões da análise.
+\end{enumerate}
+\end{exercicio}
+\fimexercicios

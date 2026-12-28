@@ -15,8 +15,7 @@
 \section{Experimentos Aleatório}
 \begin{defin}[Experimento aleatórios]
 São aqueles que ao serem repetidos nas mesmas condições não produzem os mesmos resultados.
-\end{defin}
-\exemplo 
+\end{defin} 
 \begin{enumerate}
 		\item[(i)] Retiradas de peças em um lote de peças numa fábrica, verificar quais são defeituosas;
 		\item[(ii)] Escolher uma pessoa em um estádio de futebol para participar da partida;
@@ -36,7 +35,6 @@ Denominamos espaço amostral associado a um experimento $\varepsilon$ o conjunto
 \end{defin}
 Isto é, listamos todos os possíveis resultados de um experimento aleatório temos o espaço amostral.
 
-\exemplo
 \begin{enumerate}
 		\item[(i)] Lançamento de um dado possui espaço amostral $\mathnormal{\Omega} = \{1,2,3,4,5,6\}$;
 		\item[(ii)]  Em uma moeda, represente $\mathnormal{K}$ o número de coroas e $\mathnormal{C}$ o número de cara. Verifica-se a face que caiu para cima, o espaço amostral é $\mathnormal{\Omega} = \{\mathnormal{C},\mathnormal{K}\}$;
@@ -68,7 +66,6 @@ Isto é, listamos todos os possíveis resultados de um experimento aleatório te
  Chamamos de evento a todo resultado ou subconjunto de resultados de um experimento.
 \end{defin}
 
-\exemplo
 \begin{enumerate}
 	\item[(i)] No experimento de retirada de peças de um lote, seja o evento $\mathnormal{E}$: Retirar duas peças boas, o conjunto $\mathnormal{E}$ é dado por $\mathnormal{E}=\{\mathnormal{BBD}, \mathnormal{BDB}, \mathnormal{DBB}\}$;
 	\item[(ii)] Considere o experimento lançar a moeda até dar cara, e defina os evento $\mathnormal{E}_1$: Dar cara no lançamento múltiplo de 2. Temos os conjuntos $\mathnormal{E}_1 = \{\mathnormal{KC,KKKC, KKKKKC,} \dots \}$;
@@ -145,19 +142,15 @@ Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que 
 		\end{equation*}
         
 	Uma pergunta que pode surgir é: por que não usar sempre a probabilidade baseada em frequências, já que ela é a abordagem mais experimental possível? A resposta é simples: nem sempre isso é viável. Para que um pesquisador utilize a probabilidade frequentista, é necessário que o experimento aleatório seja realizado sempre nas mesmas condições, o que muitas vezes é impraticável — para não dizer impossível. Um exemplo típico é o cálculo da probabilidade de um ser humano sobreviver a uma cirurgia. Não é possível realizar esse experimento sob condições idênticas, considerando diversos fatores que variam de uma cirurgia para outra, como a idade do paciente.
-
-	
-	
-\exemplo
+\begin{exemplo}
 \begin{enumerate}
+
 	  \item [(i)] O espaço amostral do lançamento de uma moeda equilibrada é $\mathnormal{\Omega} = \{C,K\}$, a probabilidade de dar cara ou coroa é $\mathbb{P}(C) = \mathbb{P}(K)= \dfrac{1}{2}$;
 	  \item [(ii)] O espaço amostral do lançamento de um dado equilibrado é $\mathnormal{\Omega} = \{1,2,3,4,5,6\}$ a probabilidade de cair a face $i$ voltada para cima é $\mathbb{P}(i) = \dfrac{1}{6}$.
 \end{enumerate}
 
-\exemplo 
-
 \begin{enumerate}
-		\item[(i)]No lançamento de dois dados equilibrados, determine
+		\item[(iii)]No lançamento de dois dados equilibrados, determine
 		\begin{enumerate}
 			\item[(a)] A probabilidade de dar par em ambos os dados;\\
 			Use o espaço \ref{EAU}, onde já sabemos que $|\Omega| = 36$ e agora temos que selecionar os subconjuntos em que no primeiro lançamento e no segundo temos apenas números pares, isto é, $n(Os\,\,dois\,\, pares) = 9$, assim $\mathbb{P}(Os\,\,dois\,\, pares)=\dfrac{9}{36}=\dfrac{1}{4}$
@@ -166,13 +159,13 @@ Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que 
 			\item [(c)] A probabilidade da soma ser 8;\\
 			Note que todas as ``diagonais secundárias" a soma igual um valor de 2 (soma mínima) à 12 (soma máxima), basta encontramos $A = \{(2,6), (3,5), (4,4), (5,3), (6,2)\}$, logo a $\mathbb{P}(A) = \dfrac{n(A)}{N}=\dfrac{4}{36} = \dfrac{1}{9}$.
 		\end{enumerate}
-		\item[(ii)] No lançamento de duas moedas, determine
+		\item[(iv)] No lançamento de duas moedas, determine
 		\begin{enumerate}
 			\item [(a)] A probabilidade de dar cara em uma e coroa na outra;\\
 			Note que o $\Omega = \{(K,K), (C,K), (K,C), (C,C)\}$, logo aqui $|\Omega| = 4$ e queremos os casos $A = \{(C,K), (K,C)\}$ logo $|A| = 2$ assim $\mathbb{P}(A) = \dfrac{1}{2}$
 			\item [(b)] É feito duas vezes o lançamento das duas moedas, qual a probabilidade de dar cara em todas?
 		\end{enumerate}
-	 \item[(iii)] Um número inteiro é escolhido aleatoriamente dentre os números $1,2,3,\dots,50$, qual a probabilidade de
+	 \item[(v)] Um número inteiro é escolhido aleatoriamente dentre os números $1,2,3,\dots,50$, qual a probabilidade de
 	\begin{enumerate}
 		\item [(a)] O número ser divisível por 5;\\
 		Basta verificar que $A_1 = \{5,10,15,20,\dots,50\}$ são divisíveis por $5$logo temos $|A_1| = 10$, assim $\mathbb{P}(A_1) = \dfrac{10}{50} = \dfrac{1}{5}$
@@ -184,10 +177,13 @@ Seja um evento $\mathnormal{A}$ e $\mathnormal{n(A)}$ o número de vezes em que 
 		logo $|A_3|= 15$, assim $\mathbb{P}(A_3) = \dfrac{15}{50}= \dfrac{3}{10}$.
  	\end{enumerate}
  	\end{enumerate}
+\end{exemplo}
+
 \section{Alguns resultados importantes}
 
-Alguns resultados são fundamentais para a resolução de problemas probabilísticos. Um deles é o cálculo da probabilidade do evento complementar, apresentado na Proposição \ref{complementar}.
+Alguns resultados são fundamentais para a resolução de problemas probabilísticos. Em geral estes ajudam a simplificar problemas de a primeira vista podem ser bem complicados 
  \begin{prop}
+ \label{resultados}
 Sejam $A$ e $B$ eventos de um espaço de probabilidade $(\Omega,\mathcal{F},\mathbb{P})$. Então valem as seguintes propriedades:
 
 \begin{enumerate}
@@ -266,11 +262,8 @@ Vamos demonstrar cada item separadamente.
 \section{Probabilidade Condicional}
     
  Em linhas gerais, estudar a probabilidade condicional significa analisar eventos que são dependentes uns dos outros. Quando enfrentamos um evento muito complexo para modelar, uma alternativa para solucionar o problema é condicioná-lo a eventos mais simples, facilitando assim a análise. Outro ponto importante sobre condicionar eventos é que, em geral, buscamos reduzir o esforço de contagem e/ou modelagem de parte do espaço amostral.
-
-
-\exemplo
-\begin{enumerate}
-    \item [(i)] Considere o problemas clássico do lançamento de dois dados, onde já descrevemos o espaço amostral por,
+\begin{exemplo}
+ Considere o problemas clássico do lançamento de dois dados, onde já descrevemos o espaço amostral por,
 \begin{equation}
     \label{EAU1}
 	\mathnormal{\Omega}=\left[
@@ -291,19 +284,36 @@ ou seja, o problema busca estudar o comportamento dos pares ordenados  colocados
     0, \text{caso contrário}
     \end{cases}.
 \end{equation}
-\inic Então, note que uma informação a respeito do processo aleatório mudou o comportamento probabilístico do pontos do espaço, esse tipo de modificação que estudaremos nesta seção.
-\end{enumerate}	
+\inic Então, note que uma informação a respeito do processo aleatório mudou o comportamento probabilístico do pontos do espaço, esse tipo de modificação que estudaremos nesta seção.	
+\end{exemplo}
+
 \begin{defin}{(Probabilidade condicional)}
     Seja $A$ e $B$ dois eventos de $\Omega$ com $\mathbb{P}(A) > 0$ definimos $\mathbb{P}(B|A)$, a probabilidade do evento $B$ dado $A$, por
     \begin{equation}
         \mathbb{P}(B|A) = \dfrac{\mathbb{P}(B\cap A)}{\mathbb{P}(A)},
     \end{equation}
 \end{defin}
-buscando o contexto do exemplo anterior o evento $A:$ a primeira face é maior que 3 e $B:$ cada ponto do espaço amostral.
+	
+A Proposição \ref{condicional} formaliza algumas propriedades bem usuais para probabilidade condicional.
 
-\exemplo
-\begin{enumerate}
-    \item [(i)] Suponha que uma estação de rádio tenha amostrado 100 pessoas, 20 das quais tinham crianças. Eles observaram que 30 dessas pessoas usavam cinto de segurança, e que 15 daquelas pessoas tinham crianças. Os resultados são mostrados na Tabela \ref{cinto}
+\begin{prop}
+\label{condicional}
+     Seja $\mathnormal{A}$ um evento tal que $\mathbb{P}(\mathnormal{A})>0$. A probabilidade condicional satisfaz:
+	\begin{enumerate}
+		\item[(i)]$\mathbb{P}(\mathnormal{B|A}) \geq 0$;
+		\item[(ii)] Se $(\mathnormal{B_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivo, então:
+		\begin{equation*}
+		\mathbb{P}(\bigcup_{\mathnormal{n}=1}^{\mathnormal{n}}\mathnormal{B_k}|\mathnormal{A}) =  \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}} \mathbb{P}(\mathnormal{B_k|A}); 
+		\end{equation*}
+		\item[(iii)] $\mathbb{P}(A^c|B) = 1 - \mathbb{P}(A|B)$
+		\item[(iv)] $\mathbb{P}(\mathnormal{\Omega}|\mathnormal{\Omega}) = 1$.
+	\end{enumerate}
+\end{prop}
+O Exemplo \ref{exemplo_condi} apresenta uma situação pratica de como usar uma das propriedades apresentadas. 
+
+\begin{exemplo}
+\label{exemplo_condi}
+Suponha que uma estação de rádio tenha amostrado 100 pessoas, 20 das quais tinham crianças. Eles observaram que 30 dessas pessoas usavam cinto de segurança, e que 15 daquelas pessoas tinham crianças. Os resultados são mostrados na Tabela \ref{cinto}
     
     \begin{table}[H]
         \centering
@@ -335,24 +345,12 @@ Uma estratégia para calcularmos a probabilidade da segunda pergunta é usarmos 
     \begin{align*}
         \mathbb{P}(A^c|B) &= 1 - \mathbb{P}(A|B)\\
         &= 1 - 3/4 = 1/4.
-    \end{align*}
-\end{enumerate}	
-Formalizaremos agora algumas propriedades de probabilidade condicional por meio do Lema
+    \end{align*}    
+\end{exemplo}
+ 
 
-\begin{prop}
-     Seja $\mathnormal{A}$ um evento tal que $\mathbb{P}(\mathnormal{A})>0$. A probabilidade condicional satisfaz:
-	\begin{enumerate}
-		\item[(i)]$\mathbb{P}(\mathnormal{B|A}) \geq 0$;
-		\item[(ii)] Se $(\mathnormal{B_n})_{\mathnormal{n} \geq 1}$ é uma sequência de eventos de $\mathcal{F}$, que são mutuamente exclusivo, então:
-		\begin{equation*}
-		\mathbb{P}(\bigcup_{\mathnormal{n}=1}^{\mathnormal{n}}\mathnormal{B_k}|\mathnormal{A}) =  \displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}} \mathbb{P}(\mathnormal{B_k|A}); 
-		\end{equation*}
-		\item[(iii)] $\mathbb{P}(A^c|B) = 1 - \mathbb{P}(A|B)$
-		\item[(iv)] $\mathbb{P}(\mathnormal{\Omega}|\mathnormal{\Omega}) = 1$.
-	\end{enumerate}
-\end{prop}
 \section{Teorema da Probabilidade Total}
-Em alguns casos condicionar o evento em apenas um evento mais simples, não é viável, algumas vezes nem mesmo é possível, para os casos em que necessitamos fazer o condicionamento em diversos eventos, mais precisamente uma sequência de eventos usamos o teorema da probabilidade total.
+Em alguns casos condicionar o evento em apenas um evento mais simples, não é viável, algumas vezes nem mesmo é possível, para os casos em que necessitamos fazer o condicionamento em diversos eventos, mais precisamente uma sequência de eventos usamos o Teorema \ref{probtotal}.
 \begin{teo}{(Probabilidade Total)}
 \label{probtotal}
 Seja $\mathnormal{B}_1, \mathnormal{B}_2, \mathnormal{B}_3, \dots, \mathnormal{B_n}$ uma partição de  $\mathnormal{\Omega}$, isto é, são eventos mutuamente excludentes e a sua reunião é $\mathnormal{\Omega}$. Seja $\mathnormal{A}$ um evento e $\mathbb{P}(\mathnormal{A})$ uma probabilidade definida nos eventos de $\mathnormal{\Omega}$, temos:
@@ -362,9 +360,8 @@ Seja $\mathnormal{B}_1, \mathnormal{B}_2, \mathnormal{B}_3, \dots, \mathnormal{B
 \end{teo}
 	Em suma, o Teorema \ref{probtotal} é extremamente útil quando o espaço amostral está $n$ particionado note o exemplo
 
-\exemplo
-	 \begin{enumerate}
-	     \item [(i)] Dadas as urnas $\mathnormal{U}_1, \mathnormal{U}_2$ e $\mathnormal{U}_3$ com as seguintes composições: a $\mathnormal{U}_1$ tem 3 bolas brancas e 5 bolas vermelhas, a $\mathnormal{U}_2$ tem 4 brancas e 2 vermelhas e a $\mathnormal{U}_3$ tem tem 1 branca e 3 vermelhas. Escolhe-se uma das três urnas sendo: $\mathbb{P}(\mathnormal{U}_1) = 2/6$, $\mathbb{P}(\mathnormal{U}_2) = 3/6$ e $\mathbb{P}(\mathnormal{U}_3) = 1/6$, retira-se uma bola, determine a probabilidade desta ser branca. 
+\begin{exemplo}
+	    Dadas as urnas $\mathnormal{U}_1, \mathnormal{U}_2$ e $\mathnormal{U}_3$ com as seguintes composições: a $\mathnormal{U}_1$ tem 3 bolas brancas e 5 bolas vermelhas, a $\mathnormal{U}_2$ tem 4 brancas e 2 vermelhas e a $\mathnormal{U}_3$ tem tem 1 branca e 3 vermelhas. Escolhe-se uma das três urnas sendo: $\mathbb{P}(\mathnormal{U}_1) = 2/6$, $\mathbb{P}(\mathnormal{U}_2) = 3/6$ e $\mathbb{P}(\mathnormal{U}_3) = 1/6$, retira-se uma bola, determine a probabilidade desta ser branca. 
 	     
 	     \inic Note que o espaço de bolas brancas está dividido em 3 urnas ($U_1, U_2, U_3$) logo para este caso temos $n=3$. a probabilidade de cada urna é dada no problema então, seja $A$: retirar uma bola branca. Logo
 	         \begin{align*}
@@ -372,11 +369,12 @@ Seja $\mathnormal{B}_1, \mathnormal{B}_2, \mathnormal{B}_3, \dots, \mathnormal{B
 	              &= \displaystyle \mathbb{P}(\mathnormal{A|U_1})\mathbb{P}(\mathnormal{U_1}) + \mathbb{P}(\mathnormal{A|U_2})\mathbb{P}(\mathnormal{U_2}) + \mathbb{P}(\mathnormal{A|U_3})\mathbb{P}(\mathnormal{U_3})\\
 	              &= \dfrac{3}{8}.\dfrac{2}{6} + \dfrac{4}{6}.\dfrac{3}{6} + \dfrac{1}{4}.\dfrac{1}{6}
 	         \end{align*}
-	     
-	     \item[(ii)] Um piloto tem 50\% de probabilidade de vencer uma corrida sob chuva. Caso não chova tem probabilidade de vitória de 25\%. A meteorologia estima 30\% a probabilidade de chuva durante a corrida, qual a probabilidade do piloto ganhar a corrida?
-	 \end{enumerate}
-	
+\end{exemplo}	
+
+O Teorema \ref{probtotal} permite calcular a probabilidade de um evento $B$ a partir das causas $A_1, \dots, A_n$ que podem levar a ele: conhecemos cada $\mathbb{P}(B \mid A_i)$ e obtemos $\mathbb{P}(B)$. Em muitas situações, porém, a pergunta é a inversa: sabendo que $B$ ocorreu, qual é a probabilidade de que a causa tenha sido $A_i$? Por exemplo, se uma peça produzida por uma de três máquinas é defeituosa, qual é a chance de ela ter vindo da primeira? Queremos, então, passar de $\mathbb{P}(B \mid A_i)$ para $\mathbb{P}(A_i \mid B)$. É isso que faz o Teorema \ref{bayes}, no qual a probabilidade total aparece no denominador.
+
 \begin{teo}{(De Bayes)}
+\label{bayes}
 Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ partições do espaço amostral $\mathnormal{\Omega}$, seja $\mathbb{P}$ uma probabilidade definida em $\mathnormal{\Omega}$, temos:
 	\begin{equation*}
 		\mathbb{P}(\mathnormal{A_i|B}) = \frac{\mathbb{P}(\mathnormal{B|A_i})\mathbb{P}(\mathnormal{A_i})}{\displaystyle \sum_{\mathnormal{i}=1}^{\mathnormal{n}}\mathbb{P}(\mathnormal{B|A_i})\mathbb{P}(\mathnormal{A_i})}
@@ -386,11 +384,94 @@ Seja $\mathnormal{B}$ um evento e $\mathnormal{A}_1,\dots, \mathnormal{A_n}$ par
 
 \exercicios
 
-    \item 
+    \item Um dado foi lançado $200$ vezes, com os seguintes resultados:
+    \begin{center}
+        \begin{tabular}{c|cccccc}
+            Face & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+            Frequência & 30 & 36 & 32 & 38 & 34 & 30
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Calcule a probabilidade frequentista de sair uma face par.
+        \item[(b)] Qual seria essa probabilidade se o dado fosse equilibrado?
+        \item[(c)] A diferença entre (a) e (b) é suficiente para garantir que o dado não é equilibrado? Explique.
+    \end{enumerate}
+
+    \item Em uma turma, $50\%$ dos alunos praticam esporte, $40\%$ estudam música e $20\%$ fazem as duas atividades. Um aluno é escolhido ao acaso. Calcule a probabilidade de ele:
+    \begin{enumerate}
+        \item[(a)] fazer pelo menos uma das atividades;
+        \item[(b)] não fazer nenhuma delas;
+        \item[(c)] fazer exatamente uma delas.
+    \end{enumerate}
+
+    \item A tabela mostra a situação de $200$ alunos em uma disciplina:
+    \begin{center}
+        \begin{tabular}{l|cc|c}
+             & Aprovado & Reprovado & Total \\ \hline
+            Estuda regularmente & 80 & 20 & 100 \\
+            Não estuda regularmente & 40 & 60 & 100 \\ \hline
+            Total & 120 & 80 & 200
+        \end{tabular}
+    \end{center}
+    Escolhe-se um aluno ao acaso. Sejam $A$: ``foi aprovado'' e $E$: ``estuda regularmente''.
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{P}(A \mid E)$ e $\mathbb{P}(A^c \mid E)$.
+        \item[(b)] Calcule $\mathbb{P}(E \mid A)$.
+        \item[(c)] Explique, em palavras, a diferença entre $\mathbb{P}(A \mid E)$ e $\mathbb{P}(E \mid A)$.
+    \end{enumerate}
+
+    \item Dois dados equilibrados são lançados. Sejam $A$: ``a soma é $8$'' e $B$: ``o primeiro dado é maior ou igual a $3$''.
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{P}(A)$ e $\mathbb{P}(A \mid B)$. A informação de que $B$ ocorreu aumenta ou diminui a chance de $A$?
+        \item[(b)] Calcule $\mathbb{P}(B \mid A)$.
+        \item[(c)] Encontre um evento $C$, com $\mathbb{P}(C) > 0$, tal que $\mathbb{P}(A \mid C) = 0$.
+    \end{enumerate}
+
+    \item Um piloto tem $50\%$ de probabilidade de vencer uma corrida sob chuva. Caso não chova, sua probabilidade de vitória é de $25\%$. A meteorologia estima em $30\%$ a probabilidade de chuva durante a corrida.
+    \begin{enumerate}
+        \item[(a)] Qual é a probabilidade de o piloto ganhar a corrida?
+        \item[(b)] Sabendo que o piloto ganhou, qual é a probabilidade de ter chovido?
+        \item[(c)] Qual deveria ser a probabilidade de chuva para que o piloto tivesse $40\%$ de chance de vitória?
+    \end{enumerate}
+
+    \item Sejam $A$ e $B$ eventos quaisquer.
+    \begin{enumerate}
+        \item[(a)] Mostre que $\mathbb{P}(A \cup B) \leq \mathbb{P}(A) + \mathbb{P}(B)$.
+        \item[(b)] Mostre que $\mathbb{P}(A \cap B) \geq \mathbb{P}(A) + \mathbb{P}(B) - 1$.
+        \item[(c)] Um sistema só funciona se dois componentes funcionarem, o que ocorre com probabilidades $0{,}9$ e $0{,}8$. Sem nenhuma outra informação, qual é a menor probabilidade possível de o sistema funcionar?
+    \end{enumerate}
+
+    \item Sobre a regra do produto:
+    \begin{enumerate}
+        \item[(a)] Mostre que, se $\mathbb{P}(A \cap B) > 0$, então
+        $$
+        \mathbb{P}(A \cap B \cap C) = \mathbb{P}(A)\,\mathbb{P}(B \mid A)\,\mathbb{P}(C \mid A \cap B).
+        $$
+        \item[(b)] Uma urna tem $5$ bolas brancas e $3$ vermelhas. Retiram-se três bolas, sem reposição. Qual é a probabilidade de as três serem brancas?
+        \item[(c)] Qual é a probabilidade de a segunda bola ser branca? Compare com a probabilidade de a primeira ser branca.
+    \end{enumerate}
+
+    \item (Teste diagnóstico) Uma doença atinge uma proporção $p$ da população, com $0 < p < 1$. Um teste dá positivo em $95\%$ dos doentes e em $10\%$ dos não doentes. Uma pessoa é escolhida ao acaso e testada. Seja $f(p)$ a probabilidade de ela estar doente, dado que o teste deu positivo.
+    \begin{enumerate}
+        \item[(a)] Calcule $f(0{,}01)$ e interprete o resultado.
+        \item[(b)] Determine $f(p)$ e mostre que $f$ é crescente.
+        \item[(c)] Para quais valores de $p$ temos $f(p) \geq \frac{1}{2}$?
+    \end{enumerate}
+
+    \item (Monty Hall) Em um programa, há um prêmio atrás de uma entre $n \geq 3$ portas, todas com a mesma chance. O participante escolhe uma porta. O apresentador, que sabe onde está o prêmio, abre outras portas, sempre sem prêmio, e oferece a troca. Quando pode escolher quais portas abrir, ele o faz ao acaso.
+    \begin{enumerate}
+        \item[(a)] Para $n=3$, com o apresentador abrindo uma porta, calcule a probabilidade de ganhar trocando e a de ganhar sem trocar.
+        \item[(b)] Para $n$ qualquer, suponha que ele abra $n-2$ portas. Qual é a probabilidade de ganhar trocando?
+        \item[(c)] Para $n$ qualquer, suponha que ele abra apenas uma porta e que o participante troque para uma das $n-2$ restantes, escolhida ao acaso. Mostre que a probabilidade de ganhar é $\dfrac{n-1}{n(n-2)}$ e que trocar ainda é vantajoso.
+    \end{enumerate}
+
+    \item (Urna de Pólya) Uma urna tem $b \geq 1$ bolas brancas e $r \geq 1$ vermelhas. A cada etapa, retira-se uma bola ao acaso e ela é devolvida junto com outras $c \geq 1$ bolas da mesma cor. Seja $B_n$: ``a $n$-ésima bola retirada é branca''.
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{P}(B_2)$.
+        \item[(b)] Calcule $\mathbb{P}(B_1 \mid B_2)$ e mostre que esse valor é maior do que $\mathbb{P}(B_1)$.
+    \end{enumerate}
 
 \fimexercicios
-
-
 \chapter{Variáveis Aleatórias}
 \section{Conceito}
 
@@ -765,17 +846,20 @@ Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para
 \end{enumerate}
 
 \fimexercicios
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%˜
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{Vetores aleatórios}
 
-Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. nesse capitulo fazemos um estuda para um par $(X,Y)$, mas que a maiorias dos resultados deste são generalizáveis para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
+Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. Nesse capitulo fazemos um estudo para um par $(X,Y)$, mas que a maiorias dos resultados deste são generalizáveis para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
 
 \begin{exemplo}
-Considere uma sorveteria localizada à beira da praia. Ao final de cada dia, o proprietário registra duas informações: a temperatura máxima atingida no dia, que denotamos por $X$ (em $^\circ$C), e a quantidade de sorvetes vendidos, que denotamos por $Y$. Antes de o dia começar, nenhum desses valores é conhecido, de modo que ambos são variáveis aleatórias definidas sobre o mesmo experimento: observar o dia seguinte.
+Considere uma sorveteria localizada à beira da praia. Ao final de cada dia, o proprietário registra duas informações: a temperatura máxima atingida no dia, que denotamos por $X$ (em $^\circ$C), e a quantidade de sorvetes vendidos, que denotamos por $Y$. Antes do dia começar, nenhum desses valores é conhecido, de modo que ambos são variáveis aleatórias definidas sobre o mesmo experimento: observar o dia seguinte.
 
 É natural esperar que essas variáveis não se comportem de forma independente. Em dias mais quentes, as vendas tendem a ser maiores, enquanto em dias frios ou chuvosos tendem a ser menores. No entanto, essa relação não é determinística: um dia de $35^\circ$C pode registrar poucas vendas se, por exemplo, chover durante a tarde.
 
-Suponha que o proprietário estude $X$ e $Y$ separadamente. O estudo de $X$ revela o comportamento do clima da cidade, e o estudo de $Y$ revela o volume típico de vendas. Contudo, nenhuma dessas análises isoladas permite responder a perguntas como:
+Suponha que possamos estudar as variáveis $X$ e $Y$ separadamente. O estudo de $X$ revela o comportamento do clima da cidade, e o estudo de $Y$ revela o volume típico de vendas. Contudo, nenhuma dessas análises isoladas permite responder a perguntas como:
 \begin{itemize}
     \item Dado que a previsão para amanhã é de $32^\circ$C, qual a quantidade esperada de sorvetes vendidos?
     \item Qual a probabilidade de que a temperatura ultrapasse $30^\circ$C \textbf{e} sejam vendidos mais de $200$ sorvetes, isto é, quanto vale $\mathbb P(X > 30,\, Y > 200)$?
@@ -842,7 +926,48 @@ A partir da tabela, calcula-se qualquer probabilidade envolvendo o par. Por exem
 \end{enumerate}
 \end{exemplo}
 
-Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em saber o quanto uma pode dependente da outra, ou até mesmo se essas são independentes. Sobre essa ideia é que estudamos a média da distribuição condicional, a qual chamamos de Esperança condicional. 
+A distribuição conjunta descreve o comportamento de $X$ e $Y$ simultaneamente. Porém, quando há a necessidade de estudar apenas uma das variáveis, sem levar em conta o valor da outra essa informação já está contida na distribuição conjunta e nesse caso chamamos distribuição Marginal. Na tabela do caso discreto, por exemplo, o evento $\{X=1\}$ ocorre com $Y=0$ ou com $Y=1$, de modo que basta somar a coluna correspondente:
+$$
+\mathbb{P}(X=1) = p(1,0) + p(1,1) = \frac{2}{8} + \frac{1}{8} = \frac{3}{8}.
+$$
+Repetindo a soma para cada coluna, obtemos a distribuição de $X$, e somando cada linha, a de $Y$. Como esses totais costumam ser escritos nas margens da tabela, essas distribuições são chamadas de marginais. No caso contínuo, a ideia é a mesma, com integrais no lugar das somas.
+
+\begin{defin}[Distribuição marginal]\label{def_marginal}
+Seja $(X,Y)$ um par de variáveis aleatórias.
+\begin{enumerate}
+    \item[(a)] Se $(X,Y)$ é discreto, com função de probabilidade conjunta $p(x,y)$, as funções de probabilidade marginais de $X$ e $Y$ são
+$$
+p_X(x) = \sum_y p(x,y), \qquad p_Y(y) = \sum_x p(x,y).
+$$
+    \item[(b)] Se $(X,Y)$ é contínuo, com densidade conjunta $f(x,y)$, as densidades marginais de $X$ e $Y$ são
+$$
+f_X(x) = \int_{-\infty}^{\infty} f(x,y)\,dy, \qquad f_Y(y) = \int_{-\infty}^{\infty} f(x,y)\,dx.
+$$
+\end{enumerate}
+\end{defin}
+
+Em ambos os casos, para obter a marginal de uma variável, somamos ou integramos em relação à outra.
+
+\begin{exemplo}\label{exemplo_marginal}
+Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = 6xy^2$ para $0 \leq x,y \leq 1$ e $f(x,y) = 0$ caso contrário. Para obter a marginal de $X$, fixamos $x \in [0,1]$ e integramos em $y$:
+$$
+f_X(x) = \int_0^1 6xy^2\,dy = 6x \left[\frac{y^3}{3}\right]_0^1 = 2x.
+$$
+Para a marginal de $Y$, fixamos $y \in [0,1]$ e integramos em $x$:
+$$
+f_Y(y) = \int_0^1 6xy^2\,dx = 6y^2 \left[\frac{x^2}{2}\right]_0^1 = 3y^2.
+$$
+Fora do intervalo $[0,1]$, ambas as marginais são nulas. Note que cada uma é, de fato, uma densidade, pois
+$$
+\int_0^1 2x\,dx = 1 \qquad \text{e} \qquad \int_0^1 3y^2\,dy = 1.
+$$
+Com a marginal, calculamos probabilidades que envolvem apenas uma das variáveis. Por exemplo,
+$$
+\mathbb{P}\left(X \leq \tfrac{1}{2}\right) = \int_0^{1/2} 2x\,dx = \frac{1}{4}.
+$$
+\end{exemplo}
+
+Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em obter também o quanto uma pode dependente da outra, ou até mesmo se essas são independentes. Sobre essa ideia é que estudamos a distribuição condicional e suas medias centrais e de dispersão. 
 
 \begin{defin}[Distribuição condicional -- caso discreto]
     Sejam $X$ e $Y$ variáveis aleatórias discretas com função de probabilidade conjunta $p(x,y)$ e seja $p_Y(y) = \sum_x p(x,y)$ a função de probabilidade marginal de $Y$. Para cada $y$ tal que $p_Y(y) > 0$, a \textit{função de probabilidade condicional} de $X$ dado $Y = y$ é definida por
@@ -898,8 +1023,7 @@ Uma maneira bem eficiente de recuperar a esperança é via Teorema\ref{teo:lei-e
 
     \begin{teo}[Lei da esperança total]
     \label{teo:lei-esp-tot}
-    Sejam $X$ e $Y$ variáveis aleatórias definidas no mesmo espaço de
-    probabilidade $(\Omega,\mathcal{F},\mathbb{P})$, com $\mathbb{E}|X|<\infty$.
+    Sejam $X$ e $Y$ variáveis aleatórias, com $\mathbb{E}|X|<\infty$.
     Então
     \begin{equation*}
         \mathbb{E}[X]=\mathbb{E}\left[\mathbb{E}[X\mid Y]\right].
@@ -975,6 +1099,61 @@ Se retomarmos o Exemplo anterior temos:
     $0{,}10\cdot 0{,}6+0{,}02\cdot 0{,}4=0{,}068$.
 \end{exemplo}
 
+\section{Variância condicional}
+
+A esperança condicional $\mathbb{E}[X \mid Y=y]$ fornece a média de $X$ quando sabemos que $Y=y$. A variância condicional mede o quanto $X$ ainda varia em torno dessa média:
+$$
+\operatorname{Var}(X \mid Y=y) = \mathbb{E}\big[(X - \mathbb{E}[X \mid Y=y])^2 \mid Y=y\big].
+$$
+Ela é, portanto, a variância usual, mas calculada apenas nos casos em que $Y=y$. Desenvolvendo o quadrado, obtemos uma forma mais prática para as contas:
+$$
+\operatorname{Var}(X \mid Y=y) = \mathbb{E}[X^2 \mid Y=y] - \left(\mathbb{E}[X \mid Y=y]\right)^2.
+$$
+Para cada $y$ fixo, $\operatorname{Var}(X \mid Y=y)$ é um número. Como o valor de $Y$ é aleatório, $\operatorname{Var}(X \mid Y)$ é uma variável aleatória, função de $Y$. Se $\operatorname{Var}(X \mid Y=y)=0$, então saber que $Y=y$ determina o valor de $X$, com probabilidade $1$.
+
+\begin{exemplo}\label{exemplo_condicional}
+Voltamos a apresentar exemplos para casos discretos e contínuos da importância da variância condicional 
+\begin{enumerate}
+    \item[(a)] \textbf{Caso discreto.} Em uma turma com 4 alunos, escolhemos um aluno ao acaso, todos com a mesma chance. Seja $X$ o número de listas de exercícios que ele entregou, e seja $Y=1$ se ele foi aprovado e $Y=0$ caso contrário:
+\begin{center}
+    \begin{tabular}{c|c|c}
+        Aluno & $X$ & $Y$ \\ \hline
+        1 & 3 & 1 \\
+        2 & 2 & 1 \\
+        3 & 2 & 1 \\
+        4 & 1 & 0
+    \end{tabular}
+\end{center}
+Entre os aprovados, temos
+$$
+\mathbb{E}[X \mid Y=1] = \frac{3+2+2}{3} = \frac{7}{3},
+\qquad
+\operatorname{Var}(X \mid Y=1) = \frac{3^2+2^2+2^2}{3} - \left(\frac{7}{3}\right)^2 = \frac{2}{9}.
+$$
+O único aluno não aprovado entregou $1$ lista. Logo, $\mathbb{E}[X \mid Y=0] = 1$ e
+$$
+\operatorname{Var}(X \mid Y=0) = 1^2 - 1^2 = 0.
+$$
+Ou seja, nesta turma, saber que o aluno não foi aprovado determina quantas listas ele entregou, enquanto saber que ele foi aprovado ainda deixa alguma incerteza.
+
+    \item[(b)] \textbf{Caso contínuo.} Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = 2$ para $0 \leq x \leq y \leq 1$ e $f(x,y) = 0$ caso contrário. Para $0 < y \leq 1$, a densidade marginal de $Y$ é $f_Y(y) = \int_0^y 2\,dx = 2y$. Logo, a densidade condicional de $X$ dado $Y=y$ é
+$$
+f_{X \mid Y}(x \mid y) = \frac{f(x,y)}{f_Y(y)} = \frac{2}{2y} = \frac{1}{y}, \qquad 0 \leq x \leq y,
+$$
+isto é, dado $Y=y$, $X$ é uniforme em $[0,y]$. Assim,
+$$
+\mathbb{E}[X \mid Y=y] = \int_0^y \frac{x}{y}\,dx = \frac{y}{2},
+\qquad
+\mathbb{E}[X^2 \mid Y=y] = \int_0^y \frac{x^2}{y}\,dx = \frac{y^2}{3},
+$$
+e, portanto,
+$$
+\operatorname{Var}(X \mid Y=y) = \frac{y^2}{3} - \left(\frac{y}{2}\right)^2 = \frac{y^2}{12}.
+$$
+Quanto maior o valor de $y$, maior o intervalo em que $X$ pode estar e, por isso, maior a variância condicional.
+\end{enumerate}
+\end{exemplo}
+
 \section{Correlação entre Variáveis}
 
 A correlação é uma medida utilizada para quantificar a intensidade e a direção da relação linear entre duas variáveis aleatórias. Antes de defini-la formalmente, é conveniente introduzir a \textbf{covariância}. Sejam $X$ e $Y$ duas variáveis aleatórias com esperanças finitas. A covariância entre $X$ e $Y$ é definida por
@@ -1004,6 +1183,117 @@ O coeficiente de correlação satisfaz $-1\leq\rho_{X,Y}\leq1$. Valores de $\rho
 \end{figure}
 
 É importante destacar que $\rho_{X,Y}=0$ não significa, em geral, que $X$ e $Y$ sejam independentes. Variáveis podem possuir uma forte relação não linear e, ainda assim, apresentar correlação igual a zero. Por outro lado, se $X$ e $Y$ são independentes e possuem segundos momentos finitos, então $\operatorname{Cov}(X,Y)=0$ e, consequentemente, $\rho_{X,Y}=0$, desde que ambas possuam variâncias positivas. Portanto, a correlação deve ser interpretada especificamente como uma medida de \textbf{associação linear}, e não como uma medida geral de dependência entre variáveis aleatórias.
+
+\begin{exemplo}
+\label{rede_exemplo}
+Considere uma rede de amizades com 4 pessoas, em que as amizades são
+$$
+1 - 2, \qquad 1 - 3, \qquad 2 - 3, \qquad 1 - 4.
+$$
+Escolhemos uma pessoa ao acaso, todas com a mesma chance, e observamos duas variáveis aleatórias: $X$, o número de amigos da pessoa (seu grau), e $Y$, o número de triângulos de que ela participa, isto é, trios de pessoas que são todas amigas entre si. O único triângulo da rede é formado por $1$, $2$ e $3$. Assim:
+\begin{center}
+\begin{tabular}{c|c|c|c}
+Pessoa & $X$ & $Y$ & $XY$ \\ \hline
+1 & 3 & 1 & 3 \\
+2 & 2 & 1 & 2 \\
+3 & 2 & 1 & 2 \\
+4 & 1 & 0 & 0
+\end{tabular}
+\end{center}
+Como cada pessoa tem a mesma chance de ser escolhida, os valores esperados são as médias das colunas:
+$$
+\mathbb E[X] = \frac{3+2+2+1}{4} = 2, \qquad
+\mathbb E[Y] = \frac{1+1+1+0}{4} = \frac{3}{4}, \qquad
+\mathbb E[XY] = \frac{3+2+2+0}{4} = \frac{7}{4}.
+$$
+Portanto,
+$$
+\operatorname{Cov}(X,Y) = \mathbb E[XY] - \mathbb E[X]\,\mathbb E[Y] = \frac{7}{4} - 2 \cdot \frac{3}{4} = \frac{1}{4}.
+$$
+A covariância é positiva: nesta rede, pessoas com mais amigos tendem a participar de mais triângulos.
+\end{exemplo}
+O exemplo \ref{rede_exemplo} é uma aplicação simples na área de redes complexas, que estudar a relação entre objetos que ocupam mesmo espaço. O Exemplo \ref{exemplo_ML} faz referencias a aplicaçao na área de aprendizado de máquina. 
+
+\begin{exemplo}\label{exemplo_ML}
+Em aprendizado de máquina, um problema comum é prever uma variável a partir de outra. Suponha que queremos prever a nota de um aluno a partir de suas horas de estudo, usando os dados de 4 alunos. Escolhemos um aluno ao acaso, todos com a mesma chance, e chamamos de $X$ suas horas de estudo e de $Y$ sua nota:
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Aluno & $X$ & $Y$ & $XY$ & $X^2$ \\ \hline
+1 & 1 & 4 & 4 & 1 \\
+2 & 2 & 5 & 10 & 4 \\
+3 & 3 & 7 & 21 & 9 \\
+4 & 4 & 8 & 32 & 16
+\end{tabular}
+\end{center}
+Calculando as médias das colunas, temos
+$$
+\mathbb E[X] = 2{,}5, \qquad \mathbb E[Y] = 6, \qquad \mathbb E[XY] = 16{,}75, \qquad \mathbb E[X^2] = 7{,}5.
+$$
+Logo,
+$$
+\operatorname{Cov}(X,Y) = \mathbb E[XY] - \mathbb E[X]\, \mathbb E[Y] = 16{,}75 - 2{,}5 \cdot 6 = 1{,}75.
+$$
+A covariância é positiva: nestes dados, quem estuda mais tende a tirar notas maiores. Além disso, ela permite construir a previsão. Na regressão linear, a reta $\hat{y} = a + bx$ que melhor se ajusta aos dados, no sentido de mínimos quadrados, tem
+$$
+b = \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)} = \frac{1{,}75}{7{,}5 - 2{,}5^2} = \frac{1{,}75}{1{,}25} = 1{,}4,
+\qquad
+a = \mathbb E[Y] - b\, \mathbb E[X] = 6 - 1{,}4 \cdot 2{,}5 = 2{,}5.
+$$
+Assim, para um aluno que estuda $5$ horas, o modelo prevê a nota $\hat{y} = 2{,}5 + 1{,}4 \cdot 5 = 9{,}5$.
+\end{exemplo}
+\section{Algumas expressões muito úteis}
+
+Nesta seção, usamos as ferramentas que já apresentamos para obter algumas identidades muito úteis em probabilidade. Várias delas seguem a mesma ideia: para calcular uma quantidade que envolve $X$, primeiro condicionamos em $Y$ e depois tomamos a média sobre os valores de $Y$.
+
+\begin{prop}\label{prop_identidades}
+Sejam $X$ e $Y$ variáveis aleatórias com variância finita. Então:
+\begin{enumerate}
+    \item[(a)] $\mathbb{E}[XY] = \mathbb{E}\big[Y\,\mathbb{E}[X \mid Y]\big]$;
+    \item[(b)] $\operatorname{Var}(X) = \mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] + \operatorname{Var}\big(\mathbb{E}[X \mid Y]\big)$ \quad (lei da variância total);
+    \item[(c)] $\operatorname{Cov}(X,Y) = \operatorname{Cov}\big(\mathbb{E}[X \mid Y],\, Y\big)$;
+    \item[(d)] $\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\begin{enumerate}
+    
+    \item[(a)] Dado $Y=y$, o fator $Y$ é a constante $y$ e sai da esperança: $\mathbb{E}[XY \mid Y] = Y\,\mathbb{E}[X \mid Y]$. Basta aplicar a lei da esperança total (LET) à variável $XY$.
+    \item[(b)] Aplicando LET a $X^2$ e a $X$, obtemos
+$$
+\mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] = \mathbb{E}[X^2] - \mathbb{E}\big[(\mathbb{E}[X \mid Y])^2\big],
+$$
+$$
+\operatorname{Var}\big(\mathbb{E}[X \mid Y]\big) = \mathbb{E}\big[(\mathbb{E}[X \mid Y])^2\big] - (\mathbb{E}[X])^2.
+$$
+Somando as duas igualdades, resta $\mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \operatorname{Var}(X)$.
+    \item[(c)] Por LET e (a),
+$$
+\operatorname{Cov}\big(\mathbb{E}[X \mid Y], Y\big)
+= \mathbb{E}\big[Y\,\mathbb{E}[X \mid Y]\big] - \mathbb{E}\big[\mathbb{E}[X \mid Y]\big]\,\mathbb{E}[Y]
+= \mathbb{E}[XY] - \mathbb{E}[X]\,\mathbb{E}[Y]
+= \operatorname{Cov}(X,Y).
+$$
+    \item[(d)] Pela bilinearidade e pela simetria da covariância,
+$$
+\operatorname{Var}(X+Y) = \operatorname{Cov}(X+Y, X+Y) = \operatorname{Var}(X) + 2\operatorname{Cov}(X,Y) + \operatorname{Var}(Y). \qedhere
+$$
+\end{enumerate}
+\end{proof}
+
+Na identidade (b), as duas parcelas são não negativas. Logo, $\mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] \leq \operatorname{Var}(X)$, isto é, em média, conhecer $Y$ não aumenta a variância de $X$. Já em (d), se $X$ e $Y$ são independentes, então $\operatorname{Cov}(X,Y)=0$ e a variância da soma é a soma das variâncias.
+    
+\exercicios
+        \item 
+        \item
+        \item 
+        \item 
+        \item 
+        \item 
+\fimexercicios
+
+\chapter{Modelos Clássicos de Probabilidade}
+
 
 
 
