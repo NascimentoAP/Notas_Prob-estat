@@ -1055,7 +1055,9 @@ A partir desta introdução definimos o conceito de distribuição de um vetor a
     
 Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = \mathbb{P}(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. A seguir, mostramos como construir essas distribuições nos casos discreto e contínuo.
 \begin{enumerate}
-    \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é $\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$, com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
+    \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é 
+    $$\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$$, 
+    com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
 \begin{center}
     \begin{tabular}{c|cccccccc}
         $\omega$ & $CCC$ & $CCK$ & $CKC$ & $CKK$ & $KCC$ & $KCK$ & $KKC$ & $KKK$ \\ \hline
