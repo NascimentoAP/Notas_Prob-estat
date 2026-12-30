@@ -640,8 +640,6 @@ Até o momento, estudamos como descrever o comportamento de uma variável aleat�
 
 Duas das medidas mais importantes para esse propósito são a \textbf{esperança} e a \textbf{variância}. De maneira intuitiva, a esperança procura indicar em torno de qual valor os possíveis resultados da variável aleatória estão distribuídos, enquanto a variância mede o quanto esses resultados tendem a se afastar desse valor.
 
-\subsection{Esperança}
-
 Seja $X$ uma variável aleatória. A \textbf{esperança matemática}, também chamada de \textbf{valor esperado} ou \textbf{média de $X$}, é uma medida que procura representar o valor médio da variável aleatória quando o experimento é repetido um grande número de vezes.
 
 A esperança de $X$ será denotada por
@@ -652,9 +650,7 @@ A esperança de $X$ será denotada por
 É importante observar que $\mathbb{E}[X]$ não precisa ser um valor que a variável aleatória possa efetivamente assumir. Por exemplo, ao lançarmos um dado equilibrado, os possíveis resultados são $1,2,3,4,5$ e $6$, porém o valor esperado é $3{,}5$. Portanto, a esperança deve ser interpretada como uma medida de tendência central da distribuição, e não necessariamente como um possível resultado do experimento.
 
 A maneira como calculamos $\mathbb{E}[X]$ depende do tipo da variável aleatória. Para variáveis discretas utilizamos uma soma ponderada pelas probabilidades, enquanto para variáveis contínuas utilizamos uma integral ponderada pela função densidade.
-
-\subsubsection{Esperança de uma variável aleatória discreta}
-
+\begin{defin}
 Seja $X$ uma variável aleatória discreta que assume os valores $x_1,x_2,\ldots$ com função de probabilidade
 \begin{equation}
 \mathbb P(X=x_i)=p(x_i).
@@ -665,7 +661,7 @@ A esperança de $X$ é definida por
     \mathbb{E}[X]=\sum_i x_i\mathbb P(X=x_i)
 \end{equation}
 desde que essa soma esteja bem definida.
-
+\end{defin}
 Observe que cada possível valor $x_i$ é multiplicado pela probabilidade de sua ocorrência. Dessa forma, valores com maior probabilidade possuem maior influência sobre o valor da esperança.
 
 Por exemplo, considere o lançamento de um dado equilibrado. Se $X$ representa o número observado na face superior, então
@@ -679,11 +675,7 @@ Consequentemente,
 
 Note que $3{,}5$ não é um possível resultado do lançamento de um dado. Esse valor representa o comportamento médio dos resultados quando imaginamos a repetição do experimento muitas vezes.
 
-\subsubsection{Esperança de uma variável aleatória contínua}
-
-No caso de uma variável aleatória contínua, não podemos calcular a esperança somando valores individuais, pois cada ponto possui probabilidade igual a zero. Nesse caso, utilizamos a função densidade de probabilidade.
-
-Seja $X$ uma variável aleatória contínua com função densidade $f_X(x)$. A esperança de $X$ é definida por
+No caso de uma variável aleatória contínua, não podemos calcular a esperança somando valores individuais, pois cada ponto possui probabilidade igual a zero. Nesse caso, utilizamos a função densidade de probabilidade. Seja $X$ uma variável aleatória contínua com função densidade $f_X(x)$. A esperança de $X$ é definida por
 \begin{equation}
 \mathbb{E}[X]
 =\int_{-\infty}^{+\infty} x f_X(x)\,dx,
@@ -733,85 +725,103 @@ Aplicando esse resultado repetidamente, obtemos o caso de $n$ variáveis. No cas
 
 \subsection{Variância}
 
-Conhecer apenas a esperança de uma variável aleatória nem sempre é suficiente para compreender seu comportamento. Duas variáveis aleatórias podem possuir exatamente a mesma esperança e, ainda assim, apresentar comportamentos bastante diferentes.
+Conhecer apenas a esperança de uma variável aleatória nem sempre é suficiente para compreender seu comportamento. Duas variáveis aleatórias podem possuir a mesma esperança e, ainda assim, uma ter valores concentrados em torno da média e a outra ter valores muito espalhados. Surge então a necessidade de uma medida capaz de quantificar essa dispersão.
 
-Considere, por exemplo, duas variáveis aleatórias cujos valores estão concentrados em torno de sua média. Em outra situação, os valores podem estar muito espalhados, embora a média permaneça a mesma. Surge então a necessidade de uma medida capaz de quantificar essa dispersão.
+Uma ideia natural é partir do desvio $X-\mu$, em que $\mu=\mathbb{E}[X]$. Entretanto, a média dos desvios é sempre zero, pois os desvios positivos e negativos se cancelam: $\mathbb{E}[X-\mu]=\mathbb{E}[X]-\mu=0$. Por esse motivo, consideramos o quadrado dos desvios.
 
-A \textit{variância} de uma variável aleatória $X$ mede, em média, o quadrado da distância entre os valores de $X$ e sua esperança. Definimos, então,
+\begin{defin}[Variância]\label{def_variancia}
+Seja $X$ uma variável aleatória com média $\mu=\mathbb{E}[X]$ e $\mathbb{E}[X^2]<\infty$. A \textit{variância} de $X$ é definida por
 \begin{equation*}
-    \operatorname{Var}(X) =\mathbb{E}\left[(X-\mathbb{E}[X])^2\right].
+    \operatorname{Var}(X)=\mathbb{E}\left[(X-\mu)^2\right]
+    =\begin{cases}
+        \displaystyle\sum_x (x-\mu)^2\,\mathbb{P}(X=x), & \text{se $X$ é discreta},\\[0.4cm]
+        \displaystyle\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx, & \text{se $X$ é contínua}.
+    \end{cases}
 \end{equation*}
+\end{defin}
 
-\begin{figure}[h!]
+Assim, a variância mede, em média, o quadrado da distância entre os valores de $X$ e sua esperança, como ilustra a Figura \ref{fig:variancia}. Como $(X-\mu)^2\geq 0$, temos sempre $\operatorname{Var}(X)\geq 0$. Quanto menor a variância, mais concentrados tendem a estar os valores de $X$ em torno da média; quanto maior, mais dispersos.
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/variancia.png}
     \caption{Representação geométrica da variância como a média dos quadrados das distâncias das observações em relação à média.}
     \label{fig:variancia}
 \end{figure}
 
-O termo $X-\mu$ representa o desvio de $X$ em relação à sua média. Entretanto, simplesmente calcular a média desses desvios não seria útil, pois desvios positivos e negativos poderiam se cancelar. Por esse motivo, consideramos o quadrado dos desvios.
-
-Como
+Na prática, costuma ser mais simples calcular a variância por uma expressão equivalente. Desenvolvendo o quadrado e usando a linearidade da esperança, obtemos
 \begin{equation*}
-    (X-\mu)^2\geq0,
+    \mathbb{E}\left[(X-\mu)^2\right]
+    =\mathbb{E}[X^2]-2\mu\,\mathbb{E}[X]+\mu^2
+    =\mathbb{E}[X^2]-\mu^2,
 \end{equation*}
-temos necessariamente
-\begin{equation*}
-    \operatorname{Var}(X)\geq0.
-\end{equation*}
-
-Quanto menor a variância, mais concentrados tendem a estar os valores de $X$ em torno de sua esperança. Quanto maior a variância, maior tende a ser a dispersão desses valores.
-
-Uma forma bastante útil para o cálculo da variância é
-\begin{equation*}
-    \operatorname{Var}(X) =\mathbb{E}[X^2]-\left(\mathbb{E}[X]\right)^2.
-\end{equation*}
-
-Essa expressão é equivalente à definição anterior e, em muitos problemas, simplifica consideravelmente os cálculos.
-
-
-\begin{defin}
-    Se $X$ é uma variável aleatória discreta com função de probabilidade $p(x)=\mathbb P(X=x)$ e média $\mu=\mathbb{E}[X]$, então
-\begin{equation*}
-    \operatorname{Var}(X)=\sum_x (x-\mu)^2\mathbb P(X=x).
-\end{equation*}
-
-Equivalentemente, podemos utilizar
-\begin{equation}
-    \operatorname{Var}(X) =\sum_x x^2\mathbb P(X=x)-\mu^2.
+isto é,
+\begin{equation}\label{eq:var_pratica}
+    \operatorname{Var}(X)=\mathbb{E}[X^2]-\left(\mathbb{E}[X]\right)^2.
 \end{equation}
 
-\end{defin}
-
-Portanto, para calcular a variância de uma variável aleatória discreta, podemos primeiramente determinar $\mathbb{E}[X]$ e $\mathbb{E}[X^2]$ e, posteriormente, utilizar
-\begin{equation}
-\operatorname{Var}(X) =\mathbb{E}[X^2]-\left(\mathbb{E}[X]\right)^2\,\,\footnote{Esta expressão vale tanto para caso discreto quanto contínuo, mudando assim apenas a forma com que se calcula as esperanças}
-\end{equation}
-
-Se $X$ é uma variável aleatória contínua com função densidade $f_X(x)$ e média $\mu=\mathbb{E}[X]$, então
+A expressão (\ref{eq:var_pratica}) vale tanto no caso discreto quanto no contínuo. O que muda é apenas a forma de calcular $\mathbb{E}[X^2]$:
 \begin{equation*}
-    \operatorname{Var}(X) =\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx.
-\end{equation*}
-Para usar a forma equivalente, calculamos
-\begin{equation*}
-    \mathbb{E}[X^2] =\int_{-\infty}^{+\infty}x^2f_X(x)\,dx.
+    \mathbb{E}[X^2]=\sum_x x^2\,\mathbb{P}(X=x)
+    \qquad\text{ou}\qquad
+    \mathbb{E}[X^2]=\int_{-\infty}^{+\infty}x^2f_X(x)\,dx.
 \end{equation*}
 
-Assim, embora as expressões utilizadas nos casos discreto e contínuo sejam diferentes, a ideia por trás da variância é exatamente a mesma: medir o grau de dispersão dos possíveis valores da variável aleatória em torno de sua esperança.
+Assim como a esperança, a variância possui propriedades que facilitam os cálculos. Elas são semelhantes às da esperança, mas com uma diferença importante: como a variância é definida a partir do quadrado dos desvios, as constantes que multiplicam a variável saem elevadas ao quadrado. Além disso, somar uma constante não altera a variância, pois isso apenas desloca os valores, sem mudar o quanto eles se espalham.
 
-De maneira resumida,
-\begin{equation*}
-\operatorname{Var}(X)
-=\begin{cases}
-\displaystyle\sum_x (x-\mu)^2\mathbb P(X=x), & \text{se $X$ é discreta},\\
-\displaystyle\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx, & \text{se $X$ é contínua}.
-\end{cases}
-\end{equation*}
+\begin{prop}[Propriedades da variância]\label{prop_variancia}
+Sejam $X$ e $Y$ variáveis aleatórias com variância finita e sejam $a,b,c\in\mathbb{R}$. Então:
+\begin{enumerate}
+    \item[(i)] \textbf{Variância de uma constante:} $\operatorname{Var}(c)=0$;
+    \item[(ii)] \textbf{Translação:} $\operatorname{Var}(X+b)=\operatorname{Var}(X)$;
+    \item[(iii)] \textbf{Mudança de escala:} $\operatorname{Var}(aX)=a^2\operatorname{Var}(X)$. Em particular, $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$;
+    \item[(iv)] \textbf{Soma de variáveis independentes:} se $X$ e $Y$ são independentes, então
+    \begin{equation*}
+        \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).
+    \end{equation*}
+\end{enumerate}
+\end{prop}
 
+\begin{proof}
+\begin{enumerate}
+    \item[(i)] Como $\mathbb{E}[c]=c$, temos
+    \begin{equation*}
+        \operatorname{Var}(c)=\mathbb{E}\left[(c-c)^2\right]=0.
+    \end{equation*}
+
+    \item[(ii)] Pela linearidade da esperança, $\mathbb{E}[X+b]=\mathbb{E}[X]+b$. Logo, a constante $b$ se cancela:
+    \begin{equation*}
+        \operatorname{Var}(X+b)=\mathbb{E}\left[(X+b-\mathbb{E}[X]-b)^2\right]
+        =\mathbb{E}\left[(X-\mathbb{E}[X])^2\right]=\operatorname{Var}(X).
+    \end{equation*}
+
+    \item[(iii)] Como $\mathbb{E}[aX]=a\mathbb{E}[X]$, temos
+    \begin{equation*}
+        \operatorname{Var}(aX)=\mathbb{E}\left[(aX-a\mathbb{E}[X])^2\right]
+        =\mathbb{E}\left[a^2(X-\mathbb{E}[X])^2\right]=a^2\operatorname{Var}(X).
+    \end{equation*}
+    O caso particular segue de (ii), pois $\operatorname{Var}(aX+b)=\operatorname{Var}(aX)=a^2\operatorname{Var}(X)$.
+
+    \item[(iv)] Sejam $\mu_X=\mathbb{E}[X]$ e $\mu_Y=\mathbb{E}[Y]$. Desenvolvendo o quadrado,
+    \begin{align*}
+        \operatorname{Var}(X+Y)
+        &=\mathbb{E}\left[\big((X-\mu_X)+(Y-\mu_Y)\big)^2\right]\\
+        &=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\,\mathbb{E}\left[(X-\mu_X)(Y-\mu_Y)\right].
+    \end{align*}
+    Como $X$ e $Y$ são independentes, a esperança do produto é o produto das esperanças, e
+    \begin{equation*}
+        \mathbb{E}\left[(X-\mu_X)(Y-\mu_Y)\right]
+        =\mathbb{E}[X-\mu_X]\,\mathbb{E}[Y-\mu_Y]=0,
+    \end{equation*}
+    o que conclui a demonstração. \qedhere
+\end{enumerate}
+\end{proof}
+
+Observe a diferença em relação à esperança: a igualdade $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ vale sempre, enquanto a do item (iv) pode falhar sem a independência. Por exemplo, tomando $Y=X$, o item (iii) fornece $\operatorname{Var}(X+X)=\operatorname{Var}(2X)=4\operatorname{Var}(X)$, e não $2\operatorname{Var}(X)$.
 
 
 \exercicios
-        \item Seja $X$ uma variável aleatória contínua com função densidade de probabilidade
+    \item\label{q:mediana} Seja $X$ uma variável aleatória contínua com função densidade de probabilidade
   \begin{equation*}
     f(x) = \frac{2}{(1+x)^3}, \quad x \ge 0,
   \end{equation*}
@@ -827,8 +837,8 @@ De maneira resumida,
     \end{equation*}
   \end{enumerate}
        
-       \item Seja $X$ uma variável aleatória e $(A_i)_{i\geq 0}$ uma sequência de conjuntos. Dado $0<\varepsilon<1$, suponha que $\mathbb{P}(X\notin A_i)\leq \varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que $\mathbb{P}(X\notin \bigcap_{i\geq 0}A_i)<1$.
-        \item Considere uma sequência de lançamentos independentes de uma moeda honesta e de um dado honesto. Para $i=1,\ldots,N$, defina
+    \item\label{q:intersecao} Seja $X$ uma variável aleatória e $(A_i)_{i\geq 0}$ uma sequência de conjuntos. Dado $0<\varepsilon<1$, suponha que $\mathbb{P}(X\notin A_i)\leq \varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que $\mathbb{P}(X\notin \bigcap_{i\geq 0}A_i)<1$.
+    \item\label{q:moeda_dado} Considere uma sequência de lançamentos independentes de uma moeda honesta e de um dado honesto. Para $i=1,\ldots,N$, defina
 \begin{equation*}
     X_i=
     \begin{cases}
@@ -851,6 +861,153 @@ Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para
     \item[(b)] Calcule $\mathbb E\left[Z^{(m)}\right]$ e $\operatorname{Var}\left(Z^{(m)}\right)$.
     \item[(c)] Determine $\mathbb P\left(Z^{(m)}=0\right)$ em função de $m$.
 \end{enumerate}
+    \item\label{q:linearidade} Sejam $X$ e $Y$ variáveis aleatórias independentes, com $\mathbb{E}[X]=3$, $\operatorname{Var}(X)=2$, $\mathbb{E}[Y]=5$ e $\operatorname{Var}(Y)=4$. Calcule:
+    \begin{enumerate}
+        \item[(a)] $\mathbb{E}[2X+Y]$ e $\operatorname{Var}(2X+Y)$;
+        \item[(b)] $\mathbb{E}[3X-2Y+1]$ e $\operatorname{Var}(3X-2Y+1)$;
+        \item[(c)] $\mathbb{E}[X^2]$ e $\mathbb{E}\left[(X+Y)^2\right]$.
+        \item[(d)] Quais desses resultados continuariam garantidos sem a hipótese de independência?
+    \end{enumerate}
+
+    \item\label{q:lucro} Uma confeitaria produz bolos a um custo de R\$ 10,00 cada e os vende por R\$ 25,00. Os bolos não vendidos no dia são descartados. A demanda diária $D$ tem a seguinte distribuição:
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            $d$ & 0 & 1 & 2 & 3 \\ \hline
+            $\mathbb{P}(D=d)$ & $0{,}1$ & $0{,}2$ & $0{,}4$ & $0{,}3$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{E}[D]$ e $\operatorname{Var}(D)$.
+        \item[(b)] Se a confeitaria produz $q$ bolos, justifique que o lucro do dia é $L_q=25\min\{D,q\}-10q$. Determine a distribuição de $L_2$ e calcule $\mathbb{E}[L_2]$.
+        \item[(c)] Quantos bolos devem ser produzidos por dia para maximizar o lucro esperado?
+        \item[(d)] Considere agora um custo $c$ e um preço $p$, com $0<c<p$, e uma demanda $D$ qualquer, com valores em $\{0,1,2,\dots\}$. Mostre que
+        \begin{equation*}
+            \mathbb{E}[L_{q+1}]-\mathbb{E}[L_q]=p\,\mathbb{P}(D\geq q+1)-c
+        \end{equation*}
+        e conclua que vale a pena produzir mais um bolo se, e somente se, $\mathbb{P}(D\geq q+1)>c/p$.
+    \end{enumerate}
+
+    \item\label{q:quadratico} Seja $X$ uma variável aleatória com média $\mu$ e variância finita.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para todo $a\in\mathbb{R}$,
+        \begin{equation*}
+            \mathbb{E}\left[(X-a)^2\right]=\operatorname{Var}(X)+(\mu-a)^2.
+        \end{equation*}
+        \item[(b)] Conclua que $a=\mu$ é o único valor que minimiza $\mathbb{E}\left[(X-a)^2\right]$. Interprete esse resultado.
+        \item[(c)] Suponha que $\mathbb{P}(m\leq X\leq M)=1$. Prove que
+        \begin{equation*}
+            \operatorname{Var}(X)\leq\frac{(M-m)^2}{4}.
+        \end{equation*}
+        \item[(d)] Dê um exemplo, com $m<M$, em que vale a igualdade em (c).
+    \end{enumerate}
+
+    \item\label{q:markov} Seja $X$ uma variável aleatória discreta com $X\geq 0$ e esperança finita.
+    \begin{enumerate}
+        \item[(a)] Prove que, para todo $a>0$,
+        \begin{equation*}
+            \mathbb{P}(X\geq a)\leq\frac{\mathbb{E}[X]}{a}.
+        \end{equation*}
+        \item[(b)] Use (a) para provar que, se $\mathbb{E}[X]=0$, então $\mathbb{P}(X=0)=1$.
+        \item[(c)] Seja $(X_i)_{i\geq 0}$ uma sequência de variáveis aleatórias discretas não negativas e seja $0<\varepsilon<1$. Suponha que $\mathbb{E}[X_i]\leq\varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que
+        \begin{equation*}
+            \mathbb{P}\left(X_i<1\ \text{para todo}\ i\geq 0\right)\geq 1-\varepsilon.
+        \end{equation*}
+    \end{enumerate}
+
+    \item\label{q:densidade} Seja $X$ uma variável aleatória contínua com função densidade
+    \begin{equation*}
+        f(x)=\begin{cases}
+            c\,x(2-x), & \text{se } 0\leq x\leq 2,\\
+            0, & \text{caso contrário}.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine o valor de $c$ para que $f$ seja uma função densidade.
+        \item[(b)] Calcule $\mathbb{P}\left(X\leq\frac{1}{2}\right)$.
+        \item[(c)] Calcule $\mathbb{E}[X]$ e $\operatorname{Var}(X)$.
+        \item[(d)] Calcule $\mathbb{E}[3X-1]$ e $\operatorname{Var}(3X-1)$.
+    \end{enumerate}
+
+    \item\label{q:acumulada} A \textit{função de distribuição acumulada} de uma variável aleatória $X$ é definida por $F(x)=\mathbb{P}(X\leq x)$, para $x\in\mathbb{R}$. Suponha que $X$ seja contínua, com
+    \begin{equation*}
+        F(x)=\begin{cases}
+            0, & \text{se } x<0,\\
+            k\,x^3, & \text{se } 0\leq x\leq 2,\\
+            1, & \text{se } x>2.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine $k$ para que $F$ seja contínua e esboce o seu gráfico.
+        \item[(b)] Calcule $\mathbb{P}\left(1<X\leq\frac{3}{2}\right)$ usando apenas $F$.
+        \item[(c)] Determine a função densidade de $X$ e calcule $\mathbb{E}[X]$.
+        \item[(d)] Determine a mediana de $X$, isto é, o valor $m$ tal que $F(m)=\frac{1}{2}$, e compare com a média.
+    \end{enumerate}
+
+    \item\label{q:garantia} O tempo de vida $X$, em anos, de um aparelho tem função densidade $f(x)=\frac{1}{2}e^{-x/2}$ para $x\geq 0$ e $f(x)=0$ para $x<0$. Cada aparelho custa R\$ 40,00 para a empresa e é vendido por R\$ 100,00. Se ele falhar dentro do prazo de garantia de $t$ anos, a empresa devolve os R\$ 100,00 ao cliente.
+    \begin{enumerate}
+        \item[(a)] Determine a função de distribuição acumulada de $X$ e calcule $\mathbb{E}[X]$.
+        \item[(b)] Calcule o lucro esperado por aparelho com garantia de $1$ ano.
+        \item[(c)] Qual é o maior prazo de garantia para que o lucro esperado seja de pelo menos R\$ 30,00 por aparelho?
+        \item[(d)] Prove que $\mathbb{P}(X>s+t\mid X>s)=\mathbb{P}(X>t)$ para todos $s,t\geq 0$ e interprete esse resultado.
+    \end{enumerate}
+
+    \item\label{q:supremo} Seja $X$ uma variável aleatória contínua com densidade $f$ limitada, e sejam $M=\displaystyle\sup_{x\in\mathbb{R}}f(x)<\infty$ e $F$ sua função de distribuição acumulada. Para este exercício, é muito útil a seguinte desigualdade: se $g$ é integrável e limitada em $[a,b]$, então
+\begin{equation*}
+    \left|\int_a^b g(x)\,dx\right|\leq\int_a^b|g(x)|\,dx\leq(b-a)\sup_{x\in[a,b]}|g(x)|.
+\end{equation*}
+    \begin{enumerate}
+        \item[(a)] Prove que, para todos $a<b$,
+        \begin{equation*}
+            \mathbb{P}(a\leq X\leq b)\leq M(b-a).
+        \end{equation*}
+        \item[(b)] Conclua que $|F(x)-F(y)|\leq M|x-y|$ para todos $x,y\in\mathbb{R}$, que $F$ é contínua e que $\mathbb{P}(X=x)=0$ para todo $x\in\mathbb{R}$.
+        \item[(c)] Prove que, para todo $h\neq 0$,
+        \begin{equation*}
+            \left|\frac{F(x+h)-F(x)}{h}-f(x)\right|\leq\sup_{|t-x|\leq|h|}|f(t)-f(x)|.
+        \end{equation*}
+        Conclua que, se $f$ é contínua em $x$, então $F'(x)=f(x)$.
+    \end{enumerate}
+
+    \item\label{q:motor} A temperatura $X$ de um motor industrial, em $^\circ$C, é uma variável aleatória contínua com densidade $f$ desconhecida, nula fora de $[20,120]$. A partir dos dados de um sensor, um modelo de aprendizado de máquina aprende uma densidade $\hat{f}$, também nula fora de $[20,120]$, com erro máximo
+    \begin{equation*}
+        \sup_{x\in[20,120]}|\hat{f}(x)-f(x)|\leq\delta.
+    \end{equation*}
+    Denote por $\hat{\mathbb{P}}$ as probabilidades calculadas com $\hat{f}$.
+    \begin{enumerate}
+        \item[(a)] Usando a ideia da Questão \ref{q:supremo}, prove que, para $20\leq c<d\leq 120$,
+        \begin{equation*}
+            \left|\hat{\mathbb{P}}(c\leq X\leq d)-\mathbb{P}(c\leq X\leq d)\right|\leq\delta\,(d-c).
+        \end{equation*}
+        \item[(b)] O motor corre risco acima de $100\,^\circ$C. Se $\delta=10^{-4}$ e o modelo estima $\hat{\mathbb{P}}(X>100)=0{,}03$, entre quais valores está a probabilidade verdadeira?
+        \item[(c)] Qual valor de $\delta$ garante erro de no máximo $0{,}001$ na probabilidade de qualquer intervalo contido em $[20,120]$?
+        \item[(d)] Um engenheiro quer prever a temperatura por um único valor $a$, minimizando o erro quadrático médio $\mathbb{E}\left[(X-a)^2\right]$. Sabendo que $\mathbb{E}[X]=70$ e $\operatorname{Var}(X)=100$, use a Questão \ref{q:quadratico} para determinar o melhor valor de $a$ e o erro correspondente. Qual seria o erro com $a=73$?
+    \end{enumerate}
+
+    \item\label{q:sensores} Uma rede de monitoramento tem $n\geq 2$ sensores espalhados por uma ponte. Cada par de sensores consegue se comunicar diretamente com probabilidade $p$, com $0<p<1$, de forma independente dos demais pares. Um sensor é \textit{isolado} se não se comunica com nenhum outro.
+    \begin{enumerate}
+        \item[(a)] Seja $K$ o número de sensores com os quais um dado sensor se comunica. Escreva $K$ como soma de variáveis que valem $0$ ou $1$ e mostre que $\mathbb{E}[K]=(n-1)p$ e $\operatorname{Var}(K)=(n-1)p(1-p)$.
+        \item[(b)] Seja $N$ o número de sensores isolados. Mostre que $\mathbb{E}[N]=n(1-p)^{n-1}$. Foi necessário supor que os eventos ``o sensor $i$ é isolado'' são independentes entre si?
+        \item[(c)] Usando a Questão \ref{q:markov}, prove que
+        \begin{equation*}
+            \mathbb{P}(\text{existe algum sensor isolado})\leq n(1-p)^{n-1}
+        \end{equation*}
+        e calcule esse limite para $n=100$ e $p=0{,}1$.
+        \item[(d)] Suponha que $p=\dfrac{2\ln n}{n-1}$, com $n$ grande o suficiente para que $p<1$. Usando que $1-p\leq e^{-p}$, prove que a probabilidade de existir algum sensor isolado é no máximo $1/n$. O que acontece quando $n\to\infty$?
+    \end{enumerate}
+
+    \item\label{q:sobrevivencia} Seja $T\geq 0$ o tempo até a falha de uma bomba hidráulica, em anos, com densidade $f$ contínua em $[0,\infty)$ e função de distribuição acumulada $F$. A \textit{função de sobrevivência} é $S(t)=\mathbb{P}(T>t)=1-F(t)$. Supondo $S(t)>0$ para todo $t\geq 0$, define-se a \textit{taxa de falha} por
+    \begin{equation*}
+        \lambda(t)=\frac{f(t)}{S(t)}, \qquad t\geq 0.
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Usando a Questão \ref{q:supremo}(c), mostre que $S'(t)=-f(t)$ para $t>0$ e conclua que
+        \begin{equation*}
+            S(t)=\exp\left(-\int_0^t\lambda(u)\,du\right).
+        \end{equation*}
+        \item[(b)] Mostre que, se $\lambda(t)=\lambda$ é constante, então $S(t)=e^{-\lambda t}$. Compare com o aparelho da Questão \ref{q:garantia}: o que a falta de memória diz sobre o desgaste do equipamento?
+        \item[(c)] Suponha agora que $\lambda(t)=\dfrac{t}{50}$. Determine $S(t)$ e calcule $\mathbb{P}(T>5)$ e $\mathbb{P}(T>10\mid T>5)$. A bomba sofre desgaste com o tempo? Justifique.
+        \item[(d)] Seja $U$ uma variável aleatória uniforme em $(0,1)$, isto é, $\mathbb{P}(U\leq u)=u$ para todo $u\in(0,1)$. Mostre que $10\sqrt{-\ln(1-U)}$ tem a mesma função de sobrevivência do item (c) e explique como usar esse fato para simular tempos de falha em um computador.
+    \end{enumerate}
 
 \fimexercicios
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%˜
@@ -1291,12 +1448,193 @@ $$
 Na identidade (b), as duas parcelas são não negativas. Logo, $\mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] \leq \operatorname{Var}(X)$, isto é, em média, conhecer $Y$ não aumenta a variância de $X$. Já em (d), se $X$ e $Y$ são independentes, então $\operatorname{Cov}(X,Y)=0$ e a variância da soma é a soma das variâncias.
     
 \exercicios
-        \item 
-        \item
-        \item 
-        \item 
-        \item 
-        \item 
-\fimexercicios
 
+    % ---------- Conjunta, marginal e condicional ----------
+    \item\label{v:maquinas} Em uma fábrica, sejam $X$ o número de falhas diárias da máquina 1 e $Y$ o número de falhas diárias da máquina 2, com distribuição conjunta $p(x,y)$ dada por
+    \begin{center}
+        \begin{tabular}{c|ccc}
+            $y \backslash x$ & $0$ & $1$ & $2$ \\ \hline
+            $0$ & $0{,}3$ & $0{,}2$ & $0{,}1$ \\
+            $1$ & $0{,}1$ & $0{,}1$ & $0{,}2$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Determine as distribuições marginais de $X$ e $Y$.
+        \item[(b)] Calcule $\mathbb{P}(X+Y\geq 2)$ e $\mathbb{P}(X=2\mid Y=1)$.
+        \item[(c)] Calcule $\mathbb{E}[X\mid Y=0]$ e $\mathbb{E}[X\mid Y=1]$ e verifique a lei da esperança total.
+        \item[(d)] Calcule $\operatorname{Cov}(X,Y)$ e interprete o sinal no contexto do problema.
+    \end{enumerate}
+
+    \item\label{v:densidade} Vamos acrescentar uma variável à Questão \ref{q:densidade} do capítulo de Variáveis Aleatórias. Seja $(X,Y)$ um vetor aleatório com densidade conjunta
+    \begin{equation*}
+        f(x,y)=\begin{cases}
+            c\,x(2-x)\,y, & \text{se } 0\leq x\leq 2 \text{ e } 0\leq y\leq 1,\\
+            0, & \text{caso contrário}.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine o valor de $c$.
+        \item[(b)] Calcule as densidades marginais e verifique que a de $X$ é a mesma da Questão \ref{q:densidade}.
+        \item[(c)] Dizemos que $X$ e $Y$ são \textit{independentes} se $f(x,y)=f_X(x)f_Y(y)$ para todos $x,y$. Isso ocorre neste caso?
+        \item[(d)] Calcule $\mathbb{P}\left(X\leq\frac{1}{2},\,Y\leq\frac{1}{2}\right)$.
+    \end{enumerate}
+
+    \item\label{v:acumulada} Seja $F(x,y)=\mathbb{P}(X\leq x,\,Y\leq y)$ a função de distribuição conjunta de um vetor aleatório contínuo $(X,Y)$.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para $a<b$ e $c<d$,
+        \begin{equation*}
+            \mathbb{P}(a<X\leq b,\,c<Y\leq d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).
+        \end{equation*}
+        \textit{Sugestão:} faça um desenho das regiões no plano.
+        \item[(b)] Suponha que $F(x,y)=\dfrac{x^3y^2}{8}$ para $0\leq x\leq 2$ e $0\leq y\leq 1$. Calcule $$\mathbb{P}\left(1<X\leq\frac{3}{2},\,\frac{1}{2}<Y\leq 1\right)$$ usando apenas $F$.
+        \item[(c)] No item (b), a densidade conjunta é $f(x,y)=\dfrac{\partial^2F}{\partial x\,\partial y}(x,y)$ para $0<x<2$ e $0<y<1$, e é nula fora dessa região. Determine $f$ e as densidades marginais.
+    \end{enumerate}
+
+    \item\label{v:triangulo} Em um processo de corte, uma peça tem comprimento $Y$ e, dela, aproveita-se um pedaço de comprimento $X\leq Y$, ambos em metros. Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y)=8xy$ para $0\leq x\leq y\leq 1$ e $f(x,y)=0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Esboce a região em que $f>0$ e determine $f_Y(y)$ e $f_{X\mid Y}(x\mid y)$.
+        \item[(b)] Calcule $\mathbb{E}[X\mid Y=y]$ e $\operatorname{Var}(X\mid Y=y)$.
+        \item[(c)] Calcule $\mathbb{E}[X]$ usando a lei da esperança total.
+        \item[(d)] Calcule $\operatorname{Var}(X)$ usando a lei da variância total. Qual parte da variância de $X$ é explicada por $Y$?
+    \end{enumerate}
+
+    \item\label{v:disco} Escolhe-se um ponto $(X,Y)$ ao acaso no círculo unitário, isto é, com densidade conjunta $f(x,y)=\frac{1}{\pi}$ se $x^2+y^2\leq 1$ e $f(x,y)=0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Determine a densidade condicional de $X$ dado $Y=y$, para $-1<y<1$.
+        \item[(b)] Calcule $\mathbb{E}[X\mid Y=y]$ e $\operatorname{Var}(X\mid Y=y)$. Como a informação sobre $Y$ afeta a incerteza sobre $X$?
+        \item[(c)] Mostre que $\operatorname{Cov}(X,Y)=0$, mas que $X$ e $Y$ não são independentes.
+    \end{enumerate}
+
+    % ---------- Combinações lineares, custos e lucro ----------
+    \item\label{v:linear} Seja $(X,Y,Z)$ um vetor aleatório com $\mathbb{E}[X]=3$, $\mathbb{E}[Y]=5$, $\mathbb{E}[Z]=2$, $\operatorname{Var}(X)=2$, $\operatorname{Var}(Y)=4$, $\operatorname{Var}(Z)=1$, $\operatorname{Cov}(X,Y)=1$, $\operatorname{Cov}(X,Z)=-1$ e $\operatorname{Cov}(Y,Z)=0$.
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{E}[2X+Y-Z]$ e $\rho_{X,Y}$.
+        \item[(b)] Prove que, para variáveis $X_1,\dots,X_n$ com variância finita e $a_1,\dots,a_n\in\mathbb{R}$,
+        \begin{equation*}
+            \operatorname{Var}\left(\sum_{i=1}^n a_iX_i\right)=\sum_{i=1}^n\sum_{j=1}^n a_ia_j\operatorname{Cov}(X_i,X_j).
+        \end{equation*}
+        \item[(c)] Calcule $\operatorname{Var}(2X+Y-Z)$. Compare com o valor que seria obtido se as covariâncias fossem ignoradas.
+        \item[(d)] A \textit{matriz de covariância} de $(X_1,\dots,X_n)$ é a matriz $\Sigma$ com entradas $\Sigma_{ij}=\operatorname{Cov}(X_i,X_j)$. Escreva $\Sigma$ para o vetor $(X,Y,Z)$ e use (b) para mostrar que toda matriz de covariância satisfaz $a^{T}\Sigma a\geq 0$ para todo $a\in\mathbb{R}^n$.
+    \end{enumerate}
+
+    \item\label{v:lucro} A confeitaria da Questão \ref{q:lucro} do capítulo de Variáveis Aleatórias passou a vender também tortas. Cada bolo custa R\$ 10,00 e é vendido por R\$ 25,00. Cada torta custa R\$ 20,00 e é vendida por R\$ 60,00. Todos os dias são produzidos $2$ bolos e $1$ torta, e o que não é vendido é descartado. As demandas diárias de bolos ($D_1$) e tortas ($D_2$) têm distribuição conjunta
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $d_2 \backslash d_1$ & $1$ & $2$ \\ \hline
+            $0$ & $0{,}3$ & $0{,}2$ \\
+            $1$ & $0{,}1$ & $0{,}4$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Escreva o lucro diário $L$ em função de $D_1$ e $D_2$ e calcule $\mathbb{E}[L]$.
+        \item[(b)] Calcule $\operatorname{Cov}(D_1,D_2)$ e $\operatorname{Var}(L)$.
+        \item[(c)] Qual seria $\operatorname{Var}(L)$ se as demandas tivessem as mesmas marginais, mas fossem independentes? O que acontece com o risco do negócio quando os produtos são vendidos juntos?
+        \item[(d)] Calcule $\mathbb{E}[L\mid D_1=1]$ e $\mathbb{E}[L\mid D_1=2]$ e verifique a lei da esperança total.
+    \end{enumerate}
+
+    \item\label{v:soma_aleatoria} O número de paradas de uma linha de produção em um mês é uma variável aleatória $N$, com valores em $\{0,1,2,\dots\}$. A $i$-ésima parada custa $C_i$ reais, em que $C_1,C_2,\dots$ são independentes entre si e de $N$, todas com média $\mu$ e variância $\sigma^2$. O custo mensal é $S=\sum_{i=1}^{N}C_i$, com $S=0$ se $N=0$. Suponha que $N$ tenha variância finita.
+    \begin{enumerate}
+        \item[(a)] Mostre que $\mathbb{E}[S\mid N=n]=n\mu$ e $\operatorname{Var}(S\mid N=n)=n\sigma^2$.
+        \item[(b)] Prove que $\mathbb{E}[S]=\mu\,\mathbb{E}[N]$ e $\operatorname{Var}(S)=\sigma^2\,\mathbb{E}[N]+\mu^2\operatorname{Var}(N)$.
+        \item[(c)] Calcule a média e o desvio padrão de $S$ para $\mathbb{E}[N]=\operatorname{Var}(N)=4$, $\mu=500$ e $\sigma=100$.
+        \item[(d)] No item (c), o que mais contribui para a variância do custo: a incerteza no número de paradas ou no custo de cada uma?
+    \end{enumerate}
+
+    % ---------- Previsão ----------
+    \item\label{v:melhor_previsor} Na Questão \ref{q:quadratico} do capítulo de Variáveis Aleatórias, vimos que a média é a melhor previsão constante. Agora, queremos prever $Y$ observando outra variável $X$. Suponha que $Y$ tenha variância finita e seja $h(X)$ um previsor qualquer, com $\mathbb{E}[h(X)^2]<\infty$.
+    \begin{enumerate}
+        \item[(a)] Prove que
+        \begin{equation*}
+            \mathbb{E}\left[(Y-h(X))^2\right]=\mathbb{E}\big[\operatorname{Var}(Y\mid X)\big]+\mathbb{E}\left[\big(\mathbb{E}[Y\mid X]-h(X)\big)^2\right].
+        \end{equation*}
+        \textit{Sugestão:} aplique a Questão \ref{q:quadratico}(a) com $X$ fixado e use a lei da esperança total.
+        \item[(b)] Conclua que o melhor previsor, no sentido do erro quadrático médio, é $h(X)=\mathbb{E}[Y\mid X]$.
+        \item[(c)] Mostre que, ao trocar a melhor previsão constante por $\mathbb{E}[Y\mid X]$, o erro diminui exatamente $\operatorname{Var}\big(\mathbb{E}[Y\mid X]\big)$. Em que caso observar $X$ não ajuda em nada?
+        \item[(d)] No processo de corte da Questão \ref{v:triangulo}, qual é o melhor previsor de $X$ a partir de $Y$ e qual é o seu erro quadrático médio?
+    \end{enumerate}
+
+    \item\label{v:regressao} Sejam $X$ e $Y$ variáveis aleatórias com variâncias finitas e positivas. Considere os previsores lineares de $Y$, da forma $a+bX$.
+    \begin{enumerate}
+        \item[(a)] Prove que o erro $\mathbb{E}\left[(Y-a-bX)^2\right]$ é mínimo quando
+        \begin{equation*}
+            b=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}
+            \qquad\text{e}\qquad
+            a=\mathbb{E}[Y]-b\,\mathbb{E}[X],
+        \end{equation*}
+        que são os coeficientes usados no Exemplo \ref{exemplo_ML}.
+        \item[(b)] Mostre que o erro mínimo é $\operatorname{Var}(Y)\left(1-\rho_{X,Y}^2\right)$.
+        \item[(c)] Use (b) para provar que $-1\leq\rho_{X,Y}\leq 1$. O que se pode concluir sobre $Y$ quando $|\rho_{X,Y}|=1$?
+    \end{enumerate}
+
+    % ---------- Aplicações na engenharia ----------
+    \item\label{v:supremo} Vamos generalizar a Questão \ref{q:supremo} do capítulo de Variáveis Aleatórias e aplicá-la ao motor da Questão \ref{q:motor}. Sejam $X$ a temperatura e $Y$ a vibração do motor, com densidade conjunta $f$ nula fora de $R=[20,120]\times[0,10]$.
+    \begin{enumerate}
+        \item[(a)] Se $M=\displaystyle\sup_{(x,y)\in R}f(x,y)<\infty$, prove que, para $a<b$ e $c<d$,
+        \begin{equation*}
+            \mathbb{P}(a\leq X\leq b,\,c\leq Y\leq d)\leq M(b-a)(d-c).
+        \end{equation*}
+        \item[(b)] Um modelo de aprendizado de máquina aprende uma densidade $\hat{f}$, também nula fora de $R$, com $\displaystyle\sup_{(x,y)\in R}|\hat{f}(x,y)-f(x,y)|\leq\delta$. Prove que o erro na probabilidade de qualquer retângulo contido em $R$ é no máximo $\delta$ vezes a área do retângulo.
+        \item[(c)] Qual valor de $\delta$ garante erro de no máximo $0{,}001$ em qualquer retângulo contido em $R$? Compare com a Questão \ref{q:motor}(c).
+        \item[(d)] Suponha agora $n$ sensores, cada um com valores em um intervalo de comprimento $\ell>1$. Qual $\delta$ garante erro de no máximo $\varepsilon$ em qualquer região da forma $[a_1,b_1]\times\cdots\times[a_n,b_n]$? O que acontece com essa exigência quando $n$ cresce?
+    \end{enumerate}
+
+    \item\label{v:alarmes} Um equipamento é monitorado por dois sensores. Seja $Y=1$ se há defeito e $Y=0$ caso contrário, com $\mathbb{P}(Y=1)=0{,}1$. Seja $A_i=1$ se o sensor $i$ dispara o alarme e $A_i=0$ caso contrário, com
+    \begin{align*}
+        \mathbb{P}(A_1=1\mid Y=1)&=0{,}9, & \mathbb{P}(A_2=1\mid Y=1)&=0{,}8,\\
+        \mathbb{P}(A_1=1\mid Y=0)&=0{,}1, & \mathbb{P}(A_2=1\mid Y=0)&=0{,}05.
+    \end{align*}
+    Suponha que, dado o valor de $Y$, os alarmes sejam independentes, isto é,
+    \begin{equation*}
+        \mathbb{P}(A_1=i,A_2=j\mid Y=y)=\mathbb{P}(A_1=i\mid Y=y)\,\mathbb{P}(A_2=j\mid Y=y).
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{P}(Y=1\mid A_1=1)$ e $\mathbb{P}(Y=1\mid A_1=1,A_2=1)$. Vale a pena ter dois sensores?
+        \item[(b)] Calcule $\operatorname{Cov}(A_1,A_2)$ e conclua que os alarmes não são independentes, embora o sejam quando $Y$ é conhecido. Explique, em palavras, por que isso acontece.
+        \item[(c)] Prove que, em geral, se $A_1$ e $A_2$ são independentes dado $Y$, então
+        \begin{equation*}
+            \operatorname{Cov}(A_1,A_2)=\operatorname{Cov}\big(\mathbb{E}[A_1\mid Y],\,\mathbb{E}[A_2\mid Y]\big),
+        \end{equation*}
+        e verifique essa igualdade com os dados do problema.
+    \end{enumerate}
+
+    \item\label{v:rede} Considere a rede de sensores da Questão \ref{q:sensores} do capítulo de Variáveis Aleatórias, com $n\geq 3$ sensores, em que cada par se comunica com probabilidade $p$, de forma independente. Seja $K_i$ o número de sensores com os quais o sensor $i$ se comunica.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para $i\neq j$, $\operatorname{Cov}(K_i,K_j)=p(1-p)$ e $\rho_{K_i,K_j}=\dfrac{1}{n-1}$. Por que os graus de dois sensores não são independentes?
+        \item[(b)] Seja $M$ o número total de ligações da rede. Justifique que $\sum_{i=1}^nK_i=2M$ e use (a) para calcular $\operatorname{Var}(M)$. Confira o resultado escrevendo $M$ como soma de variáveis independentes.
+        \item[(c)] Seja $I_i=1$ se o sensor $i$ é isolado e $I_i=0$ caso contrário. Mostre que, para $i\neq j$,
+        \begin{equation*}
+            \operatorname{Cov}(I_i,I_j)=p(1-p)^{2n-3}.
+        \end{equation*}
+        \item[(d)] Determine a variância do número $N$ de sensores isolados.
+    \end{enumerate}
+
+    \item\label{v:sobrevivencia} Um sistema tem dois componentes com tempos de vida $T_1$ e $T_2$, em anos. Para $\lambda>0$, dizemos que $T$ tem distribuição exponencial de taxa $\lambda$ se $\mathbb{P}(T>t)=e^{-\lambda t}$ para todo $t\geq 0$, como na Questão \ref{q:sobrevivencia}(b) do capítulo de Variáveis Aleatórias.
+    \begin{enumerate}
+        \item[(a)] Suponha $T_1$ e $T_2$ independentes, exponenciais de taxas $\lambda_1$ e $\lambda_2$. Determine a função de sobrevivência do sistema em série, que falha em $\min\{T_1,T_2\}$, e do sistema em paralelo, que falha em $\max\{T_1,T_2\}$.
+        \item[(b)] Nas condições de (a), mostre que $\mathbb{P}(T_1<T_2)=\dfrac{\lambda_1}{\lambda_1+\lambda_2}$.
+        \item[(c)] Suponha agora que uma sobrecarga possa queimar os dois componentes ao mesmo tempo: $T_1=\min\{E_1,E_3\}$ e $T_2=\min\{E_2,E_3\}$, em que $E_1$, $E_2$ e $E_3$ são independentes, exponenciais de taxas $\lambda_1$, $\lambda_2$ e $\lambda_3$. Mostre que, para $s,t\geq 0$,
+        \begin{equation*}
+            \mathbb{P}(T_1>s,\,T_2>t)=e^{-\lambda_1s-\lambda_2t-\lambda_3\max\{s,t\}}.
+        \end{equation*}
+        \item[(d)] No modelo de (c), mostre que $T_1$ e $T_2$ não são independentes e que $\mathbb{P}(T_1=T_2)=\dfrac{\lambda_3}{\lambda_1+\lambda_2+\lambda_3}$. O que isso indica sobre a segurança de colocar dois componentes em paralelo?
+    \end{enumerate}
+
+    % ---------- Computacionais ----------
+    \item\label{v:usina} \textbf{(Computacional)} O banco \href{https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant}{\textcolor{blue}{\underline{Combined Cycle Power Plant}}} traz medições horárias médias de uma usina termelétrica: temperatura ambiente (\texttt{AT}), vácuo de exaustão (\texttt{V}), pressão ambiente (\texttt{AP}), umidade relativa (\texttt{RH}) e energia elétrica gerada (\texttt{PE}). Trate cada linha como uma observação do vetor aleatório $(\texttt{AT},\texttt{V},\texttt{AP},\texttt{RH},\texttt{PE})$.
+    \begin{enumerate}
+        \item[(a)] Calcule as médias, a matriz de covariância e a matriz de correlação. Por que é mais fácil interpretar a segunda?
+        \item[(b)] Faça o gráfico de dispersão de \texttt{AT} e \texttt{PE}. Calcule a reta da Questão \ref{v:regressao} e verifique numericamente que o erro quadrático médio é $\operatorname{Var}(Y)(1-\rho_{X,Y}^2)$.
+        \item[(c)] Divida \texttt{AT} em $10$ faixas com a mesma quantidade de dados e calcule a média e a variância de \texttt{PE} em cada faixa. Verifique numericamente as leis da esperança total e da variância total.
+        \item[(d)] Use a média de \texttt{PE} em cada faixa como previsor. Compare o erro com o da reta e relacione com a Questão \ref{v:melhor_previsor}.
+    \end{enumerate}
+
+    \item\label{v:manutencao} \textbf{(Computacional)} O banco \href{https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset}{\textcolor{blue}{\underline{AI4I 2020 Predictive Maintenance}}} contém dados sintéticos de operação de uma máquina, com variáveis como \texttt{Torque}, \texttt{Rotational speed}, \texttt{Tool wear} e \texttt{Machine failure}, que vale $1$ se houve falha e $0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Estime $\mathbb{P}(\text{falha})$ e a distribuição conjunta de \texttt{Type} e \texttt{Machine failure}. Obtenha as marginais e as probabilidades condicionais de falha para cada valor de \texttt{Type}.
+        \item[(b)] Estime a média e a variância de \texttt{Torque} dado que houve falha e dado que não houve. O que essas diferenças sugerem?
+        \item[(c)] Calcule a correlação entre \texttt{Torque} e \texttt{Rotational speed} e faça o gráfico de dispersão, destacando as falhas com outra cor.
+        \item[(d)] Crie um alarme que dispara quando \texttt{Torque} é maior que um valor $c$. Para alguns valores de $c$, estime $\mathbb{P}(\text{falha}\mid\text{alarme})$ e $\mathbb{P}(\text{alarme}\mid\text{falha})$. Qual $c$ você escolheria? Justifique.
+    \end{enumerate}
+
+\fimexercicios
 \chapter{Modelos Clássicos de Probabilidade}
