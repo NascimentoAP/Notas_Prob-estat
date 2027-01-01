@@ -1,0 +1,625 @@
+\chapter{Vetores Aleatórios}
+
+Em diversos cenários, o interesse do pesquisador é estudar duas variáveis ou mais conjuntamente, porém, em termos de teoria estudamos estes fenômenos via \textit{Vetores aleatórios} que são em geral denotados por $\textbf{X} = (X_1,X_2,\dots,X_n)$. Neste capítulo, fazemos um estudo para um par $(X,Y)$, mas a maioria dos resultados é generalizável para $\textbf{X}$ com $n$ variáveis. Começamos com um exemplo da importância deste estudo. 
+
+\begin{exemplo}
+Considere uma sorveteria localizada à beira da praia. Ao final de cada dia, o proprietário registra duas informações: a temperatura máxima atingida no dia, que denotamos por $X$ (em $^\circ$C), e a quantidade de sorvetes vendidos, que denotamos por $Y$. Antes do dia começar, nenhum desses valores é conhecido, de modo que ambos são variáveis aleatórias definidas sobre o mesmo experimento: observar o dia seguinte.
+
+É natural esperar que essas variáveis não se comportem de forma independente. Em dias mais quentes, as vendas tendem a ser maiores, enquanto em dias frios ou chuvosos tendem a ser menores. No entanto, essa relação não é determinística: um dia de $35^\circ$C pode registrar poucas vendas se, por exemplo, chover durante a tarde.
+
+Suponha que possamos estudar as variáveis $X$ e $Y$ separadamente. O estudo de $X$ revela o comportamento do clima da cidade, e o estudo de $Y$ revela o volume típico de vendas. Contudo, nenhuma dessas análises isoladas permite responder a perguntas como:
+\begin{itemize}
+    \item Dado que a previsão para amanhã é de $32^\circ$C, qual a quantidade esperada de sorvetes vendidos?
+    \item Qual a probabilidade de que a temperatura ultrapasse $30^\circ$C \textbf{e} sejam vendidos mais de $200$ sorvetes, isto é, quanto vale $\mathbb P(X > 30,\, Y > 200)$?
+\end{itemize}
+
+Para respondê-las, é necessário conhecer o comportamento conjunto do par $(X,Y)$. O comportamento individual de cada variável não descreve a relação entre elas, e é justamente essa relação que interessa ao proprietário.
+
+Além disso, poderíamos enriquecer o modelo incluindo outras variáveis observadas no mesmo dia, como $X_3$, o número de pessoas na praia, e $X_4$, uma variável indicadora de fim de semana. Nesse caso, passaríamos a estudar o vetor aleatório $\textbf{X} = (X_1, X_2, X_3, X_4)$, com $X_1 = X$ e $X_2 = Y$.
+\end{exemplo}
+
+A partir desta introdução definimos o conceito de distribuição de um vetor aleatório. 
+
+\begin{defin}[Vetor aleatório]
+    Seja $\Omega$ o espaço amostral de um experimento aleatório, com probabilidade $\mathbb P$. Dizemos que $\textbf{X} = (X_1, \dots, X_n)$ é um \textit{vetor aleatório} se cada componente $X_i$, $i = 1, \dots, n$, for uma variável aleatória definida em $\Omega$. Assim, $\textbf{X}$ associa a cada $\omega \in \Omega$ o ponto $\textbf{X}(\omega) = (X_1(\omega), \dots, X_n(\omega)) \in \mathbb{R}^n$.
+\end{defin}
+
+\begin{defin}[Distribuição conjunta]
+    A \textit{distribuição conjunta} de $\textbf{X}$ é a regra que atribui a cada região $A \subset \mathbb{R}^n$ a probabilidade $\mathbb P(\textbf{X} \in A) = \mathbb P(\{\omega \in \Omega : \textbf{X}(\omega) \in A\})$.
+\end{defin}
+
+\begin{defin}[Função de distribuição conjunta]
+    A \textit{função de distribuição conjunta} de $\textbf{X}$ é a função $F_{\textbf{X}} : \mathbb{R}^n \to [0,1]$ dada por
+    \begin{equation*}
+        F_{\textbf{X}}(x_1, \dots, x_n) = \mathbb P(X_1 \leq x_1, \dots, X_n \leq x_n), \quad (x_1, \dots, x_n) \in \mathbb{R}^n.
+    \end{equation*}
+\end{defin}
+
+\begin{exemplo}[Discreto $\times$ Contínuo]
+    
+Para um par $(X,Y)$, temos $F_{X,Y}(x,y) = \mathbb{P}(X \leq x, Y \leq y)$, que é a probabilidade de o ponto $(X,Y)$ cair na região à esquerda e abaixo de $(x,y)$ no plano. Assim como no caso unidimensional, $F_{X,Y}$ determina completamente a distribuição conjunta do par. A seguir, mostramos como construir essas distribuições nos casos discreto e contínuo.
+\begin{enumerate}
+    \item[(a)] \textbf{Caso discreto.} Uma moeda honesta é lançada três vezes. Seja $X$ o número de caras obtidas e $Y$ a variável que vale $1$ se o primeiro lançamento resulta em cara e $0$ caso contrário. Denotando cara por $C$ e coroa por $K$, o espaço amostral é 
+    $$\Omega = \{CCC, CCK, CKC, CKK, KCC, KCK, KKC, KKK\}$$, 
+    com $\mathbb{P}(\{\omega\}) = 1/8$ para todo $\omega \in \Omega$. O primeiro passo é determinar o valor de $(X,Y)$ em cada resultado:
+\begin{center}
+    \begin{tabular}{c|cccccccc}
+        $\omega$ & $CCC$ & $CCK$ & $CKC$ & $CKK$ & $KCC$ & $KCK$ & $KKC$ & $KKK$ \\ \hline
+        $X(\omega)$ & $3$ & $2$ & $2$ & $1$ & $2$ & $1$ & $1$ & $0$ \\
+        $Y(\omega)$ & $1$ & $1$ & $1$ & $1$ & $0$ & $0$ & $0$ & $0$
+    \end{tabular}
+\end{center}
+Em seguida, para cada par $(x,y)$, identificamos o evento $\{X = x, Y = y\}$ e somamos as probabilidades dos resultados que o compõem, obtendo $p(x,y) = \mathbb{P}(X = x, Y = y)$:
+\begin{equation*}
+    \begin{aligned}
+        p(0,0) &= \mathbb{P}(\{KKK\}) = 1/8, & p(0,1) &= \mathbb{P}(\emptyset) = 0, \\
+        p(1,0) &= \mathbb{P}(\{KCK, KKC\}) = 2/8, & p(1,1) &= \mathbb{P}(\{CKK\}) = 1/8, \\
+        p(2,0) &= \mathbb{P}(\{KCC\}) = 1/8, & p(2,1) &= \mathbb{P}(\{CCK, CKC\}) = 2/8, \\
+        p(3,0) &= \mathbb{P}(\emptyset) = 0, & p(3,1) &= \mathbb{P}(\{CCC\}) = 1/8.
+    \end{aligned}
+\end{equation*}
+Note que $p(3,0) = 0$, pois obter três caras exige cara no primeiro lançamento, e $p(0,1) = 0$, pois cara no primeiro lançamento implica ao menos uma cara. Além disso, $\sum_{x}\sum_{y} p(x,y) = 1$, como esperado. Organizando esses valores, obtemos
+\begin{center}
+    \begin{tabular}{c|cccc}
+        $y \backslash x$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+        $0$ & $1/8$ & $2/8$ & $1/8$ & $0$ \\
+        $1$ & $0$ & $1/8$ & $2/8$ & $1/8$
+    \end{tabular}
+\end{center}
+A partir da tabela, calcula-se qualquer probabilidade envolvendo o par. Por exemplo, $F_{X,Y}(1,0) = \mathbb{P}(X \leq 1, Y \leq 0) = p(0,0) + p(1,0) = 3/8$ e $\mathbb{P}(X \geq 2, Y = 1) = p(2,1) + p(3,1) = 3/8$.
+
+\item[(b)] \textbf{Caso contínuo.} Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = x + y$ para $0 \leq x, y \leq 1$ e $f(x,y) = 0$ caso contrário. Note que $f \geq 0$ e $\int_0^1 \int_0^1 (x + y)\,dy\,dx = 1$. Para $0 \leq x, y \leq 1$, temos $F_{X,Y}(x,y) = \int_0^x \int_0^y (s + t)\,dt\,ds = \int_0^x (sy + y^2/2)\,ds = xy(x + y)/2$. Considerando as demais regiões do plano, obtemos
+        \begin{equation*}
+            F_{X,Y}(x,y) = \begin{cases} 0, & x < 0 \text{ ou } y < 0, \\ xy(x + y)/2, & 0 \leq x, y \leq 1, \\ x(x + 1)/2, & 0 \leq x \leq 1,\ y > 1, \\ y(y + 1)/2, & x > 1,\ 0 \leq y \leq 1, \\ 1, & x > 1,\ y > 1. \end{cases}
+        \end{equation*}
+        A densidade também permite calcular probabilidades de regiões mais gerais. Por exemplo, $\mathbb{P}(X + Y \leq 1) = \int_0^1 \int_0^{1-x} (x + y)\,dy\,dx = \frac{1}{2}\int_0^1 (1 - x^2)\,dx = 1/3$.
+\end{enumerate}
+\end{exemplo}
+
+A distribuição conjunta descreve o comportamento de $X$ e $Y$ simultaneamente. Porém, quando há a necessidade de estudar apenas uma das variáveis, sem levar em conta o valor da outra, essa informação já está contida na distribuição conjunta e recebe o nome de distribuição marginal. Na tabela do caso discreto, por exemplo, o evento $\{X=1\}$ ocorre com $Y=0$ ou com $Y=1$, de modo que basta somar a coluna correspondente:
+$$
+\mathbb{P}(X=1) = p(1,0) + p(1,1) = \frac{2}{8} + \frac{1}{8} = \frac{3}{8}.
+$$
+Repetindo a soma para cada coluna, obtemos a distribuição de $X$, e somando cada linha, a de $Y$. Como esses totais costumam ser escritos nas margens da tabela, essas distribuições são chamadas de marginais. No caso contínuo, a ideia é a mesma, com integrais no lugar das somas.
+
+\begin{defin}[Distribuição marginal]\label{def_marginal}
+Seja $(X,Y)$ um par de variáveis aleatórias.
+\begin{enumerate}
+    \item[(a)] Se $(X,Y)$ é discreto, com função de probabilidade conjunta $p(x,y)$, as funções de probabilidade marginais de $X$ e $Y$ são
+$$
+p_X(x) = \sum_y p(x,y), \qquad p_Y(y) = \sum_x p(x,y).
+$$
+    \item[(b)] Se $(X,Y)$ é contínuo, com densidade conjunta $f(x,y)$, as densidades marginais de $X$ e $Y$ são
+$$
+f_X(x) = \int_{-\infty}^{\infty} f(x,y)\,dy, \qquad f_Y(y) = \int_{-\infty}^{\infty} f(x,y)\,dx.
+$$
+\end{enumerate}
+\end{defin}
+
+Em ambos os casos, para obter a marginal de uma variável, somamos ou integramos em relação à outra.
+
+\begin{exemplo}\label{exemplo_marginal}
+Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = 6xy^2$ para $0 \leq x,y \leq 1$ e $f(x,y) = 0$ caso contrário. Para obter a marginal de $X$, fixamos $x \in [0,1]$ e integramos em $y$:
+$$
+f_X(x) = \int_0^1 6xy^2\,dy = 6x \left[\frac{y^3}{3}\right]_0^1 = 2x.
+$$
+Para a marginal de $Y$, fixamos $y \in [0,1]$ e integramos em $x$:
+$$
+f_Y(y) = \int_0^1 6xy^2\,dx = 6y^2 \left[\frac{x^2}{2}\right]_0^1 = 3y^2.
+$$
+Fora do intervalo $[0,1]$, ambas as marginais são nulas. Note que cada uma é, de fato, uma densidade, pois
+$$
+\int_0^1 2x\,dx = 1 \qquad \text{e} \qquad \int_0^1 3y^2\,dy = 1.
+$$
+Com a marginal, calculamos probabilidades que envolvem apenas uma das variáveis. Por exemplo,
+$$
+\mathbb{P}\left(X \leq \tfrac{1}{2}\right) = \int_0^{1/2} 2x\,dx = \frac{1}{4}.
+$$
+\end{exemplo}
+
+Em geral, quando estudamos duas variáveis conjuntamente, estamos interessados em obter também o quanto uma depende da outra, ou até mesmo se são independentes. É com essa ideia que estudamos a distribuição condicional e suas medidas centrais e de dispersão. 
+
+\begin{defin}[Distribuição condicional -- caso discreto]
+    Sejam $X$ e $Y$ variáveis aleatórias discretas com função de probabilidade conjunta $p(x,y)$ e seja $p_Y(y) = \sum_x p(x,y)$ a função de probabilidade marginal de $Y$. Para cada $y$ tal que $p_Y(y) > 0$, a \textit{função de probabilidade condicional} de $X$ dado $Y = y$ é definida por
+    \begin{equation*}
+        p_{X|Y}(x|y) = \mathbb{P}(X = x \mid Y = y) = \frac{\mathbb{P}(X = x, Y = y)}{\mathbb{P}(Y = y)}.
+    \end{equation*}
+\end{defin}
+
+\begin{defin}[Distribuição condicional -- caso contínuo]
+    Sejam $X$ e $Y$ variáveis aleatórias contínuas com densidade conjunta $f(x,y)$ e seja $f_Y(y) = \int_{-\infty}^{\infty} f(x,y)\,dx$ a densidade marginal de $Y$. Para cada $y$ tal que $f_Y(y) > 0$, a \textit{densidade condicional} de $X$ dado $Y = y$ é definida por
+    \begin{equation*}
+        f_{X|Y}(x|y) = \frac{f(x,y)}{f_Y(y)}.
+    \end{equation*}
+\end{defin}
+
+Em ambos os casos, para cada $y$ fixado, a condicional é uma função de probabilidade (ou densidade) em $x$, pois é não negativa e $\sum_x p_{X|Y}(x|y) = 1$ (ou $\int_{-\infty}^{\infty} f_{X|Y}(x|y)\,dx = 1$). Assim, probabilidades condicionais são obtidas por $\mathbb{P}(X \in A \mid Y = y) = \sum_{x \in A} p_{X|Y}(x|y)$ no caso discreto e $\mathbb{P}(X \in A \mid Y = y) = \int_A f_{X|Y}(x|y)\,dx$ no caso contínuo. Analogamente, define-se a distribuição condicional de $Y$ dado $X = x$, trocando os papéis de $X$ e $Y$.
+
+    No caso contínuo, $\mathbb{P}(Y = y) = 0$ para todo $y$, de modo que a definição elementar de probabilidade condicional não se aplica diretamente. A densidade $f_{X|Y}(x|y)$ deve ser entendida como o limite de $\mathbb{P}(X \leq x \mid y < Y \leq y + h)$, derivado em $x$, quando $h \to 0$, o que justifica a analogia com o caso discreto.
+
+\section{Esperança Condicional}
+
+    A \textbf{esperança condicional} permite calcular o valor esperado de uma variável aleatória quando alguma informação adicional é conhecida. Em outras palavras, enquanto $\mathbb{E}[X]$ representa o comportamento médio de $X$ sem qualquer informação adicional, $\mathbb{E}[X\mid Y=y]$ representa o comportamento médio de $X$ quando sabemos que a variável aleatória $Y$ assumiu o valor $y$.
+
+    No caso em que $X$ e $Y$ são variáveis aleatórias discretas, com $\mathbb{P}(Y=y)>0$, definimos
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=y]=\sum_x x\,\mathbb{P}(X=x\mid Y=y).
+    \end{equation*}
+    Portanto, o cálculo é feito exatamente como no caso da esperança usual, mas substituímos a distribuição de $X$ pela distribuição condicional de $X$ dado $Y=y$.
+
+    De forma semelhante, se $X$ e $Y$ são variáveis aleatórias contínuas, a esperança condicional de $X$ dado $Y=y$ é dada por
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=y]=\int_{-\infty}^{\infty}x f_{X\mid Y}(x\mid y)\,dx,
+    \end{equation*}
+    desde que a integral exista, onde $f_{X\mid Y}(x\mid y)$ é a densidade condicional de $X$ dado $Y=y$.
+
+    É importante distinguir $\mathbb{E}[X\mid Y=y]$ de $\mathbb{E}[X\mid Y]$. A primeira é um número obtido após fixarmos o valor $Y=y$, enquanto $\mathbb{E}[X\mid Y]$ é uma variável aleatória, pois seu valor depende do valor assumido por $Y$. O Exemplo \ref{exemplo_dado_par} mostra a influência de uma variável $Y$ no lançamento de um dado.
+
+    \begin{exemplo}\label{exemplo_dado_par}
+    Lança-se um dado honesto. Seja $X$ o resultado obtido e
+    $Y=\mathbf{1}_{\{X \text{ é par}\}}$. Então
+    $\mathbb{E}[X]=\frac{1+2+\cdots+6}{6}=3{,}5$, enquanto
+    \begin{equation*}
+        \mathbb{E}[X\mid Y=1]=\frac{2+4+6}{3}=4
+        \qquad\text{e}\qquad
+        \mathbb{E}[X\mid Y=0]=\frac{1+3+5}{3}=3.
+    \end{equation*}
+    Logo $\mathbb{E}[X\mid Y]$ é a variável aleatória que vale $4$ com
+    probabilidade $1/2$ e $3$ com probabilidade $1/2$; em particular,
+    $\mathbb{E}[X\mid Y]\neq\mathbb{E}[X]$. 
+\end{exemplo}
+
+Uma maneira bem eficiente de recuperar a esperança é via Teorema~\ref{teo:lei-esp-tot}. 
+
+    \begin{teo}[Lei da esperança total]
+    \label{teo:lei-esp-tot}
+    Sejam $X$ e $Y$ variáveis aleatórias, com $\mathbb{E}|X|<\infty$.
+    Então
+    \begin{equation*}
+        \mathbb{E}[X]=\mathbb{E}\left[\mathbb{E}[X\mid Y]\right].
+    \end{equation*}
+    Se $Y$ é discreta, então
+    $\mathbb{E}[X]=\sum_y\mathbb{E}[X\mid Y=y]\,\mathbb{P}(Y=y)$, onde a soma
+    percorre os valores $y$ com $\mathbb{P}(Y=y)>0$. De forma equivalente, se
+    $A_1,\ldots,A_k$ formam uma partição do espaço amostral $\Omega$ (isto é,
+    são eventos disjuntos dois a dois com $\bigcup_{i=1}^{k}A_i=\Omega$) e
+    $\mathbb{P}(A_i)>0$ para todo $i$, então
+    $\mathbb{E}[X]=\sum_{i=1}^{k}\mathbb{E}[X\mid A_i]\,\mathbb{P}(A_i)$.
+    Se $Y$ é absolutamente contínua com densidade $f_Y$, então
+    $\mathbb{E}[X]=\int_{-\infty}^{\infty}\mathbb{E}[X\mid Y=y]\,f_Y(y)\,dy$.
+\end{teo}
+
+\begin{proof}
+    Suponha inicialmente que $Y$ seja discreta. Pela definição de esperança condicional,
+\begin{align*}
+    \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
+    &=\sum_y\mathbb{E}[X\mid Y=y]\mathbb{P}(Y=y) \\
+    &=\sum_y\sum_x x\,\mathbb{P}(X=x\mid Y=y)\mathbb{P}(Y=y) \\
+    &=\sum_x x\sum_y\mathbb{P}(X=x,Y=y)
+    =\sum_x x\,\mathbb{P}(X=x)
+    =\mathbb{E}[X].
+\end{align*}
+O caso contínuo é análogo, trocando as somas por integrais e as probabilidades por densidades.
+\end{proof}
+Retomando o Exemplo \ref{exemplo_dado_par}, temos
+    \begin{equation*}
+        \mathbb{E}\left[\mathbb{E}[X\mid Y]\right]
+        =4\cdot\tfrac{1}{2}+3\cdot\tfrac{1}{2}=3{,}5=\mathbb{E}[X],
+    \end{equation*}
+    como afirma a Lei da Esperança Total.
+
+\begin{exemplo}[Erro de um classificador de spam]
+    Em um problema de \emph{classificação}, observamos características $X$
+    de um objeto e queremos prever seu rótulo $Y$. Um \emph{classificador}
+    é uma função $h:\mathcal{X}\to\{0,1\}$ que, a partir de $X$, produz um
+    palpite $h(X)$ para $Y$. Ele acerta quando $h(X)=Y$ e erra quando
+    $h(X)\neq Y$.
+
+    Considere e-mails, com $Y=1$ se o e-mail é spam e $Y=0$ caso contrário.
+    Seja $X=\mathbf{1}_{\{\text{o e-mail contém a palavra ``grátis''}\}}$ e
+    considere o classificador $h(X)=X$, isto é, declara-se spam todo e-mail
+    que contém ``grátis''. Suponha que
+    \begin{equation*}
+        \mathbb{P}(Y=1)=0{,}3,\qquad
+        \mathbb{P}(X=0\mid Y=1)=0{,}10,\qquad
+        \mathbb{P}(X=1\mid Y=0)=0{,}02.
+    \end{equation*}
+
+    Seja $L=\mathbf{1}_{\{h(X)\neq Y\}}$ a perda 0-1. Então
+    $\mathbb{E}[L]=\mathbb{P}(h(X)\neq Y)$ é a \emph{taxa de erro} do
+    classificador. Dentro de cada classe,
+    \begin{align*}
+        \mathbb{E}[L\mid Y=1]&=\mathbb{P}(X=0\mid Y=1)=0{,}10
+            &&\text{(falso negativo)},\\
+        \mathbb{E}[L\mid Y=0]&=\mathbb{P}(X=1\mid Y=0)=0{,}02
+            &&\text{(falso positivo)}.
+    \end{align*}
+    Como $\{Y=1\}$ e $\{Y=0\}$ formam uma partição de $\Omega$, a Lei da
+    Esperança Total fornece
+    \begin{equation*}
+        \mathbb{E}[L]
+        =\mathbb{E}[L\mid Y=1]\,\mathbb{P}(Y=1)+\mathbb{E}[L\mid Y=0]\,\mathbb{P}(Y=0)
+        =0{,}10\cdot 0{,}3+0{,}02\cdot 0{,}7=0{,}044.
+    \end{equation*}
+    Assim, o classificador erra $4{,}4\%$ dos e-mails. Note, porém, que ele
+    deixa passar $10\%$ dos spams: o erro global é uma média ponderada dos
+    erros por classe e pode esconder um desempenho ruim na classe menos
+    frequente. Além disso, se a proporção de spam passar a ser $0{,}6$ e os
+    erros por classe se mantiverem, o novo erro será
+    $0{,}10\cdot 0{,}6+0{,}02\cdot 0{,}4=0{,}068$.
+\end{exemplo}
+
+\section{Variância Condicional}
+
+A esperança condicional $\mathbb{E}[X \mid Y=y]$ fornece a média de $X$ quando sabemos que $Y=y$. A variância condicional mede o quanto $X$ ainda varia em torno dessa média:
+$$
+\operatorname{Var}(X \mid Y=y) = \mathbb{E}\big[(X - \mathbb{E}[X \mid Y=y])^2 \mid Y=y\big].
+$$
+Ela é, portanto, a variância usual, mas calculada apenas nos casos em que $Y=y$. Desenvolvendo o quadrado, obtemos uma forma mais prática para as contas:
+$$
+\operatorname{Var}(X \mid Y=y) = \mathbb{E}[X^2 \mid Y=y] - \left(\mathbb{E}[X \mid Y=y]\right)^2.
+$$
+Para cada $y$ fixo, $\operatorname{Var}(X \mid Y=y)$ é um número. Como o valor de $Y$ é aleatório, $\operatorname{Var}(X \mid Y)$ é uma variável aleatória, função de $Y$. Se $\operatorname{Var}(X \mid Y=y)=0$, então saber que $Y=y$ determina o valor de $X$, com probabilidade $1$.
+
+\begin{exemplo}\label{exemplo_condicional}
+Voltamos a apresentar exemplos para casos discretos e contínuos de variância condicional.
+\begin{enumerate}
+    \item[(a)] \textbf{Caso discreto.} Em uma turma com 4 alunos, escolhemos um aluno ao acaso, todos com a mesma chance. Seja $X$ o número de listas de exercícios que ele entregou, e seja $Y=1$ se ele foi aprovado e $Y=0$ caso contrário:
+\begin{center}
+    \begin{tabular}{c|c|c}
+        Aluno & $X$ & $Y$ \\ \hline
+        1 & 3 & 1 \\
+        2 & 2 & 1 \\
+        3 & 2 & 1 \\
+        4 & 1 & 0
+    \end{tabular}
+\end{center}
+Entre os aprovados, temos
+$$
+\mathbb{E}[X \mid Y=1] = \frac{3+2+2}{3} = \frac{7}{3},
+\qquad
+\operatorname{Var}(X \mid Y=1) = \frac{3^2+2^2+2^2}{3} - \left(\frac{7}{3}\right)^2 = \frac{2}{9}.
+$$
+O único aluno não aprovado entregou $1$ lista. Logo, $\mathbb{E}[X \mid Y=0] = 1$ e
+$$
+\operatorname{Var}(X \mid Y=0) = 1^2 - 1^2 = 0.
+$$
+Ou seja, nesta turma, saber que o aluno não foi aprovado determina quantas listas ele entregou, enquanto saber que ele foi aprovado ainda deixa alguma incerteza.
+
+    \item[(b)] \textbf{Caso contínuo.} Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y) = 2$ para $0 \leq x \leq y \leq 1$ e $f(x,y) = 0$ caso contrário. Para $0 < y \leq 1$, a densidade marginal de $Y$ é $f_Y(y) = \int_0^y 2\,dx = 2y$. Logo, a densidade condicional de $X$ dado $Y=y$ é
+$$
+f_{X \mid Y}(x \mid y) = \frac{f(x,y)}{f_Y(y)} = \frac{2}{2y} = \frac{1}{y}, \qquad 0 \leq x \leq y,
+$$
+isto é, dado $Y=y$, $X$ é uniforme em $[0,y]$. Assim,
+$$
+\mathbb{E}[X \mid Y=y] = \int_0^y \frac{x}{y}\,dx = \frac{y}{2},
+\qquad
+\mathbb{E}[X^2 \mid Y=y] = \int_0^y \frac{x^2}{y}\,dx = \frac{y^2}{3},
+$$
+e, portanto,
+$$
+\operatorname{Var}(X \mid Y=y) = \frac{y^2}{3} - \left(\frac{y}{2}\right)^2 = \frac{y^2}{12}.
+$$
+Quanto maior o valor de $y$, maior o intervalo em que $X$ pode estar e, por isso, maior a variância condicional.
+\end{enumerate}
+\end{exemplo}
+
+\section{Correlação entre Variáveis}
+
+A correlação é uma medida utilizada para quantificar a intensidade e a direção da relação linear entre duas variáveis aleatórias. Antes de defini-la formalmente, é conveniente introduzir a \textbf{covariância}. Sejam $X$ e $Y$ duas variáveis aleatórias com variâncias finitas. A covariância entre $X$ e $Y$ é definida por
+\begin{equation}
+\label{correlacao}
+    \operatorname{Cov}(X,Y)=\mathbb{E}\left[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])\right].
+\end{equation}
+
+Equivalentemente, podemos escrever a equação~\ref{correlacao} como 
+
+$$\operatorname{Cov}(X,Y)=\mathbb{E}[XY]-\mathbb{E}[X]\mathbb{E}[Y]\quad \footnote{Essa expressão deriva do desenvolvimento dos produtos dentro da definição e utilização de propriedades de esperança. }$$ 
+
+    Intuitivamente, a covariância indica como $X$ e $Y$ tendem a variar conjuntamente. Quando $\operatorname{Cov}(X,Y)>0$, valores de $X$ acima de sua média tendem a estar associados a valores de $Y$ também acima de sua média. Quando $\operatorname{Cov}(X,Y)<0$, ocorre o comportamento oposto: valores elevados de uma variável tendem a estar associados a valores menores da outra.
+
+Entretanto, a magnitude da covariância depende das unidades de medida de $X$ e $Y$, dificultando a comparação entre diferentes pares de variáveis. Para eliminar essa dependência de escala, utilizamos o \textbf{coeficiente de correlação de Pearson}, definido, para $\operatorname{Var}(X)>0$ e $\operatorname{Var}(Y)>0$, por
+\begin{equation}
+    \rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}.
+\end{equation}
+
+O coeficiente de correlação satisfaz $-1\leq\rho_{X,Y}\leq1$. Valores de $\rho_{X,Y}$ próximos de $1$ indicam uma forte associação linear positiva, enquanto valores próximos de $-1$ indicam uma forte associação linear negativa. Por outro lado, valores próximos de zero indicam ausência, ou baixa intensidade, de uma relação \textbf{linear} entre as variáveis.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.8\textwidth]{figuras/correlacao.png}
+    \caption{Representação gráfica de diferentes padrões de correlação entre duas variáveis aleatórias $X$ e $Y$: correlação positiva, correlação negativa e ausência de correlação linear.}
+    \label{fig:correlacao}
+\end{figure}
+
+É importante destacar que $\rho_{X,Y}=0$ não significa, em geral, que $X$ e $Y$ sejam independentes. Variáveis podem possuir uma forte relação não linear e, ainda assim, apresentar correlação igual a zero. Por outro lado, se $X$ e $Y$ são independentes e possuem segundos momentos finitos, então $\operatorname{Cov}(X,Y)=0$ e, consequentemente, $\rho_{X,Y}=0$, desde que ambas possuam variâncias positivas. Portanto, a correlação deve ser interpretada especificamente como uma medida de \textbf{associação linear}, e não como uma medida geral de dependência entre variáveis aleatórias.
+
+\begin{exemplo}
+\label{rede_exemplo}
+Considere uma rede de amizades com 4 pessoas, em que as amizades são
+$$
+1 - 2, \qquad 1 - 3, \qquad 2 - 3, \qquad 1 - 4.
+$$
+Escolhemos uma pessoa ao acaso, todas com a mesma chance, e observamos duas variáveis aleatórias: $X$, o número de amigos da pessoa (seu grau), e $Y$, o número de triângulos de que ela participa, isto é, trios de pessoas que são todas amigas entre si. O único triângulo da rede é formado por $1$, $2$ e $3$. Assim:
+\begin{center}
+\begin{tabular}{c|c|c|c}
+Pessoa & $X$ & $Y$ & $XY$ \\ \hline
+1 & 3 & 1 & 3 \\
+2 & 2 & 1 & 2 \\
+3 & 2 & 1 & 2 \\
+4 & 1 & 0 & 0
+\end{tabular}
+\end{center}
+Como cada pessoa tem a mesma chance de ser escolhida, os valores esperados são as médias das colunas:
+$$
+\mathbb E[X] = \frac{3+2+2+1}{4} = 2, \qquad
+\mathbb E[Y] = \frac{1+1+1+0}{4} = \frac{3}{4}, \qquad
+\mathbb E[XY] = \frac{3+2+2+0}{4} = \frac{7}{4}.
+$$
+Portanto,
+$$
+\operatorname{Cov}(X,Y) = \mathbb E[XY] - \mathbb E[X]\,\mathbb E[Y] = \frac{7}{4} - 2 \cdot \frac{3}{4} = \frac{1}{4}.
+$$
+A covariância é positiva: nesta rede, pessoas com mais amigos tendem a participar de mais triângulos.
+\end{exemplo}
+O Exemplo \ref{rede_exemplo} é uma aplicação simples na área de redes complexas, que estuda as relações entre os elementos de um mesmo sistema. O Exemplo \ref{exemplo_ML} faz referência a uma aplicação na área de aprendizado de máquina. 
+
+\begin{exemplo}\label{exemplo_ML}
+Em aprendizado de máquina, um problema comum é prever uma variável a partir de outra. Suponha que queremos prever a nota de um aluno a partir de suas horas de estudo, usando os dados de 4 alunos. Escolhemos um aluno ao acaso, todos com a mesma chance, e chamamos de $X$ suas horas de estudo e de $Y$ sua nota:
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Aluno & $X$ & $Y$ & $XY$ & $X^2$ \\ \hline
+1 & 1 & 4 & 4 & 1 \\
+2 & 2 & 5 & 10 & 4 \\
+3 & 3 & 7 & 21 & 9 \\
+4 & 4 & 8 & 32 & 16
+\end{tabular}
+\end{center}
+Calculando as médias das colunas, temos
+$$
+\mathbb E[X] = 2{,}5, \qquad \mathbb E[Y] = 6, \qquad \mathbb E[XY] = 16{,}75, \qquad \mathbb E[X^2] = 7{,}5.
+$$
+Logo,
+$$
+\operatorname{Cov}(X,Y) = \mathbb E[XY] - \mathbb E[X]\, \mathbb E[Y] = 16{,}75 - 2{,}5 \cdot 6 = 1{,}75.
+$$
+A covariância é positiva: nestes dados, quem estuda mais tende a tirar notas maiores. Além disso, ela permite construir a previsão. Na regressão linear, a reta $\hat{y} = a + bx$ que melhor se ajusta aos dados, no sentido de mínimos quadrados, tem
+$$
+b = \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)} = \frac{1{,}75}{7{,}5 - 2{,}5^2} = \frac{1{,}75}{1{,}25} = 1{,}4,
+\qquad
+a = \mathbb E[Y] - b\, \mathbb E[X] = 6 - 1{,}4 \cdot 2{,}5 = 2{,}5.
+$$
+Assim, para um aluno que estuda $5$ horas, o modelo prevê a nota $\hat{y} = 2{,}5 + 1{,}4 \cdot 5 = 9{,}5$.
+\end{exemplo}
+\section{Algumas Expressões Muito Úteis}
+
+Nesta seção, usamos as ferramentas que já apresentamos para obter algumas identidades muito úteis em probabilidade. Várias delas seguem a mesma ideia: para calcular uma quantidade que envolve $X$, primeiro condicionamos em $Y$ e depois tomamos a média sobre os valores de $Y$.
+
+\begin{prop}\label{prop_identidades}
+Sejam $X$ e $Y$ variáveis aleatórias com variância finita. Então:
+\begin{enumerate}
+    \item[(a)] $\mathbb{E}[XY] = \mathbb{E}\big[Y\,\mathbb{E}[X \mid Y]\big]$;
+    \item[(b)] $\operatorname{Var}(X) = \mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] + \operatorname{Var}\big(\mathbb{E}[X \mid Y]\big)$ \quad (lei da variância total);
+    \item[(c)] $\operatorname{Cov}(X,Y) = \operatorname{Cov}\big(\mathbb{E}[X \mid Y],\, Y\big)$;
+    \item[(d)] $\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\begin{enumerate}
+    
+    \item[(a)] Dado $Y=y$, o fator $Y$ é a constante $y$ e sai da esperança: $\mathbb{E}[XY \mid Y] = Y\,\mathbb{E}[X \mid Y]$. Basta aplicar a lei da esperança total (LET) à variável $XY$.
+    \item[(b)] Aplicando LET a $X^2$ e a $X$, obtemos
+$$
+\mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] = \mathbb{E}[X^2] - \mathbb{E}\big[(\mathbb{E}[X \mid Y])^2\big],
+$$
+$$
+\operatorname{Var}\big(\mathbb{E}[X \mid Y]\big) = \mathbb{E}\big[(\mathbb{E}[X \mid Y])^2\big] - (\mathbb{E}[X])^2.
+$$
+Somando as duas igualdades, resta $\mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \operatorname{Var}(X)$.
+    \item[(c)] Por LET e (a),
+$$
+\operatorname{Cov}\big(\mathbb{E}[X \mid Y], Y\big)
+= \mathbb{E}\big[Y\,\mathbb{E}[X \mid Y]\big] - \mathbb{E}\big[\mathbb{E}[X \mid Y]\big]\,\mathbb{E}[Y]
+= \mathbb{E}[XY] - \mathbb{E}[X]\,\mathbb{E}[Y]
+= \operatorname{Cov}(X,Y).
+$$
+    \item[(d)] Pela bilinearidade e pela simetria da covariância,
+$$
+\operatorname{Var}(X+Y) = \operatorname{Cov}(X+Y, X+Y) = \operatorname{Var}(X) + 2\operatorname{Cov}(X,Y) + \operatorname{Var}(Y). \qedhere
+$$
+\end{enumerate}
+\end{proof}
+
+Na identidade (b), as duas parcelas são não negativas. Logo, $\mathbb{E}\big[\operatorname{Var}(X \mid Y)\big] \leq \operatorname{Var}(X)$, isto é, em média, conhecer $Y$ não aumenta a variância de $X$. Já em (d), se $X$ e $Y$ são independentes, então $\operatorname{Cov}(X,Y)=0$ e a variância da soma é a soma das variâncias.
+    
+\exercicios
+
+    % ---------- Conjunta, marginal e condicional ----------
+    \item\label{v:maquinas} Seja $X$ o número de falhas diárias da máquina 1 e $Y$ o número de falhas diárias da máquina 2, com distribuição conjunta $p(x,y)$ dada por
+    \begin{center}
+        \begin{tabular}{c|ccc}
+            $y \backslash x$ & $0$ & $1$ & $2$ \\ \hline
+            $0$ & $0{,}3$ & $0{,}2$ & $0{,}1$ \\
+            $1$ & $0{,}1$ & $0{,}1$ & $0{,}2$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Determine as distribuições marginais de $X$ e $Y$.
+        \item[(b)] Calcule $\mathbb{P}(X+Y\geq 2)$ e $\mathbb{P}(X=2\mid Y=1)$.
+        \item[(c)] Calcule $\mathbb{E}[X\mid Y=0]$ e $\mathbb{E}[X\mid Y=1]$ e verifique a lei da esperança total.
+        \item[(d)] Calcule $\operatorname{Cov}(X,Y)$ e interprete o sinal no contexto do problema.
+    \end{enumerate}
+
+    \item\label{v:densidade} Vamos acrescentar uma variável à Questão \ref{q:densidade} do capítulo de Variáveis Aleatórias. Seja $(X,Y)$ um vetor aleatório com densidade conjunta
+    \begin{equation*}
+        f(x,y)=\begin{cases}
+            c\,x(2-x)\,y, & \text{se } 0\leq x\leq 2 \text{ e } 0\leq y\leq 1,\\
+            0, & \text{caso contrário}.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine o valor de $c$.
+        \item[(b)] Calcule as densidades marginais e verifique que a de $X$ é a mesma da Questão \ref{q:densidade}.
+        \item[(c)] Dizemos que $X$ e $Y$ são \textit{independentes} se $f(x,y)=f_X(x)f_Y(y)$ para todos $x,y$. Isso ocorre neste caso?
+        \item[(d)] Calcule $\mathbb{P}\left(X\leq\frac{1}{2},\,Y\leq\frac{1}{2}\right)$.
+    \end{enumerate}
+
+    \item\label{v:acumulada} Seja $F(x,y)=\mathbb{P}(X\leq x,\,Y\leq y)$ a função de distribuição conjunta de um vetor aleatório contínuo $(X,Y)$.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para $a<b$ e $c<d$,
+        \begin{equation*}
+            \mathbb{P}(a<X\leq b,\,c<Y\leq d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).
+        \end{equation*}
+        \textit{Sugestão:} faça um desenho das regiões no plano.
+        \item[(b)] Suponha que $F(x,y)=\dfrac{x^3y^2}{8}$ para $0\leq x\leq 2$ e $0\leq y\leq 1$. Calcule $$\mathbb{P}\left(1<X\leq\frac{3}{2},\,\frac{1}{2}<Y\leq 1\right)$$ usando apenas $F$.
+        \item[(c)] No item (b), a densidade conjunta é $f(x,y)=\dfrac{\partial^2F}{\partial x\,\partial y}(x,y)$ para $0<x<2$ e $0<y<1$, e é nula fora dessa região. Determine $f$ e as densidades marginais.
+    \end{enumerate}
+
+    \item\label{v:triangulo} Em um processo de corte, uma peça tem comprimento $Y$ e, dela, aproveita-se um pedaço de comprimento $X\leq Y$, ambos em metros. Suponha que $(X,Y)$ tenha densidade conjunta $f(x,y)=8xy$ para $0\leq x\leq y\leq 1$ e $f(x,y)=0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Esboce a região em que $f>0$ e determine $f_Y(y)$ e $f_{X\mid Y}(x\mid y)$.
+        \item[(b)] Calcule $\mathbb{E}[X\mid Y=y]$ e $\operatorname{Var}(X\mid Y=y)$.
+        \item[(c)] Calcule $\mathbb{E}[X]$ usando a lei da esperança total.
+        \item[(d)] Calcule $\operatorname{Var}(X)$ usando a lei da variância total. Qual parte da variância de $X$ é explicada por $Y$?
+    \end{enumerate}
+
+    \item\label{v:disco} Escolhe-se um ponto $(X,Y)$ ao acaso no círculo unitário, isto é, com densidade conjunta $f(x,y)=\frac{1}{\pi}$ se $x^2+y^2\leq 1$ e $f(x,y)=0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Determine a densidade condicional de $X$ dado $Y=y$, para $-1<y<1$.
+        \item[(b)] Calcule $\mathbb{E}[X\mid Y=y]$ e $\operatorname{Var}(X\mid Y=y)$. Como a informação sobre $Y$ afeta a incerteza sobre $X$?
+        \item[(c)] Mostre que $\operatorname{Cov}(X,Y)=0$, mas que $X$ e $Y$ não são independentes.
+    \end{enumerate}
+
+    % ---------- Combinações lineares, custos e lucro ----------
+    \item\label{v:linear} Seja $(X,Y,Z)$ um vetor aleatório com $\mathbb{E}[X]=3$, $\mathbb{E}[Y]=5$, $\mathbb{E}[Z]=2$, $\operatorname{Var}(X)=2$, $\operatorname{Var}(Y)=4$, $\operatorname{Var}(Z)=1$, $\operatorname{Cov}(X,Y)=1$, $\operatorname{Cov}(X,Z)=-1$ e $\operatorname{Cov}(Y,Z)=0$.
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{E}[2X+Y-Z]$ e $\rho_{X,Y}$.
+        \item[(b)] Prove que, para variáveis $X_1,\dots,X_n$ com variância finita e $a_1,\dots,a_n\in\mathbb{R}$,
+        \begin{equation*}
+            \operatorname{Var}\left(\sum_{i=1}^n a_iX_i\right)=\sum_{i=1}^n\sum_{j=1}^n a_ia_j\operatorname{Cov}(X_i,X_j).
+        \end{equation*}
+        \item[(c)] Calcule $\operatorname{Var}(2X+Y-Z)$. Compare com o valor que seria obtido se as covariâncias fossem ignoradas.
+        \item[(d)] A \textit{matriz de covariância} de $(X_1,\dots,X_n)$ é a matriz $\Sigma$ com entradas $\Sigma_{ij}=\operatorname{Cov}(X_i,X_j)$. Escreva $\Sigma$ para o vetor $(X,Y,Z)$ e use (b) para mostrar que toda matriz de covariância satisfaz $a^{T}\Sigma a\geq 0$ para todo $a\in\mathbb{R}^n$.
+    \end{enumerate}
+
+    \item\label{v:lucro} A confeitaria da Questão \ref{q:lucro} do capítulo de Variáveis Aleatórias passou a vender também tortas. Cada bolo custa R\$ 10,00 e é vendido por R\$ 25,00. Cada torta custa R\$ 20,00 e é vendida por R\$ 60,00. Todos os dias são produzidos $2$ bolos e $1$ torta, e o que não é vendido é descartado. As demandas diárias de bolos ($D_1$) e tortas ($D_2$) têm distribuição conjunta
+    \begin{center}
+        \begin{tabular}{c|cc}
+            $d_2 \backslash d_1$ & $1$ & $2$ \\ \hline
+            $0$ & $0{,}3$ & $0{,}2$ \\
+            $1$ & $0{,}1$ & $0{,}4$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Escreva o lucro diário $L$ em função de $D_1$ e $D_2$ e calcule $\mathbb{E}[L]$.
+        \item[(b)] Calcule $\operatorname{Cov}(D_1,D_2)$ e $\operatorname{Var}(L)$.
+        \item[(c)] Qual seria $\operatorname{Var}(L)$ se as demandas tivessem as mesmas marginais, mas fossem independentes? O que acontece com o risco do negócio quando os produtos são vendidos juntos?
+        \item[(d)] Calcule $\mathbb{E}[L\mid D_1=1]$ e $\mathbb{E}[L\mid D_1=2]$ e verifique a lei da esperança total.
+    \end{enumerate}
+
+    \item\label{v:soma_aleatoria} O número de paradas de uma linha de produção em um mês é uma variável aleatória $N$, com valores em $\{0,1,2,\dots\}$. A $i$-ésima parada custa $C_i$ reais, em que $C_1,C_2,\dots$ são independentes entre si e de $N$, todas com média $\mu$ e variância $\sigma^2$. O custo mensal é $S=\sum_{i=1}^{N}C_i$, com $S=0$ se $N=0$. Suponha que $N$ tenha variância finita.
+    \begin{enumerate}
+        \item[(a)] Mostre que $\mathbb{E}[S\mid N=n]=n\mu$ e $\operatorname{Var}(S\mid N=n)=n\sigma^2$.
+        \item[(b)] Prove que $\mathbb{E}[S]=\mu\,\mathbb{E}[N]$ e $\operatorname{Var}(S)=\sigma^2\,\mathbb{E}[N]+\mu^2\operatorname{Var}(N)$.
+        \item[(c)] Calcule a média e o desvio padrão de $S$ para $\mathbb{E}[N]=\operatorname{Var}(N)=4$, $\mu=500$ e $\sigma=100$.
+        \item[(d)] No item (c), o que mais contribui para a variância do custo: a incerteza no número de paradas ou no custo de cada uma?
+    \end{enumerate}
+
+    % ---------- Previsão ----------
+    \item\label{v:melhor_previsor} Na Questão \ref{q:quadratico} do capítulo de Variáveis Aleatórias, vimos que a média é a melhor previsão constante. Agora, queremos prever $Y$ observando outra variável $X$. Suponha que $Y$ tenha variância finita e seja $h(X)$ um previsor qualquer, com $\mathbb{E}[h(X)^2]<\infty$.
+    \begin{enumerate}
+        \item[(a)] Prove que
+        \begin{equation*}
+            \mathbb{E}\left[(Y-h(X))^2\right]=\mathbb{E}\big[\operatorname{Var}(Y\mid X)\big]+\mathbb{E}\left[\big(\mathbb{E}[Y\mid X]-h(X)\big)^2\right].
+        \end{equation*}
+        \textit{Sugestão:} aplique a Questão \ref{q:quadratico}(a) com $X$ fixado e use a lei da esperança total.
+        \item[(b)] Conclua que o melhor previsor, no sentido do erro quadrático médio, é $h(X)=\mathbb{E}[Y\mid X]$.
+        \item[(c)] Mostre que, ao trocar a melhor previsão constante por $\mathbb{E}[Y\mid X]$, o erro diminui exatamente $\operatorname{Var}\big(\mathbb{E}[Y\mid X]\big)$. Em que caso observar $X$ não ajuda em nada?
+        \item[(d)] No processo de corte da Questão \ref{v:triangulo}, qual é o melhor previsor de $X$ a partir de $Y$ e qual é o seu erro quadrático médio?
+    \end{enumerate}
+
+    \item\label{v:regressao} Sejam $X$ e $Y$ variáveis aleatórias com variâncias finitas e positivas. Considere os previsores lineares de $Y$, da forma $a+bX$.
+    \begin{enumerate}
+        \item[(a)] Prove que o erro $\mathbb{E}\left[(Y-a-bX)^2\right]$ é mínimo quando
+        \begin{equation*}
+            b=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}
+            \qquad\text{e}\qquad
+            a=\mathbb{E}[Y]-b\,\mathbb{E}[X],
+        \end{equation*}
+        que são os coeficientes usados no Exemplo \ref{exemplo_ML}.
+        \item[(b)] Mostre que o erro mínimo é $\operatorname{Var}(Y)\left(1-\rho_{X,Y}^2\right)$.
+        \item[(c)] Use (b) para provar que $-1\leq\rho_{X,Y}\leq 1$. O que se pode concluir sobre $Y$ quando $|\rho_{X,Y}|=1$?
+    \end{enumerate}
+
+    % ---------- Aplicações na engenharia ----------
+    \item\label{v:supremo} Vamos generalizar a Questão \ref{q:supremo} do capítulo de Variáveis Aleatórias e aplicá-la ao motor da Questão \ref{q:motor}. Sejam $X$ a temperatura e $Y$ a vibração do motor, com densidade conjunta $f$ nula fora de $R=[20,120]\times[0,10]$.
+    \begin{enumerate}
+        \item[(a)] Se $M=\displaystyle\sup_{(x,y)\in R}f(x,y)<\infty$, prove que, para $a<b$ e $c<d$,
+        \begin{equation*}
+            \mathbb{P}(a\leq X\leq b,\,c\leq Y\leq d)\leq M(b-a)(d-c).
+        \end{equation*}
+        \item[(b)] Um modelo de aprendizado de máquina aprende uma densidade $\hat{f}$, também nula fora de $R$, com $\displaystyle\sup_{(x,y)\in R}|\hat{f}(x,y)-f(x,y)|\leq\delta$. Prove que o erro na probabilidade de qualquer retângulo contido em $R$ é no máximo $\delta$ vezes a área do retângulo.
+        \item[(c)] Qual valor de $\delta$ garante erro de no máximo $0{,}001$ em qualquer retângulo contido em $R$? Compare com a Questão \ref{q:motor}(c).
+        \item[(d)] Suponha agora $n$ sensores, cada um com valores em um intervalo de comprimento $\ell>1$. Qual $\delta$ garante erro de no máximo $\varepsilon$ em qualquer região da forma $[a_1,b_1]\times\cdots\times[a_n,b_n]$? O que acontece com essa exigência quando $n$ cresce?
+    \end{enumerate}
+
+    \item\label{v:alarmes} Um equipamento é monitorado por dois sensores. Seja $Y=1$ se há defeito e $Y=0$ caso contrário, com $\mathbb{P}(Y=1)=0{,}1$. Seja $A_i=1$ se o sensor $i$ dispara o alarme e $A_i=0$ caso contrário, com
+    \begin{align*}
+        \mathbb{P}(A_1=1\mid Y=1)&=0{,}9, & \mathbb{P}(A_2=1\mid Y=1)&=0{,}8,\\
+        \mathbb{P}(A_1=1\mid Y=0)&=0{,}1, & \mathbb{P}(A_2=1\mid Y=0)&=0{,}05.
+    \end{align*}
+    Suponha que, dado o valor de $Y$, os alarmes sejam independentes, isto é,
+    \begin{equation*}
+        \mathbb{P}(A_1=i,A_2=j\mid Y=y)=\mathbb{P}(A_1=i\mid Y=y)\,\mathbb{P}(A_2=j\mid Y=y).
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{P}(Y=1\mid A_1=1)$ e $\mathbb{P}(Y=1\mid A_1=1,A_2=1)$. Vale a pena ter dois sensores?
+        \item[(b)] Calcule $\operatorname{Cov}(A_1,A_2)$ e conclua que os alarmes não são independentes, embora o sejam quando $Y$ é conhecido. Explique, em palavras, por que isso acontece.
+        \item[(c)] Prove que, em geral, se $A_1$ e $A_2$ são independentes dado $Y$, então
+        \begin{equation*}
+            \operatorname{Cov}(A_1,A_2)=\operatorname{Cov}\big(\mathbb{E}[A_1\mid Y],\,\mathbb{E}[A_2\mid Y]\big),
+        \end{equation*}
+        e verifique essa igualdade com os dados do problema.
+    \end{enumerate}
+
+    \item\label{v:rede} Considere a rede de sensores da Questão \ref{q:sensores} do capítulo de Variáveis Aleatórias, com $n\geq 3$ sensores, em que cada par se comunica com probabilidade $p$, de forma independente. Seja $K_i$ o número de sensores com os quais o sensor $i$ se comunica.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para $i\neq j$, $\operatorname{Cov}(K_i,K_j)=p(1-p)$ e $\rho_{K_i,K_j}=\dfrac{1}{n-1}$. Por que os graus de dois sensores não são independentes?
+        \item[(b)] Seja $M$ o número total de ligações da rede. Justifique que $\sum_{i=1}^nK_i=2M$ e use (a) para calcular $\operatorname{Var}(M)$. Confira o resultado escrevendo $M$ como soma de variáveis independentes.
+        \item[(c)] Seja $I_i=1$ se o sensor $i$ é isolado e $I_i=0$ caso contrário. Mostre que, para $i\neq j$,
+        \begin{equation*}
+            \operatorname{Cov}(I_i,I_j)=p(1-p)^{2n-3}.
+        \end{equation*}
+        \item[(d)] Determine a variância do número $N$ de sensores isolados.
+    \end{enumerate}
+
+    \item\label{v:sobrevivencia} Um sistema tem dois componentes com tempos de vida $T_1$ e $T_2$, em anos. Para $\lambda>0$, dizemos que $T$ tem distribuição exponencial de taxa $\lambda$ se $\mathbb{P}(T>t)=e^{-\lambda t}$ para todo $t\geq 0$, como na Questão \ref{q:sobrevivencia}(b) do capítulo de Variáveis Aleatórias.
+    \begin{enumerate}
+        \item[(a)] Suponha $T_1$ e $T_2$ independentes, exponenciais de taxas $\lambda_1$ e $\lambda_2$. Determine a função de sobrevivência do sistema em série, que falha em $\min\{T_1,T_2\}$, e do sistema em paralelo, que falha em $\max\{T_1,T_2\}$.
+        \item[(b)] Nas condições de (a), mostre que $\mathbb{P}(T_1<T_2)=\dfrac{\lambda_1}{\lambda_1+\lambda_2}$.
+        \item[(c)] Suponha agora que uma sobrecarga possa queimar os dois componentes ao mesmo tempo: $T_1=\min\{E_1,E_3\}$ e $T_2=\min\{E_2,E_3\}$, em que $E_1$, $E_2$ e $E_3$ são independentes, exponenciais de taxas $\lambda_1$, $\lambda_2$ e $\lambda_3$. Mostre que, para $s,t\geq 0$,
+        \begin{equation*}
+            \mathbb{P}(T_1>s,\,T_2>t)=e^{-\lambda_1s-\lambda_2t-\lambda_3\max\{s,t\}}.
+        \end{equation*}
+        \item[(d)] No modelo de (c), mostre que $T_1$ e $T_2$ não são independentes e que $\mathbb{P}(T_1=T_2)=\dfrac{\lambda_3}{\lambda_1+\lambda_2+\lambda_3}$. O que isso indica sobre a segurança de colocar dois componentes em paralelo?
+    \end{enumerate}
+
+    % ---------- Computacionais ----------
+    \item\label{v:usina} \textbf{(Computacional)} O banco \href{https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant}{\textcolor{blue}{\underline{Combined Cycle Power Plant}}} traz medições horárias médias de uma usina termelétrica: temperatura ambiente (\texttt{AT}), vácuo de exaustão (\texttt{V}), pressão ambiente (\texttt{AP}), umidade relativa (\texttt{RH}) e energia elétrica gerada (\texttt{PE}). Trate cada linha como uma observação do vetor aleatório $(\texttt{AT},\texttt{V},\texttt{AP},\texttt{RH},\texttt{PE})$.
+    \begin{enumerate}
+        \item[(a)] Calcule as médias, a matriz de covariância e a matriz de correlação. Por que é mais fácil interpretar a segunda?
+        \item[(b)] Faça o gráfico de dispersão de \texttt{AT} e \texttt{PE}. Calcule a reta da Questão \ref{v:regressao} e verifique numericamente que o erro quadrático médio é $\operatorname{Var}(Y)(1-\rho_{X,Y}^2)$.
+        \item[(c)] Divida \texttt{AT} em $10$ faixas com a mesma quantidade de dados e calcule a média e a variância de \texttt{PE} em cada faixa. Verifique numericamente as leis da esperança total e da variância total.
+        \item[(d)] Use a média de \texttt{PE} em cada faixa como previsor. Compare o erro com o da reta e relacione com a Questão \ref{v:melhor_previsor}.
+    \end{enumerate}
+
+    \item\label{v:manutencao} \textbf{(Computacional)} O banco \href{https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset}{\textcolor{blue}{\underline{AI4I 2020 Predictive Maintenance}}} contém dados sintéticos de operação de uma máquina, com variáveis como \texttt{Torque}, \texttt{Rotational speed}, \texttt{Tool wear} e \texttt{Machine failure}, que vale $1$ se houve falha e $0$ caso contrário.
+    \begin{enumerate}
+        \item[(a)] Estime $\mathbb{P}(\text{falha})$ e a distribuição conjunta de \texttt{Type} e \texttt{Machine failure}. Obtenha as marginais e as probabilidades condicionais de falha para cada valor de \texttt{Type}.
+        \item[(b)] Estime a média e a variância de \texttt{Torque} dado que houve falha e dado que não houve. O que essas diferenças sugerem?
+        \item[(c)] Calcule a correlação entre \texttt{Torque} e \texttt{Rotational speed} e faça o gráfico de dispersão, destacando as falhas com outra cor.
+        \item[(d)] Crie um alarme que dispara quando \texttt{Torque} é maior que um valor $c$. Para alguns valores de $c$, estime $\mathbb{P}(\text{falha}\mid\text{alarme})$ e $\mathbb{P}(\text{alarme}\mid\text{falha})$. Qual $c$ você escolheria? Justifique.
+    \end{enumerate}
+
+\fimexercicios

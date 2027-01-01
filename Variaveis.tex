@@ -1,0 +1,531 @@
+\chapter{Variáveis Aleatórias}
+
+ Este capítulo tem por objetivo construir uma das principais — senão a principal — partes da teoria das probabilidades: o conceito de variáveis aleatórias, um objeto matemático fundamental para resolver diversos problemas práticos nas áreas abordadas nestas notas. Em suma, estudar variáveis aleatórias é estudar funções que possuem propriedades muito especiais. Vejamos alguns exemplos.
+
+\begin{exemplo}
+    \begin{enumerate}
+        \item [(i)]
+    Lance uma moeda 10 vezes e observe a sequência de caras e coroas. Seria interessante ter uma função que contasse as caras, e essa é uma tarefa para uma variável aleatória. Uma sugestão é construir, para cada lançamento, a variável $X$ tal que:
+    \begin{equation}
+    \label{01}
+        X(\omega):= \begin{cases}
+            1, & \text{se cara},\\
+            0, & \text{se coroa}.
+        \end{cases}
+    \end{equation}
+    Note que substituímos ``cara'' pelo número 1 porque estamos interessados na contagem dessa face: somando os valores de $X$ nos 10 lançamentos, obtemos o número total de caras. Essa não é a única forma de modelar o problema, porém é a mais usual.
+    \item[(ii)] Escolha um ponto ao acaso no círculo unitário, $\Omega = \{(x,y): x^2 + y^2 \leq 1\}$. Neste caso, temos duas coordenadas a serem observadas, $X$ e $Y$. Note que elas não são independentes: se $X$ está próximo de $1$, por exemplo, $Y$ precisa estar próximo de $0$.
+    \item[(iii)] Uma área da engenharia com bastante aleatoriedade é a de trânsito. Podemos definir variáveis que contem os carros que passam em uma determinada esquina, quantas pessoas atravessam uma faixa de trânsito ou pessoas que utilizam um determinado transporte público etc.
+    \end{enumerate}
+\end{exemplo}
+
+    \begin{defin}[Variáveis aleatórias]
+        Uma variável aleatória é uma função $X: \Omega \rightarrow \mathbb{R}$ que associa cada elemento do espaço amostral a um único número real. 
+    \end{defin}
+    Tais variáveis são classificadas como \textit{Discretas}, \textit{Contínuas} ou \textit{Mistas}. Em suma, estamos tratando com funções que associam pontos do espaço amostral a um número. E por que acrescentar o nome ``aleatória''? Porque a cada valor (ou intervalo de valores) dessas variáveis atribui-se uma probabilidade de ela ocorrer.
+    
+    \begin{exemplo}
+    Um jogo de dado com seis faces, pode ser entendido como uma variável aleatória, considere que todas as faces possuem a mesma probabilidade de ocorrência $1/6$ então $\Omega = \{f_1,f_2,f_3,f_4,f_5,f_6\}$ são todas as faces do dado. Podemos definir uma variável $Y$ tal que $Y(f_i):=i$ com $i = 1,\dots,6$, ou seja, cada face terá um número atribuído, conforme a figura a seguir.
+
+        \begin{figure}[H]
+            \caption{Diagrama variável $Y$}		\centering\includegraphics[scale=0.4]{figuras/va_dado.png}
+	\end{figure}
+ 
+    De forma semelhante, para a variável $X$ definida em \ref{01} temos 
+
+        \begin{figure}[H]
+            \caption{Diagrama variável $X$}
+		\centering\includegraphics[scale=0.4]{figuras/va_moeda.png}
+	\end{figure}
+
+    Os dois modelos de exemplos citados são muito importantes, pois são demasiadamente citados em problemas probabilísticos e problemas de pesquisa.
+    \end{exemplo}
+
+\section{Distribuição de Probabilidade}
+
+Em linhas gerais, uma distribuição de probabilidade é uma tabela que apresenta todos os valores possíveis de uma variável aleatória juntamente com a probabilidade desses valores ocorrerem, em geral para começar a estudar bem um problema probabilístico precisamos ter bem definida a distribuição de probabilidade das variáveis em questão, por exemplo, as variáveis $X$ e $Y$ definidas anteriormente possuem as seguintes distribuições
+
+\begin{table}[H]
+        \centering
+        \begin{tabular}{c|c|c}
+	    X & 0 & 1\\
+	    \hline
+	    $\mathbb{P}(X=x)$ & $1/2$ & $1/2$     
+        \end{tabular}
+    \end{table}
+e 
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c|c|c|c}
+	Y & 1 & 2 & 3&4&5&6\\
+	\hline
+	$\mathbb{P}(Y=y)$ & $1/6$ & $1/6$ & $1/6$ & $1/6$ & $1/6$ & $1/6$    
+    \end{tabular}
+\end{table}
+\inic Observe que a soma das probabilidades tem que ser sempre 1. Imagine agora que vamos unir esses dois jogos, sendo a moeda independente do dado. Se estivermos interessados em $X+Y$, como ficaria a distribuição?
+Os possíveis valores para $Z=X+Y$ são $\{1,2,\dots,7\}$, pois podemos ter no mínimo o dado assumindo 1 e a moeda 0, bem como no máximo o dado assumindo 6 e a moeda 1, logo temos 
+\begin{equation*}
+    \begin{cases}
+        \mathbb{P}(Z = 1) = \mathbb{P}(X=0)\mathbb{P}(Y=1) = \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{1}{12}\\
+        \mathbb{P}(Z = 2) = \mathbb{P}(X=0)\mathbb{P}(Y=2) + \mathbb{P}(X=1)\mathbb{P}(Y=1) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
+        \mathbb{P}(Z = 3) = \mathbb{P}(X=0)\mathbb{P}(Y=3) + \mathbb{P}(X=1)\mathbb{P}(Y=2) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
+        \vdots\\
+        \mathbb{P}(Z = 6) = \mathbb{P}(X=0)\mathbb{P}(Y=6) + \mathbb{P}(X=1)\mathbb{P}(Y=5) = \dfrac{1}{2}\cdot\dfrac{1}{6} + \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{2}{12}\\
+        \mathbb{P}(Z = 7) = \mathbb{P}(X=1)\mathbb{P}(Y=6) = \dfrac{1}{2}\cdot\dfrac{1}{6} = \dfrac{1}{12}
+    \end{cases}
+\end{equation*}
+Assim a distribuição será
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c|c|c|c|c}
+	Z & 1 & 2 & 3&4&5&6& 7\\
+	\hline
+	$\mathbb{P}(Z=z)$ & $1/12$ & $2/12$ & $2/12$ & $2/12$ & $2/12$ & $2/12$ & $1/12$    
+    \end{tabular}
+\end{table}
+Assim, em um jogo com a dinâmica da variável $Z$, os números em que menos vale a pena apostar são $Z=1$ e $Z=7$, pois são os menos prováveis de acontecer. Podemos representar essa dinâmica via função escada.
+        \begin{figure}[H]
+            \caption{Representação da distribuição de $Z$}
+		\centering\includegraphics[scale=0.5]{figuras/va_Z.png}
+	\end{figure}
+    
+Observe que as estruturas de gráfico e tabela para representar as distribuições de probabilidade não são úteis para variáveis contínuas, e para estas usaremos outra representação. 
+
+\section{Função Densidade de Probabilidade}
+	As funções densidade de probabilidade desempenham, no caso de variáveis aleatórias contínuas, um papel semelhante ao das funções de probabilidade no caso discreto. A principal diferença é que, para uma variável aleatória contínua, as probabilidades não são atribuídas diretamente a valores isolados, mas sim a \textbf{intervalos } do conjunto dos números reais.
+
+Em outras palavras, se \(X\) é uma variável aleatória contínua, uma função \(f_X:\mathbb{R}\to\mathbb{R}\) será chamada de \textit{função densidade de probabilidade} de \(X\) se satisfizer as seguintes propriedades:
+
+\begin{enumerate}
+    \item[(i)] $ f_X(x)\geq 0,\qquad \forall x\in\mathbb{R};$
+    \item[(ii)]$\displaystyle\int_{-\infty}^{+\infty}f_X(x)\,dx=1.$
+\end{enumerate}
+
+A probabilidade de \(X\) assumir um valor em determinado intervalo é obtida pela área sob a curva da função densidade nesse intervalo. Assim,
+
+\begin{equation}
+\mathbb P(a\leq X\leq b)=\int_a^b f_X(x)\,dx.
+\end{equation}
+
+Portanto, diferentemente do caso discreto, $f_X(x)$ não representa diretamente a probabilidade $\mathbb P(X=x)$. De fato, para uma variável aleatória contínua,
+
+\begin{equation}
+\mathbb P(X=x)=0,\qquad \forall x\in\mathbb{R}.
+\end{equation}
+
+Isso ocorre porque a probabilidade está associada à área de um intervalo, enquanto um único ponto possui comprimento nulo. Como consequência,
+
+\begin{equation}
+    \mathbb P(a<X<b)=\mathbb P(a\leq X<b)=\mathbb P(a<X\leq b)=\mathbb P(a\leq X\leq b).
+\end{equation}
+
+É importante observar ainda que a função densidade pode assumir valores maiores que \(1\). O que deve estar entre \(0\) e \(1\) é a probabilidade obtida pela integral da densidade sobre um conjunto, e não necessariamente o valor da própria função \(f_X(x)\).
+
+\begin{exemplo}
+\begin{enumerate}
+    \item[(i)] A função $f(x)=-x^2$ no intervalo $[-1,1]$ não é uma função densidade, pois, para $x=1$, temos $f(1)=-1<0$, fato que por si só já elimina a possibilidade de $f$ ser uma função densidade. Além disso,
+    \begin{equation}
+    \int_{-1}^{1}-x^2\,dx=-\left[\frac{x^3}{3}\right]_{-1}^{1}=-\left(\frac{1}{3}+\frac{1}{3}\right)=-\frac{2}{3}\neq 1.
+\end{equation}
+Portanto, a função viola as duas condições necessárias para ser uma função densidade de probabilidade.
+
+\item[(ii)] Considere a função $f(x)=x+\frac{1}{2}$ no intervalo $[-1,1]$. Temos
+\begin{equation}
+\int_{-1}^{1}\left(x+\frac{1}{2}\right)\,dx
+=\left[\frac{x^2}{2}+\frac{x}{2}\right]_{-1}^{1}=1.
+\end{equation}
+Portanto, a função satisfaz a condição de que a integral sobre todo o domínio seja igual a $1$. Entretanto, para $x=-1$, temos
+\begin{equation}
+f(-1)=-1+\frac{1}{2}=-\frac{1}{2}<0.
+\end{equation}
+Assim, $f$ não é uma função densidade, pois viola apenas a condição de não negatividade.
+
+\item[(iii)] Considere agora a função $f(x)=x^2$ no intervalo $[-1,1]$. Como $x^2\geq0$ para todo $x\in[-1,1]$, a condição de não negatividade é satisfeita. Entretanto,
+\begin{equation}
+    \int_{-1}^{1}x^2\,dx
+    =\left[\frac{x^3}{3}\right]_{-1}^{1}
+    =\frac{2}{3}\neq1.
+\end{equation}
+Portanto, $f$ não é uma função densidade, pois, embora seja não negativa em todo o seu domínio, sua integral total é diferente de $1$.
+
+\end{enumerate}
+\end{exemplo}
+
+Ou seja, os exemplos (i), (ii) e (iii) mostram que nem toda função pode ser considerada uma função densidade de probabilidade. Portanto, antes de utilizarmos uma determinada função nesse contexto, devemos verificar se ela satisfaz as condições necessárias para ser classificada como uma função densidade de probabilidade.
+
+
+
+\section{Esperança e Variância}
+
+Até o momento, estudamos como descrever o comportamento de uma variável aleatória por meio de sua função de probabilidade, no caso discreto, ou de sua função densidade de probabilidade, no caso contínuo. Entretanto, muitas vezes estamos interessados em resumir algumas características importantes da distribuição utilizando apenas alguns valores numéricos.
+
+Duas das medidas mais importantes para esse propósito são a \textbf{esperança} e a \textbf{variância}. De maneira intuitiva, a esperança procura indicar em torno de qual valor os possíveis resultados da variável aleatória estão distribuídos, enquanto a variância mede o quanto esses resultados tendem a se afastar desse valor.
+
+Seja $X$ uma variável aleatória. A \textbf{esperança matemática}, também chamada de \textbf{valor esperado} ou \textbf{média de $X$}, é uma medida que procura representar o valor médio da variável aleatória quando o experimento é repetido um grande número de vezes.
+
+A esperança de $X$ será denotada por
+\begin{equation}
+\mathbb{E}[X]=\mu.
+\end{equation}
+
+É importante observar que $\mathbb{E}[X]$ não precisa ser um valor que a variável aleatória possa efetivamente assumir. Por exemplo, ao lançarmos um dado equilibrado, os possíveis resultados são $1,2,3,4,5$ e $6$, porém o valor esperado é $3{,}5$. Portanto, a esperança deve ser interpretada como uma medida de tendência central da distribuição, e não necessariamente como um possível resultado do experimento.
+
+A maneira como calculamos $\mathbb{E}[X]$ depende do tipo da variável aleatória. Para variáveis discretas utilizamos uma soma ponderada pelas probabilidades, enquanto para variáveis contínuas utilizamos uma integral ponderada pela função densidade.
+\begin{defin}
+Seja $X$ uma variável aleatória discreta que assume os valores $x_1,x_2,\ldots$ com função de probabilidade
+\begin{equation}
+\mathbb P(X=x_i)=p(x_i).
+\end{equation}
+
+A esperança de $X$ é definida por
+\begin{equation}
+    \mathbb{E}[X]=\sum_i x_i\mathbb P(X=x_i)
+\end{equation}
+desde que essa soma esteja bem definida.
+\end{defin}
+Observe que cada possível valor $x_i$ é multiplicado pela probabilidade de sua ocorrência. Dessa forma, valores com maior probabilidade possuem maior influência sobre o valor da esperança.
+
+Por exemplo, considere o lançamento de um dado equilibrado. Se $X$ representa o número observado na face superior, então
+\begin{equation}
+\mathbb P(X=x)=\frac{1}{6},\qquad x=1,2,\ldots,6.
+\end{equation}
+Consequentemente,
+\begin{equation}
+\mathbb{E}[X]=\sum_{x=1}^{6}x\mathbb P(X=x)=\frac{1}{6}(1+2+3+4+5+6)=\frac{21}{6}=3{,}5.
+\end{equation}
+
+Note que $3{,}5$ não é um possível resultado do lançamento de um dado. Esse valor representa o comportamento médio dos resultados quando imaginamos a repetição do experimento muitas vezes.
+
+No caso de uma variável aleatória contínua, não podemos calcular a esperança somando valores individuais, pois cada ponto possui probabilidade igual a zero. Nesse caso, utilizamos a função densidade de probabilidade. Seja $X$ uma variável aleatória contínua com função densidade $f_X(x)$. A esperança de $X$ é definida por
+\begin{equation}
+\mathbb{E}[X]
+=\int_{-\infty}^{+\infty} x f_X(x)\,dx,
+\end{equation}
+desde que a integral esteja bem definida.
+
+A interpretação é semelhante ao caso discreto. O termo $x$ representa um possível valor da variável, enquanto $f_X(x)$ determina como a massa de probabilidade está distribuída em torno desse valor. Assim, a integral determina o centro médio da distribuição.
+
+De maneira resumida, temos
+\begin{equation}
+\mathbb{E}[X] =
+\begin{cases}
+    \displaystyle\sum_x x\mathbb P(X=x),\,\, \text{se $X$ é discreta},\\ \displaystyle\int_{-\infty}^{+\infty}x f_X(x)\,dx,\,\, \text{se $X$ é contínua}.
+\end{cases}
+\end{equation}
+
+\begin{prop}[Propriedades da esperança]
+    Sejam $X,Y,X_1,\ldots,X_n$ variáveis aleatórias com esperanças finitas e sejam $a,b,a_1,\ldots,a_n\in\mathbb{R}$. Então:
+    \begin{enumerate}
+        \item[(i)] \textbf{Esperança de uma constante:} se $c\in\mathbb{R}$, então $\mathbb{E}[c]=c$ e $\mathbb{E}[cX]=c\mathbb{E}[X]$.
+
+        \item[(ii)] \textbf{Linearidade da esperança:}
+        \begin{equation*}
+            \mathbb{E}\left[\sum_{i=1}^{n}a_iX_i\right]=\sum_{i=1}^{n}a_i\mathbb{E}[X_i].
+        \end{equation*}
+        Em particular, $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ e $\mathbb{E}[aX+b]=a\mathbb{E}[X]+b$. A linearidade da esperança não exige independência entre as variáveis aleatórias.
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+Para o item (i), se $c$ é constante, então ela assume o valor $c$ com probabilidade $1$. Logo, no caso discreto, $\mathbb{E}[c]=c\cdot1=c$. Além disso, pela definição de esperança,
+\begin{equation*}
+\mathbb{E}[cX]=\sum_x cx\,\mathbb{P}(X=x)=c\sum_x x\,\mathbb{P}(X=x)=c\mathbb{E}[X].
+\end{equation*}
+O mesmo argumento vale no caso contínuo, substituindo a soma pela integral.
+
+Para o item (ii), considere primeiro duas variáveis discretas $X$ e $Y$. Somando sobre todos os pares de valores possíveis,
+\begin{align*}
+    \mathbb{E}[aX+bY]
+    &=\sum_x\sum_y(ax+by)\,\mathbb{P}(X=x,Y=y)\\
+    &=a\sum_x x\sum_y\mathbb{P}(X=x,Y=y)+b\sum_y y\sum_x\mathbb{P}(X=x,Y=y)\\
+    &=a\sum_x x\,\mathbb{P}(X=x)+b\sum_y y\,\mathbb{P}(Y=y)
+    =a\mathbb{E}[X]+b\mathbb{E}[Y].
+\end{align*}
+Aplicando esse resultado repetidamente, obtemos o caso de $n$ variáveis. No caso contínuo, trocamos as somas por integrais. Observe que em nenhum momento foi necessário supor independência entre as variáveis.
+\end{proof}
+
+Conhecer apenas a esperança de uma variável aleatória nem sempre é suficiente para compreender seu comportamento. Duas variáveis aleatórias podem possuir a mesma esperança e, ainda assim, uma ter valores concentrados em torno da média e a outra ter valores muito espalhados. Surge então a necessidade de uma medida capaz de quantificar essa dispersão.
+
+Uma ideia natural é partir do desvio $X-\mu$, em que $\mu=\mathbb{E}[X]$. Entretanto, a média dos desvios é sempre zero, pois os desvios positivos e negativos se cancelam: $\mathbb{E}[X-\mu]=\mathbb{E}[X]-\mu=0$. Por esse motivo, consideramos o quadrado dos desvios.
+
+\begin{defin}[Variância]\label{def_variancia}
+Seja $X$ uma variável aleatória com média $\mu=\mathbb{E}[X]$ e $\mathbb{E}[X^2]<\infty$. A \textit{variância} de $X$ é definida por
+\begin{equation*}
+    \operatorname{Var}(X)=\mathbb{E}\left[(X-\mu)^2\right]
+    =\begin{cases}
+        \displaystyle\sum_x (x-\mu)^2\,\mathbb{P}(X=x), & \text{se $X$ é discreta},\\[0.4cm]
+        \displaystyle\int_{-\infty}^{+\infty}(x-\mu)^2f_X(x)\,dx, & \text{se $X$ é contínua}.
+    \end{cases}
+\end{equation*}
+\end{defin}
+
+Assim, a variância mede, em média, o quadrado da distância entre os valores de $X$ e sua esperança, como ilustra a Figura \ref{fig:variancia}. Como $(X-\mu)^2\geq 0$, temos sempre $\operatorname{Var}(X)\geq 0$. Quanto menor a variância, mais concentrados tendem a estar os valores de $X$ em torno da média; quanto maior, mais dispersos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figuras/variancia.png}
+    \caption{Representação geométrica da variância como a média dos quadrados das distâncias das observações em relação à média.}
+    \label{fig:variancia}
+\end{figure}
+
+Na prática, costuma ser mais simples calcular a variância por uma expressão equivalente. Desenvolvendo o quadrado e usando a linearidade da esperança, obtemos
+\begin{equation*}
+    \mathbb{E}\left[(X-\mu)^2\right]
+    =\mathbb{E}[X^2]-2\mu\,\mathbb{E}[X]+\mu^2
+    =\mathbb{E}[X^2]-\mu^2,
+\end{equation*}
+isto é,
+\begin{equation}\label{eq:var_pratica}
+    \operatorname{Var}(X)=\mathbb{E}[X^2]-\left(\mathbb{E}[X]\right)^2.
+\end{equation}
+
+A expressão (\ref{eq:var_pratica}) vale tanto no caso discreto quanto no contínuo. O que muda é apenas a forma de calcular $\mathbb{E}[X^2]$:
+\begin{equation*}
+    \mathbb{E}[X^2]=\sum_x x^2\,\mathbb{P}(X=x)
+    \qquad\text{ou}\qquad
+    \mathbb{E}[X^2]=\int_{-\infty}^{+\infty}x^2f_X(x)\,dx.
+\end{equation*}
+
+Assim como a esperança, a variância possui propriedades que facilitam os cálculos. Elas são semelhantes às da esperança, mas com uma diferença importante: como a variância é definida a partir do quadrado dos desvios, as constantes que multiplicam a variável saem elevadas ao quadrado. Além disso, somar uma constante não altera a variância, pois isso apenas desloca os valores, sem mudar o quanto eles se espalham.
+
+\begin{prop}[Propriedades da variância]\label{prop_variancia}
+Sejam $X$ e $Y$ variáveis aleatórias com variância finita e sejam $a,b,c\in\mathbb{R}$. Então:
+\begin{enumerate}
+    \item[(i)] \textbf{Variância de uma constante:} $\operatorname{Var}(c)=0$;
+    \item[(ii)] \textbf{Translação:} $\operatorname{Var}(X+b)=\operatorname{Var}(X)$;
+    \item[(iii)] \textbf{Mudança de escala:} $\operatorname{Var}(aX)=a^2\operatorname{Var}(X)$. Em particular, $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$;
+    \item[(iv)] \textbf{Soma de variáveis independentes:} se $X$ e $Y$ são independentes, então
+    \begin{equation*}
+        \operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).
+    \end{equation*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\begin{enumerate}
+    \item[(i)] Como $\mathbb{E}[c]=c$, temos
+    \begin{equation*}
+        \operatorname{Var}(c)=\mathbb{E}\left[(c-c)^2\right]=0.
+    \end{equation*}
+
+    \item[(ii)] Pela linearidade da esperança, $\mathbb{E}[X+b]=\mathbb{E}[X]+b$. Logo, a constante $b$ se cancela:
+    \begin{equation*}
+        \operatorname{Var}(X+b)=\mathbb{E}\left[(X+b-\mathbb{E}[X]-b)^2\right]
+        =\mathbb{E}\left[(X-\mathbb{E}[X])^2\right]=\operatorname{Var}(X).
+    \end{equation*}
+
+    \item[(iii)] Como $\mathbb{E}[aX]=a\mathbb{E}[X]$, temos
+    \begin{equation*}
+        \operatorname{Var}(aX)=\mathbb{E}\left[(aX-a\mathbb{E}[X])^2\right]
+        =\mathbb{E}\left[a^2(X-\mathbb{E}[X])^2\right]=a^2\operatorname{Var}(X).
+    \end{equation*}
+    O caso particular segue de (ii), pois $\operatorname{Var}(aX+b)=\operatorname{Var}(aX)=a^2\operatorname{Var}(X)$.
+
+    \item[(iv)] Sejam $\mu_X=\mathbb{E}[X]$ e $\mu_Y=\mathbb{E}[Y]$. Desenvolvendo o quadrado,
+    \begin{align*}
+        \operatorname{Var}(X+Y)
+        &=\mathbb{E}\left[\big((X-\mu_X)+(Y-\mu_Y)\big)^2\right]\\
+        &=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\,\mathbb{E}\left[(X-\mu_X)(Y-\mu_Y)\right].
+    \end{align*}
+    Como $X$ e $Y$ são independentes, a esperança do produto é o produto das esperanças, e
+    \begin{equation*}
+        \mathbb{E}\left[(X-\mu_X)(Y-\mu_Y)\right]
+        =\mathbb{E}[X-\mu_X]\,\mathbb{E}[Y-\mu_Y]=0,
+    \end{equation*}
+    o que conclui a demonstração. \qedhere
+\end{enumerate}
+\end{proof}
+
+Observe a diferença em relação à esperança: a igualdade $\mathbb{E}[X+Y]=\mathbb{E}[X]+\mathbb{E}[Y]$ vale sempre, enquanto a do item (iv) pode falhar sem a independência. Por exemplo, tomando $Y=X$, o item (iii) fornece $\operatorname{Var}(X+X)=\operatorname{Var}(2X)=4\operatorname{Var}(X)$, e não $2\operatorname{Var}(X)$.
+
+
+\exercicios
+    \item\label{q:mediana} Seja $X$ uma variável aleatória contínua com função densidade de probabilidade
+  \begin{equation*}
+    f(x) = \frac{2}{(1+x)^3}, \quad x \ge 0,
+  \end{equation*}
+  e $f(x) = 0$ para $x < 0$.
+  \begin{enumerate}
+    \item[(a)] Calcule $\varepsilon > 0$ tal que
+    \begin{equation*}
+      \mathbb{P}(X > \varepsilon) = 2\cdot 10^{-6}.
+    \end{equation*}
+    \item[(b)] Calcule a mediana de $X$, isto é, $m > 0$ tal que
+    \begin{equation*}
+      \mathbb{P}(X > m) = \frac{1}{2}.
+    \end{equation*}
+  \end{enumerate}
+       
+    \item\label{q:intersecao} Seja $X$ uma variável aleatória e $(A_i)_{i\geq 0}$ uma sequência de conjuntos. Dado $0<\varepsilon<1$, suponha que $\mathbb{P}(X\notin A_i)\leq \varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que $\mathbb{P}(X\notin \bigcap_{i\geq 0}A_i)<1$.
+    \item\label{q:moeda_dado} Considere uma sequência de lançamentos independentes de uma moeda honesta e de um dado honesto. Para $i=1,\ldots,N$, defina
+\begin{equation*}
+    X_i=
+    \begin{cases}
+        1, & \text{se a moeda resultar em cara},\\
+        0, & \text{se a moeda resultar em coroa},
+    \end{cases}
+    \qquad
+    Y_i=
+    \begin{cases}
+        -1, & \text{se o resultado do dado for par},\\
+        1, & \text{se o resultado do dado for ímpar}.
+    \end{cases}
+\end{equation*}
+Suponha ainda que os lançamentos da moeda e do dado sejam independentes e, para $m\leq N$, considere a variável aleatória
+\begin{equation*}
+    Z^{(m)}=\sum_{i=1}^{m}X_iY_i.
+\end{equation*}
+\begin{enumerate}
+    \item[(a)] Determine a distribuição de $Z^{(m)}$.
+    \item[(b)] Calcule $\mathbb E\left[Z^{(m)}\right]$ e $\operatorname{Var}\left(Z^{(m)}\right)$.
+    \item[(c)] Determine $\mathbb P\left(Z^{(m)}=0\right)$ em função de $m$.
+\end{enumerate}
+    \item\label{q:linearidade} Sejam $X$ e $Y$ variáveis aleatórias independentes, com $\mathbb{E}[X]=3$, $\operatorname{Var}(X)=2$, $\mathbb{E}[Y]=5$ e $\operatorname{Var}(Y)=4$. Calcule:
+    \begin{enumerate}
+        \item[(a)] $\mathbb{E}[2X+Y]$ e $\operatorname{Var}(2X+Y)$;
+        \item[(b)] $\mathbb{E}[3X-2Y+1]$ e $\operatorname{Var}(3X-2Y+1)$;
+        \item[(c)] $\mathbb{E}[X^2]$ e $\mathbb{E}\left[(X+Y)^2\right]$.
+        \item[(d)] Quais desses resultados continuariam garantidos sem a hipótese de independência?
+    \end{enumerate}
+
+    \item\label{q:lucro} Uma confeitaria produz bolos a um custo de R\$ 10,00 cada e os vende por R\$ 25,00. Os bolos não vendidos no dia são descartados. A demanda diária $D$ tem a seguinte distribuição:
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            $d$ & 0 & 1 & 2 & 3 \\ \hline
+            $\mathbb{P}(D=d)$ & $0{,}1$ & $0{,}2$ & $0{,}4$ & $0{,}3$
+        \end{tabular}
+    \end{center}
+    \begin{enumerate}
+        \item[(a)] Calcule $\mathbb{E}[D]$ e $\operatorname{Var}(D)$.
+        \item[(b)] Se a confeitaria produz $q$ bolos, justifique que o lucro do dia é $L_q=25\min\{D,q\}-10q$. Determine a distribuição de $L_2$ e calcule $\mathbb{E}[L_2]$.
+        \item[(c)] Quantos bolos devem ser produzidos por dia para maximizar o lucro esperado?
+        \item[(d)] Considere agora um custo $c$ e um preço $p$, com $0<c<p$, e uma demanda $D$ qualquer, com valores em $\{0,1,2,\dots\}$. Mostre que
+        \begin{equation*}
+            \mathbb{E}[L_{q+1}]-\mathbb{E}[L_q]=p\,\mathbb{P}(D\geq q+1)-c
+        \end{equation*}
+        e conclua que vale a pena produzir mais um bolo se, e somente se, $\mathbb{P}(D\geq q+1)>c/p$.
+    \end{enumerate}
+
+    \item\label{q:quadratico} Seja $X$ uma variável aleatória com média $\mu$ e variância finita.
+    \begin{enumerate}
+        \item[(a)] Mostre que, para todo $a\in\mathbb{R}$,
+        \begin{equation*}
+            \mathbb{E}\left[(X-a)^2\right]=\operatorname{Var}(X)+(\mu-a)^2.
+        \end{equation*}
+        \item[(b)] Conclua que $a=\mu$ é o único valor que minimiza $\mathbb{E}\left[(X-a)^2\right]$. Interprete esse resultado.
+        \item[(c)] Suponha que $\mathbb{P}(m\leq X\leq M)=1$. Prove que
+        \begin{equation*}
+            \operatorname{Var}(X)\leq\frac{(M-m)^2}{4}.
+        \end{equation*}
+        \item[(d)] Dê um exemplo, com $m<M$, em que vale a igualdade em (c).
+    \end{enumerate}
+
+    \item\label{q:markov} Seja $X$ uma variável aleatória discreta com $X\geq 0$ e esperança finita.
+    \begin{enumerate}
+        \item[(a)] Prove que, para todo $a>0$,
+        \begin{equation*}
+            \mathbb{P}(X\geq a)\leq\frac{\mathbb{E}[X]}{a}.
+        \end{equation*}
+        \item[(b)] Use (a) para provar que, se $\mathbb{E}[X]=0$, então $\mathbb{P}(X=0)=1$.
+        \item[(c)] Seja $(X_i)_{i\geq 0}$ uma sequência de variáveis aleatórias discretas não negativas e seja $0<\varepsilon<1$. Suponha que $\mathbb{E}[X_i]\leq\varepsilon/2^{i+1}$ para todo $i\geq 0$. Prove que
+        \begin{equation*}
+            \mathbb{P}\left(X_i<1\ \text{para todo}\ i\geq 0\right)\geq 1-\varepsilon.
+        \end{equation*}
+    \end{enumerate}
+
+    \item\label{q:densidade} Seja $X$ uma variável aleatória contínua com função densidade
+    \begin{equation*}
+        f(x)=\begin{cases}
+            c\,x(2-x), & \text{se } 0\leq x\leq 2,\\
+            0, & \text{caso contrário}.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine o valor de $c$ para que $f$ seja uma função densidade.
+        \item[(b)] Calcule $\mathbb{P}\left(X\leq\frac{1}{2}\right)$.
+        \item[(c)] Calcule $\mathbb{E}[X]$ e $\operatorname{Var}(X)$.
+        \item[(d)] Calcule $\mathbb{E}[3X-1]$ e $\operatorname{Var}(3X-1)$.
+    \end{enumerate}
+
+    \item\label{q:acumulada} A \textit{função de distribuição acumulada} de uma variável aleatória $X$ é definida por $F(x)=\mathbb{P}(X\leq x)$, para $x\in\mathbb{R}$. Suponha que $X$ seja contínua, com
+    \begin{equation*}
+        F(x)=\begin{cases}
+            0, & \text{se } x<0,\\
+            k\,x^3, & \text{se } 0\leq x\leq 2,\\
+            1, & \text{se } x>2.
+        \end{cases}
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Determine $k$ para que $F$ seja contínua e esboce o seu gráfico.
+        \item[(b)] Calcule $\mathbb{P}\left(1<X\leq\frac{3}{2}\right)$ usando apenas $F$.
+        \item[(c)] Determine a função densidade de $X$ e calcule $\mathbb{E}[X]$.
+        \item[(d)] Determine a mediana de $X$, isto é, o valor $m$ tal que $F(m)=\frac{1}{2}$, e compare com a média.
+    \end{enumerate}
+
+    \item\label{q:garantia} O tempo de vida $X$, em anos, de um aparelho tem função densidade $f(x)=\frac{1}{2}e^{-x/2}$ para $x\geq 0$ e $f(x)=0$ para $x<0$. Cada aparelho custa R\$ 40,00 para a empresa e é vendido por R\$ 100,00. Se ele falhar dentro do prazo de garantia de $t$ anos, a empresa devolve os R\$ 100,00 ao cliente.
+    \begin{enumerate}
+        \item[(a)] Determine a função de distribuição acumulada de $X$ e calcule $\mathbb{E}[X]$.
+        \item[(b)] Calcule o lucro esperado por aparelho com garantia de $1$ ano.
+        \item[(c)] Qual é o maior prazo de garantia para que o lucro esperado seja de pelo menos R\$ 30,00 por aparelho?
+        \item[(d)] Prove que $\mathbb{P}(X>s+t\mid X>s)=\mathbb{P}(X>t)$ para todos $s,t\geq 0$ e interprete esse resultado.
+    \end{enumerate}
+
+    \item\label{q:supremo} Seja $X$ uma variável aleatória contínua com densidade $f$ limitada, e sejam $M=\displaystyle\sup_{x\in\mathbb{R}}f(x)<\infty$ e $F$ sua função de distribuição acumulada. Para este exercício, é muito útil a seguinte desigualdade: se $g$ é integrável e limitada em $[a,b]$, então
+\begin{equation*}
+    \left|\int_a^b g(x)\,dx\right|\leq\int_a^b|g(x)|\,dx\leq(b-a)\sup_{x\in[a,b]}|g(x)|.
+\end{equation*}
+    \begin{enumerate}
+        \item[(a)] Prove que, para todos $a<b$,
+        \begin{equation*}
+            \mathbb{P}(a\leq X\leq b)\leq M(b-a).
+        \end{equation*}
+        \item[(b)] Conclua que $|F(x)-F(y)|\leq M|x-y|$ para todos $x,y\in\mathbb{R}$, que $F$ é contínua e que $\mathbb{P}(X=x)=0$ para todo $x\in\mathbb{R}$.
+        \item[(c)] Prove que, para todo $h\neq 0$,
+        \begin{equation*}
+            \left|\frac{F(x+h)-F(x)}{h}-f(x)\right|\leq\sup_{|t-x|\leq|h|}|f(t)-f(x)|.
+        \end{equation*}
+        Conclua que, se $f$ é contínua em $x$, então $F'(x)=f(x)$.
+    \end{enumerate}
+
+    \item\label{q:motor} A temperatura $X$ de um motor industrial, em $^\circ$C, é uma variável aleatória contínua com densidade $f$ desconhecida, nula fora de $[20,120]$. A partir dos dados de um sensor, um modelo de aprendizado de máquina aprende uma densidade $\hat{f}$, também nula fora de $[20,120]$, com erro máximo
+    \begin{equation*}
+        \sup_{x\in[20,120]}|\hat{f}(x)-f(x)|\leq\delta.
+    \end{equation*}
+    Denote por $\hat{\mathbb{P}}$ as probabilidades calculadas com $\hat{f}$.
+    \begin{enumerate}
+        \item[(a)] Usando a ideia da Questão \ref{q:supremo}, prove que, para $20\leq c<d\leq 120$,
+        \begin{equation*}
+            \left|\hat{\mathbb{P}}(c\leq X\leq d)-\mathbb{P}(c\leq X\leq d)\right|\leq\delta\,(d-c).
+        \end{equation*}
+        \item[(b)] O motor corre risco acima de $100\,^\circ$C. Se $\delta=10^{-4}$ e o modelo estima $\hat{\mathbb{P}}(X>100)=0{,}03$, entre quais valores está a probabilidade verdadeira?
+        \item[(c)] Qual valor de $\delta$ garante erro de no máximo $0{,}001$ na probabilidade de qualquer intervalo contido em $[20,120]$?
+        \item[(d)] Um engenheiro quer prever a temperatura por um único valor $a$, minimizando o erro quadrático médio $\mathbb{E}\left[(X-a)^2\right]$. Sabendo que $\mathbb{E}[X]=70$ e $\operatorname{Var}(X)=100$, use a Questão \ref{q:quadratico} para determinar o melhor valor de $a$ e o erro correspondente. Qual seria o erro com $a=73$?
+    \end{enumerate}
+
+    \item\label{q:sensores} Uma rede de monitoramento tem $n\geq 2$ sensores espalhados por uma ponte. Cada par de sensores consegue se comunicar diretamente com probabilidade $p$, com $0<p<1$, de forma independente dos demais pares. Um sensor é \textit{isolado} se não se comunica com nenhum outro.
+    \begin{enumerate}
+        \item[(a)] Seja $K$ o número de sensores com os quais um dado sensor se comunica. Escreva $K$ como soma de variáveis que valem $0$ ou $1$ e mostre que $\mathbb{E}[K]=(n-1)p$ e $\operatorname{Var}(K)=(n-1)p(1-p)$.
+        \item[(b)] Seja $N$ o número de sensores isolados. Mostre que $\mathbb{E}[N]=n(1-p)^{n-1}$. Foi necessário supor que os eventos ``o sensor $i$ é isolado'' são independentes entre si?
+        \item[(c)] Usando a Questão \ref{q:markov}, prove que
+        \begin{equation*}
+            \mathbb{P}(\text{existe algum sensor isolado})\leq n(1-p)^{n-1}
+        \end{equation*}
+        e calcule esse limite para $n=100$ e $p=0{,}1$.
+        \item[(d)] Suponha que $p=\dfrac{2\ln n}{n-1}$, com $n$ grande o suficiente para que $p<1$. Usando que $1-p\leq e^{-p}$, prove que a probabilidade de existir algum sensor isolado é no máximo $1/n$. O que acontece quando $n\to\infty$?
+    \end{enumerate}
+
+    \item\label{q:sobrevivencia} Seja $T\geq 0$ o tempo até a falha de uma bomba hidráulica, em anos, com densidade $f$ contínua em $[0,\infty)$ e função de distribuição acumulada $F$. A \textit{função de sobrevivência} é $S(t)=\mathbb{P}(T>t)=1-F(t)$. Supondo $S(t)>0$ para todo $t\geq 0$, define-se a \textit{taxa de falha} por
+    \begin{equation*}
+        \lambda(t)=\frac{f(t)}{S(t)}, \qquad t\geq 0.
+    \end{equation*}
+    \begin{enumerate}
+        \item[(a)] Usando a Questão \ref{q:supremo}(c), mostre que $S'(t)=-f(t)$ para $t>0$ e conclua que
+        \begin{equation*}
+            S(t)=\exp\left(-\int_0^t\lambda(u)\,du\right).
+        \end{equation*}
+        \item[(b)] Mostre que, se $\lambda(t)=\lambda$ é constante, então $S(t)=e^{-\lambda t}$. Compare com o aparelho da Questão \ref{q:garantia}: o que a falta de memória diz sobre o desgaste do equipamento?
+        \item[(c)] Suponha agora que $\lambda(t)=\dfrac{t}{50}$. Determine $S(t)$ e calcule $\mathbb{P}(T>5)$ e $\mathbb{P}(T>10\mid T>5)$. A bomba sofre desgaste com o tempo? Justifique.
+        \item[(d)] Seja $U$ uma variável aleatória uniforme em $(0,1)$, isto é, $\mathbb{P}(U\leq u)=u$ para todo $u\in(0,1)$. Mostre que $10\sqrt{-\ln(1-U)}$ tem a mesma função de sobrevivência do item (c) e explique como usar esse fato para simular tempos de falha em um computador.
+    \end{enumerate}
+
+\fimexercicios
